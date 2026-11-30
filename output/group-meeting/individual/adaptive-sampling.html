@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <meta name="description" content="结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。">
+  <title>自适应采样选点 · RBM</title>
+  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/team.css">
+  <script defer src="../../../static/js/team.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="../major/index.html">Major 主线任务</a><a href="index.html" aria-current="page">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <a class="button language-switch" href="adaptive-sampling.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a><span aria-hidden="true">/</span><a href="index.html">个人进展</a></nav><p class="meta eyeline">人工智能 · 个人课题</p><h1>自适应采样选点</h1><p class="lead">结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。</p></header><div class="wrap article-layout"><article class="article"><section id="task"><h2>负责什么</h2><p>在许可停驻点之间选择下一个采样目标。决策以气源估计、最新读数、可用视觉线索、通行限制和上次停驻状态为输入。遇到路线受阻或采样失败时，决定重选或在满足条件后重试。</p></section><section id="material"><h2>已形成的方案</h2><p>Project Brief 已给出固定顺序采样与自适应采样的对照框架，两者共用未见布局、传感器、气源估计方法和巡检时限。行走、停稳及采样都计入时限。自适应策略的训练、回放和效果由负责人在会上更新。</p></section><section id="interface"><h2>目标和状态如何传递</h2><div aria-label="首轮联调的三种决策输入" class="table-scroll" role="region" tabindex="0"><table><caption>首轮联调的三种决策输入</caption><thead><tr><th scope="col">触发条件</th><th scope="col">向下游发送或处理的内容</th></tr></thead><tbody><tr><th scope="row">开始巡检</th><td>接收候选点、许可范围和本轮观测，发布目标编号、坐标、坐标系和时间戳。</td></tr><tr><th scope="row">到达且采样有效</th><td>接收有效读数和落点，更新估计并选择下一目标。</td></tr><tr><th scope="row">受阻或采样失败</th><td>记录原因和原目标，在许可候选点中重选，或满足条件后重试。</td></tr></tbody></table></div></section><section id="next"><h2>下一步验证与组会问题</h2><p>在同一未见布局和时限下比较定位误差、无估计比例、无源误报和选点延迟。先用成功、受阻和读数失败三类回放检查状态转换，再开展策略对照。</p>
+<p>会上确认固定顺序基线如何定义、气源估计由谁更新、视觉线索缺失时转入哪个分支，以及输出记录最少需要哪些字段。</p></section><div class="related"><a href="index.html">返回个人进展目录</a><a href="navigation.html">无先验地图导航</a><a href="sensing.html">停稳与机载采样</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#task">负责什么</a><a href="#material">已形成的方案</a><a href="#interface">目标和状态如何传递</a><a href="#next">下一步验证与组会问题</a></nav></div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
+</body>
+</html>

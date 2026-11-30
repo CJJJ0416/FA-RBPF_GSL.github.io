@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <meta name="description" content="将机器人轨迹、设备图像、气体读数和漏查点落到同一坐标系，按任务编号导出交接记录。">
+  <title>空间配准与数字孪生 · RBM</title>
+  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/team.css">
+  <script defer src="../../../static/js/team.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="../major/index.html">Major 主线任务</a><a href="index.html" aria-current="page">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <a class="button language-switch" href="digital-twin.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a><span aria-hidden="true">/</span><a href="index.html">个人进展</a></nav><p class="meta eyeline">智能制造 · 个人课题</p><h1>空间配准与数字孪生</h1><p class="lead">将机器人轨迹、设备图像、气体读数和漏查点落到同一坐标系，按任务编号导出交接记录。</p></header><div class="wrap article-layout"><article class="article"><section id="task"><h2>负责什么</h2><p>将机器人轨迹配准到三维场地模型。对照采集时刻和位姿，关联设备图像、气体读数、估计区域与漏查点，并按任务编号导出一份可复查的证据包。</p></section><section id="material"><h2>已有材料与接口</h2><p>项目已整理交接界面概念图和来源位置示意。概念图包含疑似源、路线、气体读数、设备图像和未检查位置。组会核对现有配准能提供哪些可复现的位姿和导出字段。</p><div class="link-group"><a class="button" href="../assets/handover-location.png">查看交接位置示意</a><a class="button" href="../major/index.html#scope">查看首期界面概念</a></div><div aria-label="导出记录的字段关系" class="table-scroll" role="region" tabindex="0"><table><caption>导出记录的字段关系</caption><thead><tr><th scope="col">材料</th><th scope="col">对应关系</th></tr></thead><tbody><tr><th scope="row">轨迹</th><td>使用统一地图坐标系，保留时间戳和任务编号。</td></tr><tr><th scope="row">图像</th><td>按拍摄时刻绑定相机位姿、设备标签和图像标识。</td></tr><tr><th scope="row">读数</th><td>按采样时刻绑定传感器位姿、读数、有效性和失败原因。</td></tr><tr><th scope="row">交接</th><td>合并疑似源区域、停驻点和漏查点，导出接班记录。</td></tr></tbody></table></div></section><section id="next"><h2>下一步验证与组会问题</h2><p>先挑一个已知标记点，分别核对图像和读数所用的位姿。再用有效样本和受阻案例检查失败状态是否保留。受控交接试验用记录考察接班人员能否指出正确的复查点并引用相应观测。</p>
+<p>会上确认时间同步、外参谁维护、记录格式怎样供其他模块接入，以及谁参与交接试用。</p></section><div class="related"><a href="index.html">返回个人进展目录</a><a href="../major/index.html#metrics">首期验收指标</a><a href="../research/index.html#tasks">调研中的交接问题</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#task">负责什么</a><a href="#material">已有材料与接口</a><a href="#next">下一步验证与组会问题</a></nav></div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
+</body>
+</html>

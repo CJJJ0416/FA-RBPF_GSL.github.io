@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <meta name="description" content="在一处获得许可的室内设备间及相邻走廊完成受控巡检，把疑似气源、观测依据和漏查点交给复查人员。">
+  <title>Major 主线任务 · RBM</title>
+  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/team.css">
+  <script defer src="../../../static/js/team.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="index.html" aria-current="page">Major 主线任务</a><a href="../individual/index.html">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <a class="button language-switch" href="index.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a></nav><p class="meta eyeline">项目计划 · 供组会讨论</p><h1>Major 主线任务</h1><p class="lead">在一处获得许可的室内设备间及相邻走廊完成受控巡检，把疑似气源、观测依据和漏查点交给复查人员。</p></header><div class="wrap article-layout"><article class="article"><section id="scope"><h2>试点任务与范围</h2><p>场景参考地铁站或机场航站楼的设备间。项目先标出许可路线和停驻点，安排受控单源与无源试验，记录各次采样的位置、时间和状态。气源估计提供待复核线索，接班人员结合图像和读数决定下一处检查位置。</p>
+<p>首期使用一个室内区域、一个受控目标和一台机器人。跨楼层通行作为导航研究与后续扩展场景。室外、多源及有乘客通行的场景留到后续评估。</p><figure class="media"><img alt="数字孪生界面概念图，地图显示停驻点、可疑设备及对应证据" height="2060" loading="lazy" src="../assets/handover-concept.png" width="3200"/><figcaption>交接界面概念图。图中点位和读数用于说明记录结构。</figcaption></figure></section><section id="interfaces"><h2>五项课题的接口</h2><p>团队共用任务编号、时间戳和坐标系。选点模块发出许可采样目标，导航回报到达或受阻。到达后进入停稳与采样，受阻后回到选点。数字孪生关联整个任务的观测和状态。</p><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0"><table><caption>个人课题及首期接口</caption><thead><tr><th scope="col">课题</th><th scope="col">输出</th><th scope="col">接收方</th></tr></thead><tbody><tr><th class="wrap-label" scope="row"><a href="../individual/vision.html">设备视觉识别</a></th><td>设备标签、置信度、图像索引</td><td>自适应选点、数字孪生</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.html">自适应采样选点</a></th><td>合法采样目标、重试或重选指令</td><td>导航、停稳与采样</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/navigation.html">无先验地图导航</a></th><td>到达或受阻、时间戳与位姿</td><td>自适应选点、停稳与采样</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/sensing.html">停稳与机载采样</a></th><td>停稳确认、有效读数或采样故障</td><td>气源估计、数字孪生</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.html">空间配准与数字孪生</a></th><td>按任务编号索引的证据包</td><td>接班复查人员</td></tr></tbody></table></div><aside class="note"><p><strong>第一次联调。</strong> 先定一条同层受控路线、一个目标点和一个异常情形。成功案例贯通到达、停稳、有效采样和导出，异常案例检查受阻重选或失败重试。</p></aside></section><section id="validation"><h2>2027 年验证安排</h2><div aria-label="目前的里程碑草案" class="table-scroll" role="region" tabindex="0"><table><caption>目前的里程碑草案</caption><thead><tr><th scope="col">阶段</th><th scope="col">工作</th><th scope="col">需要留下的证据</th></tr></thead><tbody><tr><th scope="row">1–2 月</th><td>标出许可点，重复有源和无源采样。按响应和恢复时间确定停驻要求。</td><td>场地草图、采样规程、基线记录</td></tr><tr><th scope="row">3–4 月</th><td>回放有效采样、路线受阻、停驻不稳和读数缺失。对照日志核对图像和读数的采集位置。</td><td>接口日志、异常记录、位姿和时间戳核对表</td></tr><tr><th scope="row">5–6 月</th><td>在相同的未见布局、传感器、气源估计和巡检时限下，对比固定顺序与自适应选点。</td><td>定位误差、未给出估计的比例、误报与决策延迟</td></tr><tr><th scope="row">7–8 月</th><td>在获准的受控环境核验实机到点、停稳和证据导出。请接班人员完成复查任务。</td><td>实机日志、交接记录与复查结果</td></tr></tbody></table></div></section><section id="metrics"><h2>拟验收指标</h2><div aria-label="Project Brief 中的目标，组会确认后纳入试验方案" class="table-scroll" role="region" tabindex="0"><table><caption>Project Brief 中的目标，组会确认后纳入试验方案</caption><thead><tr><th scope="col">项目</th><th scope="col">讨论目标</th></tr></thead><tbody><tr><th scope="row">单源定位</th><td>20 次未见布局仿真中，至少 18 次平面定位误差 ≤1.5 m。超时或无估计计失败。</td></tr><tr><th scope="row">无源误报</th><td>相同试验时限下，20 次无源仿真最多误报 1 次。</td></tr><tr><th scope="row">选点响应</th><td>Jetson Orin NX 回放中，至少 95% 的决策事件在收到输入后 1 秒内发出目标或重试指令。</td></tr><tr><th scope="row">交接复查</th><td>5 个受控案例中至少 4 个，接班人员在 2 分钟内选出正确复查点并引用对应观测。</td></tr></tbody></table></div><p class="source">资料来自小组 Project Brief、原阶段性汇报及团队交接界面概念图。</p></section><div class="related"><a href="../individual/index.html">查看个人课题</a><a href="../research/index.html">看调研任务</a><a href="../news/meeting.html">回到组会议程</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#scope">试点任务与范围</a><a href="#interfaces">五项课题的接口</a><a href="#validation">2027 年验证安排</a><a href="#metrics">拟验收指标</a></nav></div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
+</body>
+</html>

@@ -4,4 +4,5 @@ tmp/
 test-results/
 .venv/
 __pycache__/
-output/
+/output/*
+!/output/group-meeting/

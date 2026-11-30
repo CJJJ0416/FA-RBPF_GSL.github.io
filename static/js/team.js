@@ -86,9 +86,3 @@ if (printButton) {
   printButton.addEventListener("click", () => window.print());
   printButton.hidden = false;
 }
-
-const localSite = location.protocol === "file:"
-  || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-if (localSite) {
-  document.querySelectorAll("[data-local-team]").forEach(element => { element.hidden = false; });
-}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <meta name="description" content="协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。">
+  <title>停稳与机载采样 · RBM</title>
+  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/team.css">
+  <script defer src="../../../static/js/team.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="../major/index.html">Major 主线任务</a><a href="index.html" aria-current="page">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <a class="button language-switch" href="sensing.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a><span aria-hidden="true">/</span><a href="index.html">个人进展</a></nav><p class="meta eyeline">机器人与自主系统 · 个人课题</p><h1>停稳与机载采样</h1><p class="lead">协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。</p></header><div class="wrap article-layout"><article class="article"><section id="task"><h2>负责什么</h2><p>建立机身从到达、停稳到采样的触发链。在停驻期间记录传感器响应与有效性，向气源估计提供读数，并把停稳失败或读数缺失写入任务记录。</p></section><section id="material"><h2>已有平台和计划</h2><p>项目材料记录了 Unitree Go2 EDU、Livox Mid360、Jetson Orin NX、ESP32 和 BME680 的原型配置。BME680 提供相对气体响应。首期用受控测试对照背景，测量响应上升与回落所需时间，再确定停驻采样窗口和读数间隔。</p>
+<p>会上确认硬件集成和标定进度，明确可以向小组提供的当前样本与日志。</p></section><section id="interface"><h2>接口与失败回报</h2><div aria-label="到达与采样的状态交接" class="table-scroll" role="region" tabindex="0"><table><caption>到达与采样的状态交接</caption><thead><tr><th scope="col">阶段</th><th scope="col">字段与动作</th></tr></thead><tbody><tr><th scope="row">收到到达</th><td>接收任务编号、目标编号、到达时间和位姿。</td></tr><tr><th scope="row">确认停稳</th><td>记录停稳结果和开始采样时间。停驻不稳时回报原因。</td></tr><tr><th scope="row">完成采样</th><td>传回带时间戳的读数、传感器状态和有效性。读数缺失时保留缺失标记。</td></tr></tbody></table></div></section><section id="next"><h2>下一步验证与组会问题</h2><ul><li>在许可场地重复有源与无源测量，记录响应、恢复时间及背景波动。</li><li>回放停驻不稳与读数缺失，核对选点收到状态后如何重试或重选。</li><li>会上确认责任人、停稳判据、有效性标准和异常日志的最小字段。</li></ul></section><div class="related"><a href="index.html">返回个人进展目录</a><a href="navigation.html#next">导航如何回报到达</a><a href="adaptive-sampling.html#interface">自适应采样选点</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#task">负责什么</a><a href="#material">已有平台和计划</a><a href="#interface">接口与失败回报</a><a href="#next">下一步验证与组会问题</a></nav></div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
+</body>
+</html>

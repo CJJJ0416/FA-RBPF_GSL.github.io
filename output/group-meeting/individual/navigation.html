@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7ff">
+  <meta name="description" content="根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。">
+  <title>无先验地图导航 · RBM</title>
+  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../static/css/team.css">
+  <script defer src="../../../static/js/team.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="../major/index.html">Major 主线任务</a><a href="index.html" aria-current="page">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <a class="button language-switch" href="navigation.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
+  </div></header>
+  <main id="main" tabindex="-1">
+
+<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a><span aria-hidden="true">/</span><a href="index.html">个人进展</a></nav><p class="meta eyeline">人工智能 · 2026 年 11 月 29 日导航实录</p><h1>无先验地图导航</h1><p class="lead">根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。</p></header><div class="wrap article-layout"><article class="article"><section id="method"><h2>Pure3D_ws 导航链路</h2><p>用实时点云维护滚动观测区域，估计通行代价并组织为分层支撑面。在合法连边和可达支撑上选择目标，GVF 为短路径提供方向，MPPI 生成并执行速度。</p>
+<table><caption>从在线观测到导航输出</caption><thead><tr><th scope="col">环节</th><th scope="col">处理</th></tr></thead><tbody>
+<tr><th scope="row">观测</th><td>注册点云与位姿，更新滚动观测区域和每点通行代价。</td></tr>
+<tr><th scope="row">支撑</th><td>区分重叠楼层与楼梯踏面，沿合规连边确定可达支撑。</td></tr>
+<tr><th scope="row">规划</th><td>在可达支撑上选择目标，以 GVF 引导短路径，用 MPPI 执行速度。</td></tr>
+<tr><th scope="row">恢复</th><td>起步连接失效时制动。用更新的里程计确认停止后，从当前位置重选连接并重新检查占用。</td></tr>
+</tbody></table></section><section id="demo"><h2>RViz 导航演示</h2><figure class="media">
+<video aria-label="Pure3D_ws RViz 导航演示" controls="" height="676" playsinline="" poster="../assets/navigation-demo.jpg" preload="metadata" width="1260">
+<source src="../assets/navigation-demo.mp4" type="video/mp4"/>
+<a href="../assets/navigation-demo.mp4">打开 RViz 导航演示视频</a>
+</video>
+<figcaption>蓝色线框标出滚动观测盒，彩色点云显示通行代价。画面用于讲解导航工作过程。</figcaption>
+</figure></section><section id="results"><h2>11 月 29 日仿真记录</h2><div class="statline">
+<div><strong class="big-value">5 / 5</strong><span>该批记录到达的路线</span></div>
+<div><strong class="big-value">14 / 14</strong><span>到达的预设路点</span></div>
+<div><strong class="big-value">+2.79 m</strong><span>上行案例首尾高差</span></div></div><div aria-label="Gazebo 仿真批次。行程和高差根据记录显示至小数点后两位。" class="table-scroll" role="region" tabindex="0"><table><caption>Gazebo 仿真批次。行程和高差根据记录显示至小数点后两位。</caption><thead><tr><th scope="col">路线</th><th scope="col">行程</th><th scope="col">首尾高差</th><th scope="col">预设路点</th></tr></thead><tbody><tr><th scope="row">平地一</th><td class="numeric">7.72 m</td><td class="numeric">+0.01 m</td><td class="numeric">2/2</td></tr><tr><th scope="row">上行</th><td class="numeric">16.85 m</td><td class="numeric">+2.79 m</td><td class="numeric">4/4</td></tr><tr><th scope="row">下行</th><td class="numeric">12.47 m</td><td class="numeric">-2.74 m</td><td class="numeric">3/3</td></tr><tr><th scope="row">绕行</th><td class="numeric">12.15 m</td><td class="numeric">+0.01 m</td><td class="numeric">3/3</td></tr><tr><th scope="row">平地二</th><td class="numeric">7.88 m</td><td class="numeric">+0.03 m</td><td class="numeric">2/2</td></tr></tbody></table></div><aside class="note"><p><strong>本批设置。</strong> 使用预置 VST 全局地形参考和预设路点。另一次同日试验中有 3 条路线在路点超时，试验设置和路点序列有差异。无先验地图到点与实机任务联调安排在后续验证。</p></aside><details class="detail"><summary>展开计算耗时</summary>
+<p>三段 terrain-gentle、flight_type=1、Tiny 模型实录中，从最新扫描回调到代价发布的分段 P50 为 290.2–532.9 ms，P95 为 500.3–707.1 ms。同输入固定快照对照中，Tomogram 踏面验证与分层 P50 从 55.3–62.4 ms 降至 27.2–34.8 ms。</p>
+<p>两组数字分别对应在线感知实录和固定快照复算。机身命令到响应的闭环延时安排单独测量。</p></details>
+<p class="source">记录来自 Pure3D_ws 的 <code>flight3_batch_02/summary.json</code>、同日初批记录与 <code>docs/ONLINE_PERFORMANCE.md</code>。恢复和选点对应提交 <code>7cbc431</code> 与 <code>dbaa2bb</code>。</p></section><section id="next"><h2>怎样接到小组巡检</h2><p>先在同层受控路线接收一个许可目标，回报到达或受阻及当时位姿。停稳由采样模块确认，受阻由选点模块决定下一处目标。记录成功、受阻和超时，核对原任务编号和目标编号在各模块间一致。</p>
+<p>会上确认到达与受阻判据、等待超时的归属、首轮联调场地，以及可独立支持个人 PQA 的无先验地图对照实验。</p></section><div class="related"><a href="index.html">返回个人进展目录</a><a href="../major/index.html#interfaces">首期联调与验收</a><a href="sensing.html">停稳与机载采样</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#method">Pure3D_ws 导航链路</a><a href="#demo">RViz 导航演示</a><a href="#results">11 月 29 日仿真记录</a><a href="#next">怎样接到小组巡检</a></nav></div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
+</body>
+</html>
