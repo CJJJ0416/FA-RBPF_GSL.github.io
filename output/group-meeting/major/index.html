@@ -14,14 +14,96 @@
   <a class="skip" href="#main">跳至正文</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
-    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="index.html" aria-current="page">Major 主线任务</a><a href="../individual/index.html">Individual 个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="index.html" aria-current="page">主线任务</a><a href="../individual/index.html">个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
     <a class="button language-switch" href="index.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
   </div></header>
   <main id="main" tabindex="-1">
+<header class="wrap page-heading">
+<nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a></nav>
+<p class="meta eyeline">Project Brief · 项目方案</p>
+<h1>Major 主线任务</h1>
+<p class="lead">公共空间移动机器人巡检、气体源定位与证据交接。首期在一处获准进入的设备间及相邻走廊验证从采样到复查的完整流程。</p>
+</header>
+<div class="wrap article-layout article-layout--major">
+<article class="article">
 
-<header class="wrap page-heading"><nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a></nav><p class="meta eyeline">项目计划 · 供组会讨论</p><h1>Major 主线任务</h1><p class="lead">在一处获得许可的室内设备间及相邻走廊完成受控巡检，把疑似气源、观测依据和漏查点交给复查人员。</p></header><div class="wrap article-layout"><article class="article"><section id="scope"><h2>试点任务与范围</h2><p>场景参考地铁站或机场航站楼的设备间。项目先标出许可路线和停驻点，安排受控单源与无源试验，记录各次采样的位置、时间和状态。气源估计提供待复核线索，接班人员结合图像和读数决定下一处检查位置。</p>
-<p>首期使用一个室内区域、一个受控目标和一台机器人。跨楼层通行作为导航研究与后续扩展场景。室外、多源及有乘客通行的场景留到后续评估。</p><figure class="media"><img alt="数字孪生界面概念图，地图显示停驻点、可疑设备及对应证据" height="2060" loading="lazy" src="../assets/handover-concept.png" width="3200"/><figcaption>交接界面概念图。图中点位和读数用于说明记录结构。</figcaption></figure></section><section id="interfaces"><h2>五项课题的接口</h2><p>团队共用任务编号、时间戳和坐标系。选点模块发出许可采样目标，导航回报到达或受阻。到达后进入停稳与采样，受阻后回到选点。数字孪生关联整个任务的观测和状态。</p><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0"><table><caption>个人课题及首期接口</caption><thead><tr><th scope="col">课题</th><th scope="col">输出</th><th scope="col">接收方</th></tr></thead><tbody><tr><th class="wrap-label" scope="row"><a href="../individual/vision.html">设备视觉识别</a></th><td>设备标签、置信度、图像索引</td><td>自适应选点、数字孪生</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.html">自适应采样选点</a></th><td>合法采样目标、重试或重选指令</td><td>导航、停稳与采样</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/navigation.html">无先验地图导航</a></th><td>到达或受阻、时间戳与位姿</td><td>自适应选点、停稳与采样</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/sensing.html">停稳与机载采样</a></th><td>停稳确认、有效读数或采样故障</td><td>气源估计、数字孪生</td></tr><tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.html">空间配准与数字孪生</a></th><td>按任务编号索引的证据包</td><td>接班复查人员</td></tr></tbody></table></div><aside class="note"><p><strong>第一次联调。</strong> 先定一条同层受控路线、一个目标点和一个异常情形。成功案例贯通到达、停稳、有效采样和导出，异常案例检查受阻重选或失败重试。</p></aside></section><section id="validation"><h2>2027 年验证安排</h2><div aria-label="目前的里程碑草案" class="table-scroll" role="region" tabindex="0"><table><caption>目前的里程碑草案</caption><thead><tr><th scope="col">阶段</th><th scope="col">工作</th><th scope="col">需要留下的证据</th></tr></thead><tbody><tr><th scope="row">1–2 月</th><td>标出许可点，重复有源和无源采样。按响应和恢复时间确定停驻要求。</td><td>场地草图、采样规程、基线记录</td></tr><tr><th scope="row">3–4 月</th><td>回放有效采样、路线受阻、停驻不稳和读数缺失。对照日志核对图像和读数的采集位置。</td><td>接口日志、异常记录、位姿和时间戳核对表</td></tr><tr><th scope="row">5–6 月</th><td>在相同的未见布局、传感器、气源估计和巡检时限下，对比固定顺序与自适应选点。</td><td>定位误差、未给出估计的比例、误报与决策延迟</td></tr><tr><th scope="row">7–8 月</th><td>在获准的受控环境核验实机到点、停稳和证据导出。请接班人员完成复查任务。</td><td>实机日志、交接记录与复查结果</td></tr></tbody></table></div></section><section id="metrics"><h2>拟验收指标</h2><div aria-label="Project Brief 中的目标，组会确认后纳入试验方案" class="table-scroll" role="region" tabindex="0"><table><caption>Project Brief 中的目标，组会确认后纳入试验方案</caption><thead><tr><th scope="col">项目</th><th scope="col">讨论目标</th></tr></thead><tbody><tr><th scope="row">单源定位</th><td>20 次未见布局仿真中，至少 18 次平面定位误差 ≤1.5 m。超时或无估计计失败。</td></tr><tr><th scope="row">无源误报</th><td>相同试验时限下，20 次无源仿真最多误报 1 次。</td></tr><tr><th scope="row">选点响应</th><td>Jetson Orin NX 回放中，至少 95% 的决策事件在收到输入后 1 秒内发出目标或重试指令。</td></tr><tr><th scope="row">交接复查</th><td>5 个受控案例中至少 4 个，接班人员在 2 分钟内选出正确复查点并引用对应观测。</td></tr></tbody></table></div><p class="source">资料来自小组 Project Brief、原阶段性汇报及团队交接界面概念图。</p></section><div class="related"><a href="../individual/index.html">查看个人课题</a><a href="../research/index.html">看调研任务</a><a href="../news/meeting.html">回到组会议程</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#scope">试点任务与范围</a><a href="#interfaces">五项课题的接口</a><a href="#validation">2027 年验证安排</a><a href="#metrics">拟验收指标</a></nav></div>
 
+
+
+
+
+
+
+<section class="chapter" id="pilot"><h2>首期试点</h2><section id="problem">
+<h3>从气体警情到设备复查</h3>
+
+
+<p>团队在地铁和机场概念模型中推演接警与换班流程。接班人员即使看到地图标记，仍需要区分周边多个阀件。试点因此聚焦一间获准进入的设备间与相邻走廊，将疑似气源和支持判断的停驻点、读数及设备图像汇入同一份记录。</p>
+<details class="detail background-detail"><summary>展开警情背景与出处</summary><p>接到室内气体警情后，巡检人员需要确定下一处该检查的设备。香港中华煤气在 2024 年报告应急队平均 21.12 分钟到场。英国 SGN 南部管网在 2024/25 年有 98.03% 的未受控气体泄漏警情在一小时内到场，换算后有 1.97% 超过一小时。<a href="https://storage.towngas.com/static-site/ESG/ESG-Report-2024/towngas-esgr2024-summary-en.pdf">中华煤气 2024 ESG 报告</a> · <a href="https://www.sgn.co.uk/sites/default/files/media-entities/documents/2025-07/Notice%20of%20Rights%202024%2025%20FINAL.pdf#page=3">SGN 服务表现报告</a></p><p>美国宾夕法尼亚州布里斯托尔 2025 年一宗事故的初步调查记录了地下锅炉房和一楼走廊的气味报告，技术人员随后在地下锅炉房发现一个泄漏的燃气表组阀门。对本项目，这个案例说明交接记录需要分别标注警情位置与待复查的设备。<a href="https://www.ntsb.gov/investigations/Pages/PLD26FR003.aspx">NTSB 初步调查 PLD26FR003</a></p></details></section><section id="scope">
+<h3>试点任务与范围</h3>
+<p>场地运营方确认许可路线、停驻点、房间和设备标签。机器人在许可点采样，定位一个受控测试气源，并用无源试验评估误报。接班人员根据地图上的来源估计、关联观测和漏查点选择下一处复查位置。</p>
+<p>首期采用单区域、单目标、单机器人。跨楼层通行用于导航研究与后续扩展。室外路线、多个同时泄漏的气源和客流场景安排后续评估。</p><div class="gallery brief-scenes">
+<figure class="media">
+<img alt="地铁站概念模型，包含楼梯、站台和设备区域" height="1200" loading="lazy" src="../assets/brief-metro.png" width="2200"/>
+<figcaption>地铁概念场景。用来讨论设备间的准入路线与停驻点。</figcaption>
+</figure>
+<figure class="media">
+<img alt="机场航站楼概念模型，包含候机区和后方的服务通道" height="1200" loading="lazy" src="../assets/brief-airport.png" width="2200"/>
+<figcaption>机场概念场景。用来区分候机区与后方服务通道。</figcaption>
+</figure>
+</div>
+<p class="source">场景图取自 Project Brief。列车资产来源与授权见 <a href="../../../static/models/sources.html">原场景资料</a>。</p>
+</section></section><section class="chapter" id="system"><h2>巡检与交接</h2><section id="workflow">
+<h3>巡检与证据交接流程</h3>
+<p>气流会把气体带离源头。多个停驻点的读数有助于缩小疑似范围，设备图像帮助人确认对象，漏查标记指出哪些位置还需补测。</p><ol class="brief-flow">
+<li><h3>并行整理观测</h3><p>根据相机图像识别候选设备，同时使用此前有效读数更新气源估计及其不确定性。</p></li>
+<li><h3>选择下一个许可点</h3><p>结合气源估计、设备线索、许可边界和可达性发布目标。导航根据实时深度与空间记忆执行，并回报到达或受阻。</p></li>
+<li><h3>停稳后采样</h3><p>到达后检查机身是否停稳并等待传感器响应。有效读数回到气源估计。受阻时重新选点，采样失败时按状态回报决定重试或重选。</p></li>
+<li><h3>生成交接记录</h3><p>数字孪生按任务编号和时间戳关联路线、图像、读数、状态及漏查点。接班人员打开记录，指出下一处检查点并引用对应的观测。</p></li>
+</ol><aside class="note"><p><strong>两类地图用途。</strong> 任务层使用场地图定义许可范围与交接位置。导航层研究如何利用机载观测和空间记忆完成到点。</p></aside>
+</section><section id="interfaces">
+<h3>五项课题的接口</h3>
+<p>统一任务编号、时钟和地图坐标系。保留机器人、相机和气体传感器各自在采集时刻的位姿，并记录目标状态、读数有效性和异常原因。机载采样模块提供气体读数，自适应选点课题负责对接共享气源估计。</p><details class="detail interface-detail"><summary>展开五项课题的交付与接收方</summary><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0">
+<table>
+<caption>个人课题及首期接口</caption>
+<thead><tr><th scope="col">课题</th><th scope="col">输出</th><th scope="col">接收方</th></tr></thead>
+<tbody>
+<tr><th class="wrap-label" scope="row"><a href="../individual/vision.html">设备视觉识别</a></th><td>从相机图像标出阀门、法兰等候选设备，输出类别、置信度和图像索引。</td><td>自适应选点、数字孪生</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.html">自适应采样选点</a></th><td>结合气源估计、可用视觉线索、许可区域和上一停驻结果，发布下一个许可目标。</td><td>导航、停稳与采样</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/navigation.html">无先验地图导航</a></th><td>根据深度、位姿与已走路线到点，回报到达或受阻及当时位姿。</td><td>自适应选点、停稳与采样</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/sensing.html">停稳与机载采样</a></th><td>确认停稳并触发采样，输出带时间戳的有效读数或故障状态。</td><td>气源估计、数字孪生</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.html">空间配准与数字孪生</a></th><td>用激光雷达将轨迹配准到场地模型，关联图像、读数和漏查点，按任务编号导出记录。</td><td>自适应选点、接班复查人员</td></tr>
+</tbody>
+</table>
+</div></details><aside class="note"><p><strong>第一次联调。</strong> 先定一条同层受控路线、一个目标点和一个异常情形。核对成功案例从到达到导出，异常案例从状态报告到重选或重试。</p></aside>
+</section><section id="prototype">
+<h3>原型与一条证据的核对方式</h3><figure class="media handover-figure">
+<img alt="数字孪生交接概念图，包含地图、采样停驻点、疑似区域和关联观测" height="2060" loading="lazy" src="../assets/handover-concept.png" width="3200"/>
+<figcaption>交接界面概念图。位置、读数与设备标签用于说明记录结构。</figcaption>
+</figure>
+<p>四足原型为 Unitree Go2 EDU，搭载 Livox Mid360 和 Jetson Orin NX。ESP32 记录 BME680 的相对气体响应。用背景与受控有源对照测量响应和恢复时间，确定停驻采样窗口与读数间隔。</p>
+<p>在一个已知标记点，记录阀门或法兰的识别结果、图像时间和相机位姿。用设备深度与相机位姿把线索落到场地图，再把同一停驻点的读数按采样时刻与传感器位姿关联。缺失读数保留故障标记。</p>
+<p>界面供接班人员查看关联位置、原始图像、带时间戳的读数、疑似源和漏查点。交接试验以接班人员选出的下一处检查点和引用的观测为结果。</p>
+</section></section><section class="chapter" id="evaluation"><h2>验证与验收</h2><section id="validation">
+<h3>M1–M4 验证安排</h3>
+<ol class="milestones"><li><div class="phase-time"><strong>M1</strong><span>1–2 月</span></div><div><p>标出许可停驻点，记录设备标签，重复有源和无源测量。</p><p class="phase-output"><strong>核对交付</strong> 路线与采样规程、响应和恢复时间、仿真统一时限。</p></div></li><li><div class="phase-time"><strong>M2</strong><span>3–4 月</span></div><div><p>回放有效采样、路线受阻、停驻不稳和读数缺失。</p><p class="phase-output"><strong>核对交付</strong> 逐项核对图像与读数的采集位置，测量一次有效读数和一次失败报告的选点响应。</p></div></li><li><div class="phase-time"><strong>M3</strong><span>5–6 月</span></div><div><p>在相同的未见布局、传感器、估计方法和巡检时限下，对比固定顺序与自适应选点。</p><p class="phase-output"><strong>核对交付</strong> 按风速与通道受阻后不可达点比例记录条件，同时报告定位误差、缺失估计率及误报率。</p></div></li><li><div class="phase-time"><strong>M4</strong><span>7–8 月</span></div><div><p>在受控房间沿固定停驻点路线验证实机到达、停稳、采样和导出。</p><p class="phase-output"><strong>核对交付</strong> 对照日志核验 5 个受控案例的复查点、引用的证据和用时。</p></div></li></ol><p>巡检时限包含行走、停稳与采样。记录有源且给出估计的试验的定位误差中位数，同时把所有有源试验中的无估计比例和所有无源试验中的误报率单独报告。关闭视觉线索的对照用于评估图像对选点的作用。</p>
+</section><section id="metrics">
+<h3>拟验收指标与现场准备</h3>
+<div aria-label="Project Brief 中的拟验收目标，待 M1 确定统一时限并审议" class="table-scroll" role="region" tabindex="0">
+<table>
+<caption>Project Brief 中的拟验收目标，待 M1 确定统一时限并审议</caption>
+<thead><tr><th scope="col">项目</th><th scope="col">目标</th></tr></thead>
+<tbody>
+<tr><th class="wrap-label" scope="row">单源定位（M3）</th><td>20 次未见布局仿真中，至少 18 次平面定位误差 ≤1.5 m。超时与无估计均计为失败。</td></tr>
+<tr><th class="wrap-label" scope="row">无源误报（M3）</th><td>相同试验时限下，20 次无源仿真最多误报 1 次。</td></tr>
+<tr><th class="wrap-label" scope="row">选点响应（M3）</th><td>Jetson Orin NX 回放中，从收到有效读数或失败报告起，至少 95% 的决策事件在 1 秒内发出目标或重试指令。</td></tr>
+<tr><th class="wrap-label" scope="row">接班复查（M4）</th><td>5 个受控案例中至少 4 个，接班人员打开导出后 2 分钟内指出正确复查点，并引用与日志相符的观测。</td></tr>
+</tbody>
+</table>
+</div><p>正式进场前与运营方和巡检人员核对准入、相机使用和对现场人员的影响。进场延期时先在受控房间验证。若测试响应与背景难以区分，先用模拟读数联调，同时由传感顾问复核传感器。</p><p class="source">项目方案、阶段与目标依据 Proposal Brief。正式答辩窗口见 <a href="../news/pqa.html#schedule">PQA 官方时间线</a>。</p>
+</section></section><div class="related"><a href="../individual/index.html">查看个人课题</a><a href="../research/index.html">查看调研任务</a><a href="../news/meeting.html">回到组会议程</a></div></article>
+<nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#pilot">首期试点</a><a href="#system">巡检与交接</a><a href="#evaluation">验证与验收</a></nav>
+</div>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p><p><a href="../../../proposal.html?lang=zh">完整研究提案</a></p></div></footer>
 </body>
