@@ -134,6 +134,11 @@
     const toggle = document.getElementById("language-toggle");
     toggle.setAttribute("aria-label", next === "en" ? "切换为中文" : "Switch to English");
     toggle.setAttribute("aria-pressed", String(next === "en"));
+    const teamHome = document.querySelector("[data-team-home]");
+    if (teamHome) {
+      teamHome.textContent = next === "en" ? "Team home" : "团队主页";
+      teamHome.href = next === "en" ? "./index.en.html" : "./index.html";
+    }
     document.querySelectorAll("[data-outline-link]").forEach(link => {
       link.href = `./static/docs/proposal-outline-${next}.md`;
     });
@@ -179,5 +184,7 @@
   });
   let preferred = "zh";
   try { if (localStorage.getItem("proposal-language") === "en") preferred = "en"; } catch { /* Default to Chinese. */ }
+  const requestedLanguage = new URLSearchParams(location.search).get("lang");
+  if (requestedLanguage === "en" || requestedLanguage === "zh") preferred = requestedLanguage;
   setLanguage(preferred);
 })();
