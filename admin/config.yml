@@ -8,8 +8,8 @@ backend:
 publish_mode: editorial_workflow
 site_url: https://cjjj0416.github.io/FA-RBPF_GSL.github.io/
 display_url: https://cjjj0416.github.io/FA-RBPF_GSL.github.io/
-media_folder: output/group-meeting/assets/cms
-public_folder: /FA-RBPF_GSL.github.io/output/group-meeting/assets/cms
+media_folder: output/group-meeting/assets
+public_folder: /FA-RBPF_GSL.github.io/output/group-meeting/assets
 locale: zh_Hans
 
 collections:

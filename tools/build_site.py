@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 MEETING = Path("output/group-meeting")
-ASSET_PREFIX = "/FA-RBPF_GSL.github.io/output/group-meeting/assets/cms/"
+ASSET_PREFIX = "/FA-RBPF_GSL.github.io/output/group-meeting/assets/"
 LANGUAGES = {"zh": ".html", "en": ".en.html"}
 COLLECTIONS = ("news", "individual", "research")
 SHELLS = {"news": "quadruped-navigation-2026-12-14", "individual": "adaptive-sampling", "research": "campus-exchange"}
@@ -62,7 +62,7 @@ def safe_url(value, *, allow_mail=False):
     schemes = ("", "http", "https", "mailto") if allow_mail else ("", "http", "https")
     if parts.scheme not in schemes or value.startswith("//"):
         raise ValueError(f"Unsupported link or media URL: {value}")
-    return value.replace(ASSET_PREFIX, "../assets/cms/", 1) if value.startswith(ASSET_PREFIX) else value
+    return value.replace(ASSET_PREFIX, "../assets/", 1) if value.startswith(ASSET_PREFIX) else value
 
 
 def checked_fragment(markup):

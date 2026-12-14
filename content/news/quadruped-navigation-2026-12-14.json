@@ -18,37 +18,37 @@
         "items": [
           {
             "title": "平地连续横沟",
-            "image": "../assets/navigation-trenches-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-trenches-demo-2026-12-14.gif",
             "alt": "平地横沟仿真动图，白圈标出四足机器人，机器人沿通道绕过连续横沟",
             "caption": "机器人通过有三道连续横沟的通道，32.44 秒到达终点。",
-            "poster": "../assets/navigation-trenches-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-trenches-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "横沟楼梯上行",
-            "image": "../assets/navigation-stairs-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-stairs-demo-2026-12-14.gif",
             "alt": "楼梯仿真动图，白圈内的四足机器人沿带横沟的楼梯向上行进",
             "caption": "三组设置各测 3 次，9 次均通过楼梯上的三道横沟并到达终点。最快一组的到达时间中位数为 32.18 秒。",
-            "poster": "../assets/navigation-stairs-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-stairs-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "均匀圆柱阵",
-            "image": "../assets/navigation-cylinders-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-cylinders-demo-2026-12-14.gif",
             "alt": "圆柱阵仿真动图，白圈内的四足机器人从排列成阵的圆柱之间穿过",
             "caption": "机器人穿过分布规则的圆柱障碍并抵达终点，用时 49.78 秒。",
-            "poster": "../assets/navigation-cylinders-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-cylinders-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "户外侵蚀地形",
-            "image": "../assets/navigation-erosion-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-erosion-demo-2026-12-14.gif",
             "alt": "户外地形仿真动图，白圈内的四足机器人绕过侵蚀坑和弧形冲沟",
             "caption": "机器人从一处侵蚀坑和一处弧形冲沟侧边绕行，53.58 秒到达终点。",
-            "poster": "../assets/navigation-erosion-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-erosion-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           }
@@ -82,37 +82,37 @@
         "items": [
           {
             "title": "Successive trenches on flat ground",
-            "image": "../assets/navigation-trenches-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-trenches-demo-2026-12-14.gif",
             "alt": "Flat-ground simulation clip with the quadruped circled in white as it bypasses successive trenches",
             "caption": "The quadruped navigated a corridor with three successive trenches and reached the goal in 32.44 seconds.",
-            "poster": "../assets/navigation-trenches-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-trenches-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "Stairs interrupted by trenches",
-            "image": "../assets/navigation-stairs-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-stairs-demo-2026-12-14.gif",
             "alt": "Stair simulation clip with the quadruped circled in white as it climbs the stairs interrupted by trenches",
             "caption": "Three configurations ran three times each. All nine runs crossed the three stair trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.",
-            "poster": "../assets/navigation-stairs-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-stairs-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "Regular cylinder array",
-            "image": "../assets/navigation-cylinders-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-cylinders-demo-2026-12-14.gif",
             "alt": "Cylinder-array simulation clip with the quadruped circled in white as it moves between the cylinders",
             "caption": "The quadruped navigated through the regularly spaced obstacles and reached the goal in 49.78 seconds.",
-            "poster": "../assets/navigation-cylinders-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-cylinders-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           },
           {
             "title": "Eroded outdoor terrain",
-            "image": "../assets/navigation-erosion-demo-2026-12-14.gif",
+            "image": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-erosion-demo-2026-12-14.gif",
             "alt": "Outdoor simulation clip with the quadruped circled in white as it skirts an erosion pit and a curved gully",
             "caption": "The quadruped skirted an erosion pit and a curved gully and reached the goal in 53.58 seconds.",
-            "poster": "../assets/navigation-erosion-demo-2026-12-14.webp",
+            "poster": "/FA-RBPF_GSL.github.io/output/group-meeting/assets/navigation-erosion-demo-2026-12-14.webp",
             "width": 432,
             "height": 243
           }
