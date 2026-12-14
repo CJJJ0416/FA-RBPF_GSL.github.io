@@ -8,7 +8,7 @@ import shutil
 from datetime import date
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import markdown
 import yaml
@@ -163,21 +163,29 @@ def read_records():
     return records
 
 
-def news_card(entry, lang, collection, *, heading="h2", rel_prefix=""):
+def news_item(entry, lang, collection, *, rel_prefix=""):
     section = entry[lang]
-    suffix = LANGUAGES[lang]
-    default_link = f"{rel_prefix}{entry['slug']}{suffix}"
-    href = escape(safe_url(section.get("link") or default_link), quote=True)
     category = entry.get("category") or collection
-    category_label = escape(section.get("label") or CATEGORIES[category][lang == "en"])
-    day = entry.get("date") or ""
-    title = escape(section["title"])
-    summary = escape(section["summary"])
+    default_link = f"{rel_prefix}{entry['slug']}{LANGUAGES[lang]}"
+    return {
+        "date": entry.get("date") or "",
+        "category": category,
+        "category_label": section.get("label") or CATEGORIES[category][lang == "en"],
+        "href": safe_url(section.get("link") or default_link),
+        "title": section["title"],
+        "summary": section["summary"],
+    }
+
+
+def news_card(item, *, heading="h2"):
+    day = escape(item["date"])
+    category = escape(item["category"], quote=True)
+    href = escape(item["href"], quote=True)
     stamp = f'<time datetime="{day}">{day}</time>' if day else ""
     return (
         f'<article class="news-row" data-category="{category}"><div class="record-meta">'
-        f'{stamp}<span>{category_label}</span></div><div><{heading}><a href="{href}">'
-        f'{title}</a></{heading}><p>{summary}</p></div></article>'
+        f'{stamp}<span>{escape(item["category_label"])}</span></div><div><{heading}><a href="{href}">'
+        f'{escape(item["title"])}</a></{heading}><p>{escape(item["summary"])}</p></div></article>'
     )
 
 
@@ -271,16 +279,21 @@ def render_collections(records, output):
         for collection in ("individual", "research") for entry in records[collection]
         if entry.get("announce") and entry["slug"] != "index"
     )
+    archive = f"{MEETING.as_posix()}/news/"
+    ordered = newest_news(pairs)
+    feed = {"schema_version": 1, "locales": {}}
     for lang, suffix in LANGUAGES.items():
-        cards = []
-        for entry, collection in newest_news(pairs):
-            prefix = "" if collection == "news" else f"../{collection}/"
-            cards.append(news_card(entry, lang, collection, rel_prefix=prefix))
+        items = [
+            news_item(entry, lang, collection, rel_prefix="" if collection == "news" else f"../{collection}/")
+            for entry, collection in ordered
+        ]
+        archive_url = f"{archive}index{suffix}"
+        feed["locales"][lang] = [dict(item, href=urljoin(archive_url, item["href"])) for item in items]
         news_list = output / MEETING / "news" / f"index{suffix}"
         page = soup(news_list.read_text(encoding="utf-8"))
         rows = page.select_one("[data-archive] .archive-list")
-        replace_contents(rows, fragment("".join(cards)))
-        count = len(cards)
+        replace_contents(rows, fragment("".join(map(news_card, items))))
+        count = len(items)
         label = f"{count} 条记录" if lang == "zh" else f"{count} {'update' if count == 1 else 'updates'}"
         replace_contents(page.select_one("[data-results]"), label)
         news_list.write_text(str(page), encoding="utf-8")
@@ -292,7 +305,7 @@ def render_collections(records, output):
         individual_list.write_text(str(page), encoding="utf-8")
 
         activities = newest_news([(entry, "research") for entry in records["research"] if entry["slug"] != "index"])
-        research_cards = "".join(news_card(entry, lang, "research", heading="h3") for entry, _ in activities)
+        research_cards = "".join(news_card(news_item(entry, lang, "research"), heading="h3") for entry, _ in activities)
         for collection in COLLECTIONS:
             expected = {f"{entry['slug']}{suffix}" for entry in records[collection] if not entry[lang].get("link")}
             expected.add(f"index{suffix}")
@@ -302,6 +315,7 @@ def render_collections(records, output):
             for entry in records[collection]:
                 if not entry[lang].get("link"):
                     render_article(collection, entry, lang, output, research_cards)
+    (output / "updates.json").write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def output_admin(output, oauth_base_url, local_cms):

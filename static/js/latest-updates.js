@@ -3,30 +3,13 @@
 const latestUpdates = document.querySelector("[data-latest-updates]");
 
 if (latestUpdates && ["http:", "https:"].includes(location.protocol)) {
-  const archiveURL = latestUpdates.querySelector("[data-news-archive]").href;
+  const updatesURL = new URL("updates.json", document.baseURI);
   const latestList = latestUpdates.querySelector("[data-latest-list]");
+  const language = document.documentElement.lang.toLowerCase().split("-")[0];
   const entryLimit = 3;
   const refreshInterval = 60_000;
   let shown = "";
   let refreshing = false;
-
-  function readEntry(row) {
-    const time = row.querySelector("time[datetime]");
-    const link = row.querySelector("h2 a[href]");
-    if (!time || !link || !Number.isFinite(Date.parse(time.dateTime))) return null;
-
-    const href = new URL(link.getAttribute("href"), archiveURL);
-    if (!["http:", "https:"].includes(href.protocol)) return null;
-
-    return {
-      date: time.dateTime,
-      dateLabel: time.textContent.trim(),
-      category: row.querySelector(".record-meta span")?.textContent.trim() || "",
-      title: link.textContent.trim(),
-      href: href.href,
-      summary: row.querySelector("p")?.textContent.trim() || "",
-    };
-  }
 
   function renderEntry(entry) {
     const row = document.createElement("article");
@@ -35,11 +18,11 @@ if (latestUpdates && ["http:", "https:"].includes(location.protocol)) {
     meta.className = "record-meta";
     const time = document.createElement("time");
     time.dateTime = entry.date;
-    time.textContent = entry.dateLabel;
+    time.textContent = entry.date;
     meta.append(time);
-    if (entry.category) {
+    if (entry.category_label) {
       const category = document.createElement("span");
-      category.textContent = entry.category;
+      category.textContent = entry.category_label;
       meta.append(category);
     }
 
@@ -63,15 +46,19 @@ if (latestUpdates && ["http:", "https:"].includes(location.protocol)) {
     if (refreshing || document.hidden) return;
     refreshing = true;
     try {
-      const response = await fetch(archiveURL, { cache: "no-cache" });
+      const response = await fetch(updatesURL, { cache: "no-cache" });
       if (!response.ok) return;
-      const archive = new DOMParser().parseFromString(await response.text(), "text/html");
-      const rows = archive.querySelector("[data-archive] .archive-list");
-      if (!rows) return;
-      const entries = Array.from(rows.querySelectorAll(".news-row"), readEntry)
-        .filter(Boolean)
-        .sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
-        .slice(0, entryLimit);
+      const feed = await response.json();
+      const localized = feed.locales?.[language];
+      if (feed.schema_version !== 1 || !Array.isArray(localized)) return;
+      const entries = [];
+      for (const entry of localized) {
+        if (!entry || !entry.title || !entry.href || !Number.isFinite(Date.parse(entry.date))) continue;
+        const href = new URL(entry.href, updatesURL);
+        if (!["http:", "https:"].includes(href.protocol)) continue;
+        entries.push({ ...entry, href: href.href });
+        if (entries.length === entryLimit) break;
+      }
 
       const signature = JSON.stringify(entries);
       if (signature !== shown) {
