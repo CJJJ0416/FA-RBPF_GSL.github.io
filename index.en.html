@@ -9,6 +9,7 @@
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/team.css">
   <script defer src="static/js/team.js"></script>
+  <script defer src="static/js/inspection.js"></script>
   <script defer src="static/js/latest-updates.js?v=3"></script>
 </head>
 <body class="project-home">
@@ -23,11 +24,11 @@
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <p class="meta">Red Bird MPhil</p>
-          <h1>Gas leak localization and robotic inspection</h1>
+          <h1>Gas leak localization and <span>robotic inspection</span></h1>
           <p class="lead" id="abstract">A quadruped searches equipment rooms and corridors for potential gas leaks and links inspection images and gas readings to locations for follow-up.</p>
           <div class="link-group">
-            <a class="button primary" id="scenarios" href="output/group-meeting/major/index.en.html">Explore the project</a>
-            <a class="button" href="output/group-meeting/experiments/index.en.html">View experiments</a>
+            <a class="button primary" href="#method" data-start-tour>Play walkthrough</a>
+            <a class="button" id="scenarios" href="output/group-meeting/major/index.en.html">Explore the project →</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -36,22 +37,12 @@
       </div>
     </header>
 
-    <section class="wrap home-section" aria-labelledby="project-contents">
+    <section class="wrap home-section home-workflow" id="method" aria-labelledby="project-contents">
       <div class="section-heading">
-        <h2 id="project-contents">Research areas</h2>
+        <h2 id="project-contents">One inspection, five research areas</h2>
         <a href="output/group-meeting/individual/index.en.html">All research areas →</a>
       </div>
-      <div class="area-grid" data-research-areas></div>
-    </section>
-
-    <section class="home-system" aria-labelledby="method">
-      <div class="wrap home-section">
-        <div class="section-heading">
-          <h2 id="method">System architecture</h2>
-          <a id="validation" href="output/group-meeting/major/index.en.html#validation">Validation plan →</a>
-        </div>
-        <div data-system></div>
-      </div>
+      <div data-system></div>
     </section>
 
     <section class="wrap home-section" aria-labelledby="experiments">

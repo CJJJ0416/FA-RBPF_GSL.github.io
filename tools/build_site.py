@@ -15,6 +15,7 @@ import markdown
 import yaml
 from bs4 import BeautifulSoup
 from sections import MENU, Sections, media, put, upload
+from team_diagram import team_diagram
 
 ROOT = Path(__file__).resolve().parents[1]
 MEETING = Path("output/group-meeting")
@@ -402,8 +403,10 @@ def render_collections(records, output):
             latest_list.attrs.pop("hidden", None)
         base = MEETING.as_posix() + "/"
         sections.frame(home, "")
-        put(home.select_one("[data-research-areas]"), sections.area_cards(base))
-        put(home.select_one("[data-system]"), sections.system(base))
+        put(
+            home.select_one("[data-system]"),
+            team_diagram(sections.areas, base, suffix, english=lang == "en"),
+        )
         featured = [item for item in items if item["featured"]][:3]
         featured_cards = sections.cards(featured, base)
         if len(featured) < 3:
@@ -532,12 +535,11 @@ def output_local_admin(output, local_cms):
     config_path = output / "admin/config.yml"
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     config["local_backend"] = True
-    config_path.write_text(
-        yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8"
-    )
+    config_path.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
     page = output / "admin/advanced.html"
     html = page.read_text(encoding="utf-8")
     page.write_text(html.replace('data-cms-mode="pending"', 'data-cms-mode="local"'), encoding="utf-8")
+
 
 def source_record(path):
     data = (ROOT / path).read_bytes()

@@ -9,6 +9,7 @@
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/team.css">
   <script defer src="static/js/team.js"></script>
+  <script defer src="static/js/inspection.js"></script>
   <script defer src="static/js/latest-updates.js?v=3"></script>
 </head>
 <body class="project-home">
@@ -23,11 +24,11 @@
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <p class="meta">Red Bird MPhil</p>
-          <h1>气体泄漏定位<br>与智能巡检</h1>
+          <h1>气体泄漏定位<br>与<span>智能巡检</span></h1>
           <p class="lead" id="abstract">四足机器人在设备间和走廊搜寻疑似气源，把设备图像、采样位置和气体读数整理成可复查的巡检记录。</p>
           <div class="link-group">
-            <a class="button primary" id="scenarios" href="output/group-meeting/major/index.html">了解项目</a>
-            <a class="button" href="output/group-meeting/experiments/index.html">查看实验</a>
+            <a class="button primary" href="#method" data-start-tour>演示巡检流程</a>
+            <a class="button" id="scenarios" href="output/group-meeting/major/index.html">了解项目 →</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -36,22 +37,12 @@
       </div>
     </header>
 
-    <section class="wrap home-section" aria-labelledby="project-contents">
+    <section class="wrap home-section home-workflow" id="method" aria-labelledby="project-contents">
       <div class="section-heading">
-        <h2 id="project-contents">研究方向</h2>
-        <a href="output/group-meeting/individual/index.html">查看全部方向 →</a>
+        <h2 id="project-contents">一次巡检，五个研究方向</h2>
+        <a href="output/group-meeting/individual/index.html">全部研究方向 →</a>
       </div>
-      <div class="area-grid" data-research-areas></div>
-    </section>
-
-    <section class="home-system" aria-labelledby="method">
-      <div class="wrap home-section">
-        <div class="section-heading">
-          <h2 id="method">系统架构</h2>
-          <a id="validation" href="output/group-meeting/major/index.html#validation">查看验证计划 →</a>
-        </div>
-        <div data-system></div>
-      </div>
+      <div data-system></div>
     </section>
 
     <section class="wrap home-section" aria-labelledby="experiments">

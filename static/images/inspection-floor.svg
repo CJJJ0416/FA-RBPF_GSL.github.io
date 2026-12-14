@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" fill="none">
+  <defs>
+    <pattern id="floor" width="96" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 0L96 48M0 48L96 0" stroke="#83ace5" stroke-opacity=".3" stroke-width=".8"/>
+      <circle cx="48" cy="24" r="1.4" fill="#98b8e7"/>
+    </pattern>
+    <radialGradient id="light">
+      <stop stop-color="white" stop-opacity=".88"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><ellipse cx="442" cy="304" rx="440" ry="260" fill="url(#light)"/></mask>
+    <radialGradient id="platform">
+      <stop stop-color="#6b93c7" stop-opacity=".27"/>
+      <stop offset=".8" stop-color="#7eaeeb" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#73aaff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g mask="url(#fade)">
+    <rect width="840" height="560" fill="url(#floor)"/>
+    <g stroke-linejoin="round" stroke="#91b4e8" stroke-width="1.2" fill="#e5f1ff">
+      <path d="M48 264L240 168L288 192V168L240 144L48 240ZM48 240L240 144V168M144 192V144L240 96L336 144V192L288 168V120M240 144V96"/>
+      <path d="M576 96L768 192V240L720 264V216L576 144ZM576 96L528 120L720 216L768 192M528 120V168L576 192V144"/>
+      <path d="M576 384L672 336V288L768 240V288L672 336M672 288L576 336V384M672 288L720 312V360L624 408V360L720 312M576 336L624 360"/>
+      <path d="M96 336L192 384L144 408L48 360V312L144 360V408M48 312L96 288L192 336L144 360M192 336V384"/>
+    </g>
+    <path d="M48 312L192 240Q216 228 240 240L384 312Q408 324 432 312L600 228Q624 216 648 228L744 276" stroke="#5286ee" stroke-width="2.2" stroke-dasharray="6 6"/>
+    <g stroke="#5487e7" fill="#fff" stroke-width="2.5">
+      <circle cx="624" cy="222" r="5"/><circle cx="216" cy="234" r="5"/>
+    </g>
+  </g>
+  <ellipse cx="420" cy="364" rx="225" ry="83" fill="url(#platform)"/>
+  <g stroke="#6297ee">
+    <ellipse cx="420" cy="364" rx="223" ry="79" stroke-opacity=".32"/>
+    <ellipse cx="420" cy="364" rx="249" ry="92" stroke-opacity=".45" stroke-dasharray="3 8"/>
+    <path d="M197 364a223 79 0 0 1 49-49m397 49a223 79 0 0 1-49 49" stroke-width="2"/>
+  </g>
+</svg>

@@ -89,17 +89,6 @@ class Sections:
             )
         return "".join(rows)
 
-    def area_cards(self, base):
-        cards = []
-        for key, area in self.areas.items():
-            title = esc(area["title"])
-            question = esc(area.get("question") or area["summary"])
-            cards.append(
-                f'<a class="area-card" href="{base}individual/{key}{self.s}">'
-                f'<h3>{title}</h3><p>{question}</p><span aria-hidden="true">↗</span></a>'
-            )
-        return "".join(cards)
-
     def system(self, base):
         steps = [
             ("vision", "识别设备", "Identify equipment"),
@@ -109,22 +98,22 @@ class Sections:
         ]
 
         def area_link(key, zh, en):
-            return f'<a href="{base}individual/{key}{self.s}">{self.t(zh,en)}</a>'
+            return f'<a href="{base}individual/{key}{self.s}">{self.t(zh, en)}</a>'
 
         nodes = [f"<li>{area_link(key, zh, en)}</li>" for key, zh, en in steps]
         twin = area_link("digital-twin", "数字孪生", "Digital twin")
         records = self.t(
-            "识别、导航和采样产生的设备图像、轨迹与读数汇入数字孪生，供现场复查。",
-            "Equipment images, routes and gas readings feed into the digital twin for follow-up.",
+            "把设备图像、行走轨迹和气体读数汇成同一份记录，供现场复查。",
+            "Equipment images, routes and gas readings form a shared record for follow-up.",
         )
         feedback = self.t(
             "路线受阻、气体读数更新或发现漏查点后，任务规划会重新选择采样位置。",
             "Blocked routes, new readings and missed locations inform the next sampling decision.",
         )
+        footer = f'<p class="system-feedback"><span aria-hidden="true">↶</span> {feedback}</p>'
         return (
             f'<div class="system-flow"><ol class="system-steps">{"".join(nodes)}</ol>'
-            f'<div class="system-record"><strong>{twin}</strong><p>{records}</p></div>'
-            f'<p class="system-feedback"><span aria-hidden="true">↶</span> {feedback}</p></div>'
+            f'<div class="system-record">{twin}<p>{records}</p></div>{footer}</div>'
         )
 
     def links(self, key):

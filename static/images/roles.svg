@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <symbol id="vision" viewBox="0 0 64 64">
+    <g fill="none" stroke="#7153c7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 22V12h11m26 0h11v10M8 42v10h11m26 0h11V42"/>
+      <path fill="#eee9ff" d="M11 32Q32 5 53 32Q32 59 11 32Z"/>
+      <circle cx="32" cy="32" r="9" fill="#ad9afb"/><circle cx="32" cy="32" r="3" fill="#fff" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="sensing" viewBox="0 0 64 64">
+    <g fill="none" stroke="#008e89" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="32" cy="32" r="24" fill="#e1f9f6" stroke-width="1.4" stroke-dasharray="2 5"/>
+      <path d="M6 33h12l5-11 7 23 7-31 5 25 5-10 3 4h8" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="estimate" viewBox="0 0 64 64">
+    <g fill="#fff0d3" stroke="#cc8018" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 34C9 22 12 8 28 8s31 8 28 27-21 24-31 20S6 46 8 34Z"/>
+      <path d="M19 30C21 18 29 14 40 20s8 21-2 25-22-1-19-15Z" fill="#ffdb90"/>
+      <circle cx="32" cy="32" r="5" fill="#c9790a"/>
+    </g>
+  </symbol>
+  <symbol id="adaptive-sampling" viewBox="0 0 64 64">
+    <g stroke="#acddff" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 7v8m10-8v8m10-8v8M22 49v8m10-8v8m10-8v8M7 22h8m-8 10h8m-8 10h8m34-20h8m-8 10h8m-8 10h8"/>
+      <rect x="15" y="15" width="34" height="34" rx="7" fill="#2b61bd"/>
+      <path d="M23 30l9-5 9 5v7l-9 5-9-5zM23 30l9 5 9-5m-9 5v7" fill="#a3caff" stroke="#fff"/>
+    </g>
+  </symbol>
+  <symbol id="digital-twin" viewBox="0 0 64 64">
+    <g stroke="#2e63cf" stroke-width="2" fill="#dceaff" stroke-linejoin="round">
+      <path d="M4 39l28-14 28 14-28 15zM4 45l28 15 28-15" fill="#eaf4ff"/>
+      <path d="M13 16l19-10 19 10v22L32 48 13 38z"/>
+      <path d="M32 26l19-10v22L32 48z" fill="#83b4ff"/>
+      <path d="M13 16l19 10v22" fill="none"/>
+      <path d="M13 27l19 10 19-10M22 43V21l19-10M42 43V21L23 11" fill="none" stroke-width="1.2"/>
+    </g>
+  </symbol>
+  <symbol id="navigation" viewBox="0 0 64 64">
+    <g fill="none" stroke="#2965db" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 49h26c10 0 10-13 0-13H23c-11 0-11-15 0-15h9" stroke-dasharray="3 5"/>
+      <circle cx="10" cy="49" r="4" fill="#a9c9ff"/>
+      <path d="M26 19L56 7 44 37l-4-14z" fill="#90beff"/><path d="M26 19L56 7 40 23Z" fill="#d2e8ff"/>
+    </g>
+  </symbol>
+</svg>
