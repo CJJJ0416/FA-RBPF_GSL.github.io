@@ -48,12 +48,12 @@ async function showAssembly() {
     orbit.maxDistance = 4;
     orbit.minPolarAngle = .05;
     orbit.maxPolarAngle = Math.PI - .05;
-    const defaultAngle = new THREE.Vector3(.92, .62, 1.6).normalize();
+    const defaultAngle = new THREE.Vector3(-.69, .67, 1.84).normalize();
 
     const loader = new PLYLoader();
     const [geometry, guardGeometry] = await Promise.all([
-      loader.loadAsync(new URL('../models/go2-mid360.ply', import.meta.url).href),
-      loader.loadAsync(new URL('../models/go2-mid360-guard.ply', import.meta.url).href),
+      loader.loadAsync(new URL('../models/go2-mid360.ply?v=front4-v1', import.meta.url).href),
+      loader.loadAsync(new URL('../models/go2-mid360-guard.ply?v=front4-v1', import.meta.url).href),
     ]);
     const material = new THREE.MeshStandardMaterial({
       vertexColors: true,
@@ -61,13 +61,14 @@ async function showAssembly() {
       side: THREE.DoubleSide,
     });
     const guard = new THREE.Mesh(guardGeometry, material);
+    guard.visible = toolbar.querySelector('[data-view="guard"]').getAttribute('aria-pressed') === 'true';
     scene.add(new THREE.Mesh(geometry, material), guard);
 
     geometry.computeBoundingBox();
     guardGeometry.computeBoundingBox();
     const assembly = geometry.boundingBox.clone().union(guardGeometry.boundingBox).getBoundingSphere(new THREE.Sphere());
-    // The Xacro lidar origin is (0.3367, 0, 0.2218) in the robot's Z-up frame.
-    const mount = new THREE.Sphere(new THREE.Vector3(.317, .128, 0), .145);
+    // Frame the front shoulder feet and tilted sensor together in the Y-up export.
+    const mount = new THREE.Sphere(new THREE.Vector3(.153, .154, 0), .123);
     let frame = 0;
     function render() {
       if (frame || viewer.dataset.state !== 'ready') return;
