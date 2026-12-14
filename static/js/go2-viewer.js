@@ -18,6 +18,42 @@ function setState(state) {
   toolbar.hidden = help.hidden = state !== 'ready';
 }
 
+// Reverse tools/pack_go2.py. The decoded buffer is the original PLY, including
+// normals, vertex colours, face order, header and any trailing edges.
+async function bundledMesh(name) {
+  const loader = new PLYLoader();
+  const url = new URL(`../models/${name}.bin?v=front4-v1`, import.meta.url);
+  if (viewer.dataset.guardTop && 'DecompressionStream' in window) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw Error('Packed mesh unavailable');
+      const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+      const buffer = await new Response(stream).arrayBuffer();
+      const info = new DataView(buffer);
+      const bytes = new Uint8Array(buffer, 12);
+      const ply = bytes.slice();
+      let start = info.getUint32(0, true);
+      for (const [count, stride] of [[info.getUint32(4, true), 28], [info.getUint32(8, true), 13]]) {
+        const end = start + count * stride;
+        if (end > bytes.length) throw Error('Invalid mesh size');
+        let cursor = start;
+        for (let column = 0; column < stride; column++) {
+          let value = 0;
+          for (let i = start + column; i < end; i += stride) {
+            value = (value + bytes[cursor++]) & 255;
+            ply[i] = value;
+          }
+        }
+        start = end;
+      }
+      return loader.parse(ply.buffer);
+    } catch (error) {
+      console.warn('Falling back to the original PLY.', error);
+    }
+  }
+  return loader.loadAsync(new URL(`../models/${name}.ply?v=front4-v1`, import.meta.url).href);
+}
+
 async function showAssembly() {
   setState('loading');
   let renderer;
@@ -50,7 +86,7 @@ async function showAssembly() {
     orbit.maxPolarAngle = Math.PI - .05;
     const defaultAngle = new THREE.Vector3(-.69, .67, 1.84).normalize();
 
-    let assembly, guard;
+    let assembly, guard, material;
     if (viewer.dataset.assembly) {
       const { readAssembly } = await import('./assembly.js');
       const url = viewer.dataset.assembly;
@@ -60,23 +96,17 @@ async function showAssembly() {
       scene.add(model);
       assembly = new THREE.Sphere(new THREE.Vector3(), .46);
     } else {
-      const loader = new PLYLoader();
-      const [geometry, guardGeometry] = await Promise.all([
-        loader.loadAsync(new URL('../models/go2-mid360.ply?v=front4-v1', import.meta.url).href),
-        loader.loadAsync(new URL('../models/go2-mid360-guard.ply?v=front4-v1', import.meta.url).href),
-      ]);
-      const material = new THREE.MeshStandardMaterial({
+      const geometry = await bundledMesh('go2-mid360');
+      material = new THREE.MeshStandardMaterial({
         vertexColors: true,
         roughness: .68,
         side: THREE.DoubleSide,
       });
-      guard = new THREE.Mesh(guardGeometry, material);
-      guard.visible = toolbar.querySelector('[data-view="guard"]').getAttribute('aria-pressed') === 'true';
-      scene.add(new THREE.Mesh(geometry, material), guard);
-
+      scene.add(new THREE.Mesh(geometry, material));
       geometry.computeBoundingBox();
-      guardGeometry.computeBoundingBox();
-      assembly = geometry.boundingBox.clone().union(guardGeometry.boundingBox).getBoundingSphere(new THREE.Sphere());
+      const bounds = geometry.boundingBox.clone();
+      if (viewer.dataset.guardTop) bounds.max.y = Math.max(bounds.max.y, Number(viewer.dataset.guardTop));
+      assembly = bounds.getBoundingSphere(new THREE.Sphere());
     }
     // Frame the front shoulder feet and tilted sensor together in the Y-up export.
     const mount = new THREE.Sphere(new THREE.Vector3(.153, .154, 0), .123);
@@ -159,9 +189,29 @@ async function showAssembly() {
     toolbar.querySelector('[data-view="closer"]').addEventListener('click', () => zoom(.8));
     toolbar.querySelector('[data-view="farther"]').addEventListener('click', () => zoom(1.25));
     toolbar.querySelector('[data-view="mount"]')?.addEventListener('click', () => fit(mount));
-    toolbar.querySelector('[data-view="guard"]')?.addEventListener('click', event => {
+    toolbar.querySelector('[data-view="guard"]')?.addEventListener('click', async event => {
+      const button = event.currentTarget;
+      if (!guard) {
+        const label = button.textContent;
+        button.disabled = true;
+        button.textContent = '…';
+        try {
+          guard = new THREE.Mesh(await bundledMesh('go2-mid360-guard'), material);
+          guard.visible = false;
+          scene.add(guard);
+          status.hidden = true;
+        } catch (error) {
+          status.textContent = document.documentElement.lang === 'en'
+            ? 'Could not load the guard. Try again.' : '保护架加载失败，请重试。';
+          status.hidden = false;
+          return;
+        } finally {
+          button.textContent = label;
+          button.disabled = false;
+        }
+      }
       guard.visible = !guard.visible;
-      event.currentTarget.setAttribute('aria-pressed', String(guard.visible));
+      button.setAttribute('aria-pressed', String(guard.visible));
       render();
     });
     toolbar.querySelector('[data-view="reset"]').addEventListener('click', () => fit(assembly));

@@ -14,6 +14,7 @@ from urllib.parse import urljoin, urlsplit
 import markdown
 import yaml
 from bs4 import BeautifulSoup
+from pack_go2 import pack_go2
 from sections import MENU, Sections, media, put, upload
 from team_diagram import team_diagram
 
@@ -560,6 +561,32 @@ def write_local_catalog(records, output):
     )
 
 
+def optimize_home(home, output, active):
+    """Avoid waiting for a stylesheet and a chain of JS imports before the hero loads."""
+    css = (output / "static/css/team.css").read_text(encoding="utf-8")
+    style = home.new_tag("style")
+    style.string = css.replace("url(../images/", "url(static/images/")
+    home.select_one('link[href="static/css/team.css"]').replace_with(style)
+    for module in ("three.module.min.js", "three.core.min.js", "OrbitControls.js", "PLYLoader.js"):
+        home.head.append(home.new_tag("link", rel="modulepreload", href=f"static/vendor/three/{module}"))
+    if active == "original":
+        # The main model is always above the fold. Leave the guard and the
+        # research page viewer on demand.
+        home.head.append(
+            home.new_tag(
+                "link",
+                rel="preload",
+                href="static/models/go2-mid360.bin?v=front4-v1",
+                attrs={"as": "fetch", "crossorigin": "anonymous", "fetchpriority": "low"},
+            )
+        )
+        poster = home.select_one("[data-go2-stage] img")
+        poster["fetchpriority"] = "high"
+        for image in home.select("[data-featured] img"):
+            if image["src"] == poster["src"].split("?")[0]:
+                image["src"] = poster["src"]
+
+
 def apply_assembly(output, config):
     """Keep a single interactive model and poster across the two locales and placement slots."""
     active = config["active"]
@@ -572,6 +599,10 @@ def apply_assembly(output, config):
             upload(name)
             if not name.endswith(types) or not (output / "static/uploads" / name).is_file():
                 raise ValueError("Go2 模型或封面不存在")
+    if active == "original":
+        models = output / "static/models"
+        pack_go2(models / "go2-mid360.ply")
+        guard_top = pack_go2(models / "go2-mid360-guard.ply")
     for lang, suffix in LANGUAGES.items():
         en = lang == "en"
         topic_path = output / MEETING / "individual" / f"sensing{suffix}"
@@ -580,6 +611,8 @@ def apply_assembly(output, config):
         if not viewer:
             raise ValueError("请保留机器人平台的 Go2 交互组件")
         label = "Go2 + MID-360"
+        if active == "original":
+            viewer["data-guard-top"] = str(guard_top)
         if active != "original":
             version = versions[active]
             label = version["name"]
@@ -605,14 +638,14 @@ def apply_assembly(output, config):
             update_toc(topic, lang)
         topic.select_one('script[src*="go2-viewer"]')[
             "src"
-        ] = "../../../static/js/go2-viewer.js?v=assembly-2"
+        ] = "../../../static/js/go2-viewer.js?v=assembly-3"
         topic_path.write_text(str(topic), encoding="utf-8")
         path = output / f"index{suffix}"
         home = soup(path.read_text(encoding="utf-8"))
         home.head.extend(
             list(
                 soup(
-                    '<script type="importmap">{"imports":{"three":"./static/vendor/three/three.module.min.js"}}</script><script type="module" src="static/js/go2-viewer.js?v=assembly-2"></script>'
+                    '<script type="importmap">{"imports":{"three":"./static/vendor/three/three.module.min.js"}}</script><script type="module" src="static/js/go2-viewer.js?v=assembly-3"></script>'
                 ).head.contents
             )
         )
@@ -637,6 +670,7 @@ def apply_assembly(output, config):
             a.string = text
             viewer.figcaption.append(a)
         hero.append(viewer)
+        optimize_home(home, output, active)
         path.write_text(str(home), encoding="utf-8")
 
 
