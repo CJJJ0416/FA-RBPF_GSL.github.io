@@ -9,6 +9,7 @@
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/team.css">
   <script defer src="static/js/team.js"></script>
+  <script defer src="static/js/latest-updates.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -67,10 +68,9 @@
   </div>
 </section>
 
-<section class="wrap home-section">
-  <div class="section-heading"><h2>研究动态</h2><a href="output/group-meeting/news/index.html">查看全部动态</a></div>
-  <div class="archive-list"><article class="news-row" data-category="individual"><div class="record-meta"><time datetime="2026-11-29">2026-11-29</time><span>个人进展</span></div><div><h3><a href="output/group-meeting/individual/navigation.html">Pure3D_ws 导航进展</a></h3><p>点云到可达支撑的导航链路，以及带预置全局参考的 Gazebo 路线记录。</p></div></article>
-<article class="news-row" data-category="research"><div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><span>调研交流</span></div><div><h3><a href="output/group-meeting/research/campus-exchange.html">安全应急救援机器人大赛进校园交流</a></h3><p>活动现场记录，以及团队可验证的试点和交接问题。</p></div></article></div>
+<section class="wrap home-section" aria-labelledby="latest-updates" data-latest-updates>
+  <div class="section-heading"><h2 id="latest-updates">最近动态</h2><a href="output/group-meeting/news/index.html" data-news-archive>查看全部动态</a></div>
+  <div class="archive-list" data-latest-list hidden></div>
   <nav class="related home-coordination" aria-label="组会与 PQA">
     <a href="output/group-meeting/news/meeting.html">组会议程</a>
     <a href="output/group-meeting/news/pqa.html">PQA 准备</a>

@@ -9,6 +9,7 @@
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/team.css">
   <script defer src="static/js/team.js"></script>
+  <script defer src="static/js/latest-updates.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -67,10 +68,9 @@
   </div>
 </section>
 
-<section class="wrap home-section">
-  <div class="section-heading"><h2>Research updates</h2><a href="output/group-meeting/news/index.en.html">All team updates</a></div>
-  <div class="archive-list"><article class="news-row" data-category="individual"><div class="record-meta"><time datetime="2026-11-29">2026-11-29</time><span>Individual progress</span></div><div><h3><a href="output/group-meeting/individual/navigation.en.html">Pure3D_ws navigation progress</a></h3><p>Online point-cloud navigation and Gazebo route records with a precomputed global reference.</p></div></article>
-<article class="news-row" data-category="research"><div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><span>Field research</span></div><div><h3><a href="output/group-meeting/research/campus-exchange.en.html">Emergency rescue robotics on campus</a></h3><p>Activities from the visit and questions for pilot validation and handover.</p></div></article></div>
+<section class="wrap home-section" aria-labelledby="latest-updates" data-latest-updates>
+  <div class="section-heading"><h2 id="latest-updates">Latest updates</h2><a href="output/group-meeting/news/index.en.html" data-news-archive>All team updates</a></div>
+  <div class="archive-list" data-latest-list hidden></div>
   <nav class="related home-coordination" aria-label="Team coordination">
     <a href="output/group-meeting/news/meeting.en.html">Meeting agenda</a>
     <a href="output/group-meeting/news/pqa.en.html">PQA preparation</a>
