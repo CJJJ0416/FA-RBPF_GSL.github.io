@@ -1,0 +1,18 @@
+{
+  "slug": "go2-mid360",
+  "date": "2026-12-14",
+  "order": 1,
+  "category": "individual",
+  "zh": {
+    "title": "Go2 与 MID-360 装配模型上线",
+    "link": "../individual/sensing.html#go2-mid360",
+    "summary": "在网页中旋转和缩放整机，查看 C150 V2 雷达架近景，并切换显示保护架。",
+    "label": "个人进展"
+  },
+  "en": {
+    "title": "Interactive Go2 and MID-360 assembly",
+    "link": "../individual/sensing.en.html#go2-mid360",
+    "summary": "Rotate and zoom the full assembly, inspect the C150 V2 mount up close, and toggle the lidar guard.",
+    "label": "Individual progress"
+  }
+}

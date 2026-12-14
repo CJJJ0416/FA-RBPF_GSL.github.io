@@ -1,0 +1,52 @@
+{
+  "slug": "meeting",
+  "date": "2026-11-30",
+  "order": 2,
+  "category": "coordination",
+  "zh": {
+    "title": "PS 调整后的首次正式组会",
+    "summary": "核对导师对应、联调负责人和两个 PQA 候选时段。",
+    "intro": "会议拟于 2026 年 12 月 7–13 日当周召开。核对导师对应，讨论五项工作如何首轮联调，并落实 PQA 候选时段和材料分工。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "会议议程",
+        "html": "<section id=\"agenda\"><h2>会议议程</h2><div aria-label=\"45 分钟组会议程建议\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>45 分钟组会议程建议</caption><thead><tr><th scope=\"col\">时间</th><th scope=\"col\">议题</th><th scope=\"col\">预计产出</th></tr></thead><tbody><tr><th scope=\"row\">5 分钟</th><td>导师对应与沟通</td><td>PS／AS 审阅关系、议题对接人与沟通安排</td></tr><tr><th scope=\"row\">12 分钟</th><td>项目进展与校园交流</td><td>各课题一项现有成果、一个阻塞点和下一步验证</td></tr><tr><th scope=\"row\">13 分钟</th><td>首期任务联调</td><td>同层路线、许可停驻点、一个成功案例和一个异常案例</td></tr><tr><th scope=\"row\">15 分钟</th><td>PQA 准备</td><td>两个候选时段、路演分工、个人提案与彩排节点</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "会前准备",
+        "html": "<section id=\"prepare\"><h2>会前准备</h2><ul><li>每个课题带一项可以展示的成果或证据、一个需要组内协调的问题和下一步交付。</li>\n<li>把 2027 年 1 月 11–24 日的可用时段发给组长，协助核对导师和委员会成员的时间。</li>\n<li>每人带一个英文提案题目与研究问题，写明对小组交付的接口。</li></ul>\n<p>会前先过一遍 <a href=\"../major/index.html#workflow\">Project Brief 巡检流程</a>。每个课题确定一项接收的数据和一项可用交付，组会上用成功和异常各一个案例核对接口。</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "会议决议与跟进",
+        "html": "<section id=\"decisions\"><h2>会议决议与跟进</h2><div aria-label=\"组会行动表\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>组会行动表</caption><thead><tr><th scope=\"col\">事项</th><th scope=\"col\">牵头角色</th><th scope=\"col\">节点</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">PS／AS 对应、审阅及沟通</th><td>组长与全组</td><td>会上核对正式名单，按内部会议纪要确认</td></tr><tr><th class=\"wrap-label\" scope=\"row\">首条联调路线和异常案例</th><td>相关模块负责人</td><td>会上确定路线、负责人和需要采集的数据</td></tr><tr><th class=\"wrap-label\" scope=\"row\">两个 PQA 候选时段</th><td>组长</td><td>12 月 13 日前完成登记</td></tr><tr><th class=\"wrap-label\" scope=\"row\">个人 Proposal 初稿</th><td>每位学生</td><td>12 月 11 日作为内部目标，会上按实际日期确认</td></tr><tr><th class=\"wrap-label\" scope=\"row\">小组路演与英文彩排</th><td>全组</td><td>会上确认主讲、材料交付和 1 月彩排时段</td></tr></tbody></table></div><aside class=\"note\"><p><strong>会后纪要。</strong> 每项写清责任人、交付物和截止时间。各课题的进展页按会议确认的证据更新。</p></aside></section>"
+      }
+    ],
+    "label": "组会安排"
+  },
+  "en": {
+    "title": "First formal meeting after the PS reassignment",
+    "summary": "Confirm supervisor assignments, integration owners, and two candidate PQA slots.",
+    "intro": "Proposed for the week of 7–13 December 2026. Confirm supervisor assignments, discuss the first pilot integration, and agree on PQA slots and preparation owners.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "Meeting agenda",
+        "html": "<section id=\"agenda\"><h2>Meeting agenda</h2><div aria-label=\"Suggested 45-minute agenda\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Suggested 45-minute agenda</caption><thead><tr><th scope=\"col\">Time</th><th scope=\"col\">Topic</th><th scope=\"col\">Expected outcome</th></tr></thead><tbody><tr><th scope=\"row\">5 min</th><td>Supervisor assignments</td><td>Confirm PS/AS review relationships, points of contact, and the communication routine.</td></tr><tr><th scope=\"row\">12 min</th><td>Progress and campus exchange</td><td>Each workstream reports one piece of evidence, one issue, and the next validation step.</td></tr><tr><th scope=\"row\">13 min</th><td>Pilot integration</td><td>Agree on one same-floor route, permitted stops, one success case, and one exception.</td></tr><tr><th scope=\"row\">15 min</th><td>PQA preparation</td><td>Confirm two candidate slots, the roadshow plan, proposal targets, and rehearsal.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "Preparation",
+        "html": "<section id=\"prepare\"><h2>Preparation</h2><ul><li>Bring one piece of evidence, one issue to resolve with the team, and the next deliverable.</li><li>Send your availability within 11–24 January 2027 to the team lead and help coordinate supervisor and committee availability.</li><li>Bring an English proposal title, a research question, and the interface your work provides to the project.</li></ul>\n<p>Review the <a href=\"../major/index.en.html#workflow\">Project Brief workflow</a> before the meeting. Each workstream identifies one input and one deliverable. The team checks the interfaces against one successful case and one exception.</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "Decisions and follow-up",
+        "html": "<section id=\"decisions\"><h2>Decisions and follow-up</h2><div aria-label=\"Meeting action list\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Meeting action list</caption><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">Lead</th><th scope=\"col\">When</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">PS/AS assignments and review arrangements</th><td>Team lead and all members</td><td>Confirm in the meeting and record internally.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">First integration route and exception</th><td>Relevant workstream owners</td><td>Agree on the route, owners, and data in the meeting.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Two candidate PQA slots</th><td>Team lead</td><td>Register by 13 December.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Individual proposal draft</th><td>Each student</td><td>Use 11 December as a proposed internal target and confirm against the meeting date.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Roadshow speakers, material, and rehearsal</th><td>Whole team</td><td>Confirm owners, material dates, and the January rehearsal.</td></tr></tbody></table></div><aside class=\"note\"><p><strong>Meeting minutes.</strong> Record each action's owner, deliverable, and deadline. Update the workstream pages with evidence confirmed at the meeting.</p></aside></section>"
+      }
+    ],
+    "label": "Team meeting"
+  }
+}

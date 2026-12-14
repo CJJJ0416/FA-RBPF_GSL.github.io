@@ -1,0 +1,73 @@
+{
+  "slug": "navigation",
+  "order": 2,
+  "announce": false,
+  "zh": {
+    "title": "无先验地图导航",
+    "summary": "根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。",
+    "intro": "根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "12 月 14 日动态 · 四足机器人在四种仿真地形中均抵达终点",
+        "html": "<p class=\"note\"><a href=\"../news/quadruped-navigation-2026-12-14.html\">12 月 14 日动态 · 四足机器人在四种仿真地形中均抵达终点</a></p>"
+      },
+      {
+        "type": "html",
+        "label": "仿真记录",
+        "html": "<section class=\"evidence-section\" id=\"results\"><h2>仿真记录</h2><div class=\"statline\">\n<div><strong class=\"big-value\">5 / 5</strong><span>该批记录到达的路线</span></div>\n<div><strong class=\"big-value\">14 / 14</strong><span>到达的预设路点</span></div>\n<div><strong class=\"big-value\">+2.79 m</strong><span>上行案例首尾高差</span></div></div><aside class=\"note\"><p><strong>本批设置。</strong> 使用预置 VST 全局地形参考和预设路点。另一次同日试验中有 3 条路线在路点超时，试验设置和路点序列有差异。无先验地图到点与实机任务联调安排在后续验证。</p></aside><div aria-label=\"Gazebo 仿真批次。行程和高差根据记录显示至小数点后两位。\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Gazebo 仿真批次。行程和高差根据记录显示至小数点后两位。</caption><thead><tr><th scope=\"col\">路线</th><th scope=\"col\">行程</th><th scope=\"col\">首尾高差</th><th scope=\"col\">预设路点</th></tr></thead><tbody><tr><th scope=\"row\">平地一</th><td class=\"numeric\">7.72 m</td><td class=\"numeric\">+0.01 m</td><td class=\"numeric\">2/2</td></tr><tr><th scope=\"row\">上行</th><td class=\"numeric\">16.85 m</td><td class=\"numeric\">+2.79 m</td><td class=\"numeric\">4/4</td></tr><tr><th scope=\"row\">下行</th><td class=\"numeric\">12.47 m</td><td class=\"numeric\">-2.74 m</td><td class=\"numeric\">3/3</td></tr><tr><th scope=\"row\">绕行</th><td class=\"numeric\">12.15 m</td><td class=\"numeric\">+0.01 m</td><td class=\"numeric\">3/3</td></tr><tr><th scope=\"row\">平地二</th><td class=\"numeric\">7.88 m</td><td class=\"numeric\">+0.03 m</td><td class=\"numeric\">2/2</td></tr></tbody></table></div><details class=\"detail\"><summary>展开计算耗时</summary>\n<p>三段 terrain-gentle、flight_type=1、Tiny 模型实录中，从最新扫描回调到代价发布的分段 P50 为 290.2–532.9 ms，P95 为 500.3–707.1 ms。同输入固定快照对照中，Tomogram 踏面验证与分层 P50 从 55.3–62.4 ms 降至 27.2–34.8 ms。</p>\n<p>两组数字分别对应在线感知实录和固定快照复算。机身命令到响应的闭环延时安排单独测量。</p></details>\n<p class=\"source\">记录来自 Pure3D_ws 的 <code>flight3_batch_02/summary.json</code>、同日初批记录与 <code>docs/ONLINE_PERFORMANCE.md</code>。恢复和选点对应提交 <code>7cbc431</code> 与 <code>dbaa2bb</code>。</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "RViz 演示",
+        "html": "<section id=\"demo\"><h2>RViz 演示</h2><figure class=\"media\">\n<video aria-label=\"Pure3D_ws RViz 导航演示\" controls=\"\" height=\"676\" playsinline=\"\" poster=\"../assets/navigation-demo.jpg\" preload=\"metadata\" width=\"1260\">\n<source src=\"../assets/navigation-demo.mp4\" type=\"video/mp4\"/>\n<a href=\"../assets/navigation-demo.mp4\">打开 RViz 导航演示视频</a>\n</video>\n<figcaption>蓝色线框标出滚动观测盒，彩色点云显示通行代价。画面用于讲解导航工作过程。</figcaption>\n</figure></section>"
+      },
+      {
+        "type": "html",
+        "label": "导航方法",
+        "html": "<section id=\"method\"><h2>导航方法</h2><p>用实时点云维护滚动观测区域，估计通行代价并组织为分层支撑面。在合法连边和可达支撑上选择目标，GVF 为短路径提供方向，MPPI 生成并执行速度。</p>\n<table><caption>从在线观测到导航输出</caption><thead><tr><th scope=\"col\">环节</th><th scope=\"col\">处理</th></tr></thead><tbody>\n<tr><th scope=\"row\">观测</th><td>注册点云与位姿，更新滚动观测区域和每点通行代价。</td></tr>\n<tr><th scope=\"row\">支撑</th><td>区分重叠楼层与楼梯踏面，沿合规连边确定可达支撑。</td></tr>\n<tr><th scope=\"row\">规划</th><td>在可达支撑上选择目标，以 GVF 引导短路径，用 MPPI 执行速度。</td></tr>\n<tr><th scope=\"row\">恢复</th><td>起步连接失效时制动。用更新的里程计确认停止后，从当前位置重选连接并重新检查占用。</td></tr>\n</tbody></table></section>"
+      },
+      {
+        "type": "html",
+        "label": "下一步联调",
+        "html": "<section id=\"next\"><h2>下一步联调</h2><p>先在同层受控路线接收一个许可目标，回报到达或受阻及当时位姿。停稳由采样模块确认，受阻由选点模块决定下一处目标。记录成功、受阻和超时，核对原任务编号和目标编号在各模块间一致。</p>\n<p>会上确认到达与受阻判据、等待超时的归属、首轮联调场地，以及可独立支持个人 PQA 的无先验地图对照实验。</p>\n<p>Project Brief 中，任务层负责定义许可目标，导航课题负责根据深度与已走路线执行并回报状态。M3 的实机检查先核对是否到达已标记的停驻点，再把状态交给停稳与采样模块。<a href=\"../major/index.html#workflow\">查看巡检流程</a></p>\n</section>"
+      }
+    ],
+    "label": "人工智能",
+    "evidence": "已有 Gazebo 仿真记录"
+  },
+  "en": {
+    "title": "Navigation without a prior map",
+    "summary": "Use online point clouds to plan toward a target and report arrival or blockage. This page covers the Pure3D_ws method and simulation records.",
+    "intro": "Use online point clouds to plan toward a target and report arrival or blockage. This page covers the Pure3D_ws method and simulation records.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "14 December update · Quadruped reaches its goal ",
+        "html": "<p class=\"note\"><a href=\"../news/quadruped-navigation-2026-12-14.en.html\">14 December update · Quadruped reaches its goal on four simulated terrains</a></p>"
+      },
+      {
+        "type": "html",
+        "label": "Simulation evidence",
+        "html": "<section class=\"evidence-section\" id=\"results\"><h2>Simulation evidence</h2><div class=\"statline\"><div><strong class=\"big-value\">5 / 5</strong><span>Routes that reached the goal</span></div><div><strong class=\"big-value\">14 / 14</strong><span>Predefined waypoints reached</span></div><div><strong class=\"big-value\">+2.79 m</strong><span>Elevation change on the ascent</span></div></div><aside class=\"note\"><p><strong>Test configuration.</strong> This run used a precomputed VST terrain reference and predefined waypoints. Another batch that day recorded three waypoint timeouts under different settings and waypoint sequences. Navigation without a prior map and physical inspection integration are separate validation tasks.</p></aside><div aria-label=\"Gazebo simulation batch. Distances and elevation changes are rounded to two decimal places.\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Gazebo simulation batch. Distances and elevation changes are rounded to two decimal places.</caption><thead><tr><th scope=\"col\">Route</th><th scope=\"col\">Distance</th><th scope=\"col\">Elevation change</th><th scope=\"col\">Waypoints</th></tr></thead><tbody><tr><th scope=\"row\">Level route 1</th><td class=\"numeric\">7.72 m</td><td class=\"numeric\">+0.01 m</td><td class=\"numeric\">2/2</td></tr><tr><th scope=\"row\">Ascent</th><td class=\"numeric\">16.85 m</td><td class=\"numeric\">+2.79 m</td><td class=\"numeric\">4/4</td></tr><tr><th scope=\"row\">Descent</th><td class=\"numeric\">12.47 m</td><td class=\"numeric\">-2.74 m</td><td class=\"numeric\">3/3</td></tr><tr><th scope=\"row\">Detour</th><td class=\"numeric\">12.15 m</td><td class=\"numeric\">+0.01 m</td><td class=\"numeric\">3/3</td></tr><tr><th scope=\"row\">Level route 2</th><td class=\"numeric\">7.88 m</td><td class=\"numeric\">+0.03 m</td><td class=\"numeric\">2/2</td></tr></tbody></table></div><details class=\"detail\"><summary>Computation timing</summary><p>Across three terrain-gentle flight_type=1 recordings with the Tiny model, per-run P50 from the latest scan callback to cost publication ranged from 290.2 to 532.9 ms, with P95 from 500.3 to 707.1 ms. On identical fixed snapshots, Tomogram support verification and layering P50 changed from 55.3–62.4 to 27.2–34.8 ms.</p><p>The first measurements describe online sensing, and the second describe fixed-input recomputation. Command-to-motion latency is a separate measurement.</p></details>\n<p class=\"source\">Sources: Pure3D_ws <code>flight3_batch_02/summary.json</code>, the earlier batch from the same day, and <code>docs/ONLINE_PERFORMANCE.md</code>. Recovery and target selection correspond to <code>7cbc431</code> and <code>dbaa2bb</code>.</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "RViz demo",
+        "html": "<section id=\"demo\"><h2>RViz demo</h2><figure class=\"media\"><video aria-label=\"Pure3D_ws RViz navigation demo\" controls=\"\" height=\"676\" playsinline=\"\" poster=\"../assets/navigation-demo.jpg\" preload=\"metadata\" width=\"1260\"><source src=\"../assets/navigation-demo.mp4\" type=\"video/mp4\"/><a href=\"../assets/navigation-demo.mp4\">Open the RViz video</a></video><figcaption>The blue outline marks the rolling observation window. Color in the point cloud indicates traversability cost.</figcaption></figure></section>"
+      },
+      {
+        "type": "html",
+        "label": "Navigation method",
+        "html": "<section id=\"method\"><h2>Navigation method</h2><p>Online point clouds maintain a rolling observation window. The planner estimates traversability and organizes it into layered support surfaces. It selects a target on reachable support, uses GVF to guide a short path, and uses MPPI for velocity execution.</p><div aria-label=\"From online observation to navigation output\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>From online observation to navigation output</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Processing</th></tr></thead><tbody><tr><th scope=\"row\">Observation</th><td>Register point clouds with odometry and update the rolling observation window and pointwise traversability cost.</td></tr><tr><th scope=\"row\">Support</th><td>Distinguish stacked floors and stair treads. Find reachable support through valid graph edges.</td></tr><tr><th scope=\"row\">Planning</th><td>Select a target on reachable support, use GVF for path guidance, and use MPPI to execute velocity.</td></tr><tr><th scope=\"row\">Recovery</th><td>Brake if the start connection is lost. Confirm the stop from updated odometry, select a new connection from the current pose, and recheck occupancy.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "Pilot integration",
+        "html": "<section id=\"next\"><h2>Pilot integration</h2><p>Start with a permitted target on a controlled same-floor route. Report arrival or blockage and the corresponding pose. Onboard sensing confirms stability. Point selection decides the next target when the route is blocked. Test success, blockage, and timeout while checking that the mission and target IDs match across modules.</p><p>Confirm criteria for arrival and blockage, timeout ownership, the first integration route, and the separate mapless experiment that will support the individual PQA.</p>\n<p>The Project Brief assigns permitted goals to the task layer. Navigation follows them using depth and the route already travelled, then reports the outcome. At M3, the physical trial checks arrival at a marked stop before handing status to the sensing module. <a href=\"../major/index.en.html#workflow\">Inspection workflow</a></p>\n</section>"
+      }
+    ],
+    "label": "Artificial intelligence",
+    "evidence": "Gazebo simulation record"
+  }
+}

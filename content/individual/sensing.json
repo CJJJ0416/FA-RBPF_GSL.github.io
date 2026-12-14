@@ -1,0 +1,75 @@
+{
+  "slug": "sensing",
+  "order": 3,
+  "announce": false,
+  "zh": {
+    "title": "停稳与机载采样",
+    "summary": "协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。",
+    "intro": "协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "课题任务",
+        "html": "<section id=\"task\"><h2>课题任务</h2><p>建立机身从到达、停稳到采样的触发链。在停驻期间记录传感器响应与有效性，向气源估计提供读数，并把停稳失败或读数缺失写入任务记录。</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "输入与交付",
+        "html": "<section id=\"interface\"><h2>输入与交付</h2><div aria-label=\"到达与采样的状态交接\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>到达与采样的状态交接</caption><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">字段与动作</th></tr></thead><tbody><tr><th scope=\"row\">收到到达</th><td>接收任务编号、目标编号、到达时间和位姿。</td></tr><tr><th scope=\"row\">确认停稳</th><td>记录停稳结果和开始采样时间。停驻不稳时回报原因。</td></tr><tr><th scope=\"row\">完成采样</th><td>传回带时间戳的读数、传感器状态和有效性。读数缺失时保留缺失标记。</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "已有材料",
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>已有材料</h2><p>项目材料记录了 Unitree Go2 EDU、Livox Mid360、Jetson Orin NX、ESP32 和 BME680 的原型配置。BME680 提供相对气体响应。首期用受控测试对照背景，测量响应上升与回落所需时间，再确定停驻采样窗口和读数间隔。</p>\n<p>会上确认硬件集成和标定进度，明确可以向小组提供的当前样本与日志。</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Go2 与 MID-360 装配模型",
+        "html": "<section class=\"evidence-section\" id=\"go2-mid360\">\n<h2>Go2 与 MID-360 装配模型</h2>\n<p>机载采样课题完成了 Go2 的 MID-360 雷达架打印件套装。团队已将套件的 STL 网格导入 Go2 仿真模型，在机身头部装配 C150 V2 贴合座、立架和安装板，MID-360 前倾 45°。Pure3D 和 glocal-nav2 共用这套装配模型。</p>\n<figure class=\"go2-viewer\" data-go2-viewer=\"\">\n  <div class=\"go2-stage\" data-go2-stage=\"\" data-label=\"可旋转的 Go2 与 MID-360 三维装配模型\">\n    <img alt=\"装有 MID-360 激光雷达和 C150 V2 支架的 Go2 四足机器人整机渲染图\" height=\"800\" loading=\"lazy\" src=\"../assets/go2-mid360-assembly.webp\" width=\"1080\"/>\n    <p class=\"go2-status\" data-error=\"三维预览暂不可用，当前显示整机渲染图。\" data-loading=\"正在载入三维模型…\" hidden=\"\" role=\"status\"></p>\n  </div>\n  <div aria-label=\"三维模型操作\" class=\"go2-toolbar\" data-go2-controls=\"\" hidden=\"\" role=\"group\">\n    <button class=\"button\" data-view=\"closer\" type=\"button\">放大</button>\n    <button class=\"button\" data-view=\"farther\" type=\"button\">缩小</button>\n    <button class=\"button\" data-view=\"mount\" type=\"button\">查看雷达架</button>\n    <button aria-pressed=\"true\" class=\"button\" data-view=\"guard\" type=\"button\">雷达保护架</button>\n    <button class=\"button\" data-view=\"reset\" type=\"button\">回到整机视角</button>\n  </div>\n  <p class=\"go2-help\" data-go2-help=\"\" hidden=\"\" id=\"go2-viewer-help\">拖动旋转，双指缩放。点选模型后，可用滚轮或 + / − 缩放，方向键旋转，R 复位。</p>\n  <figcaption>根据 Go2 仿真装配导出的网页模型。橙色保护架用于断电试装。<a href=\"../../../static/models/go2-mid360.sources.txt\">模型来源</a></figcaption>\n</figure>\n<details class=\"detail\">\n  <summary>查看雷达架参考图</summary>\n  <div class=\"gallery\">\n  <figure class=\"media\">\n    <a href=\"../assets/go2-mid360-mount.webp\"><img alt=\"C150 V2 雷达架近景，显示贴合座、立架、安装板和倾斜的 MID-360\" height=\"750\" loading=\"lazy\" src=\"../assets/go2-mid360-mount.webp\" width=\"840\"/></a>\n    <figcaption>头部装配细节。<a href=\"https://github.com/zhechen003/GO2-EDU-sensor_layout\">原始头座项目</a></figcaption>\n  </figure>\n  <figure class=\"media\">\n    <a href=\"../assets/go2-mid360-guard.webp\"><img alt=\"橙色 C150 V2 雷达保护架环绕 MID-360 激光雷达\" height=\"750\" loading=\"lazy\" src=\"../assets/go2-mid360-guard.webp\" width=\"840\"/></a>\n    <figcaption>安装保护架后的试装效果。</figcaption>\n  </figure>\n  </div>\n</details>\n<p>两个工程均在 Gazebo 中加载了完整装配，验证了雷达点云、IMU 输出、坐标变换、站立和短距离前进。后续将验证实机安装与雷达外参，以及四足平台的导航到点和停稳采样。</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "下一步验证",
+        "html": "<section id=\"next\"><h2>下一步验证</h2><ul><li>在许可场地重复有源与无源测量，记录响应、恢复时间及背景波动。</li><li>回放停驻不稳与读数缺失，核对选点收到状态后如何重试或重选。</li><li>会上确认责任人、停稳判据、有效性标准和异常日志的最小字段。</li></ul>\n<p>M1 由传感顾问根据响应和恢复记录定出采样窗口。M2 对照日志核对停驻不稳与读数缺失是否分别标记，M3 检查实机是否在停稳后才触发采样。<a href=\"../major/index.html#validation\">里程碑与交付</a></p>\n</section>"
+      }
+    ],
+    "label": "机器人与自主系统",
+    "evidence": "Go2 与 MID-360 装配模型",
+    "feature_anchor": "go2-mid360"
+  },
+  "en": {
+    "title": "Stable stops and onboard sensing",
+    "summary": "Confirm that the robot has settled before triggering a measurement, then report the reading or the failure state.",
+    "intro": "Confirm that the robot has settled before triggering a measurement, then report the reading or the failure state.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "Workstream role",
+        "html": "<section id=\"task\"><h2>Workstream role</h2><p>Connect arrival, stability checks, and the sampling trigger. While the robot is stationary, retain the sensor reading and its validity. Send usable observations to source estimation and retain unstable-stop or missing-reading events in the mission log.</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Inputs and outputs",
+        "html": "<section id=\"interface\"><h2>Inputs and outputs</h2><div aria-label=\"Handoff from arrival to sampling\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Handoff from arrival to sampling</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Fields and action</th></tr></thead><tbody><tr><th scope=\"row\">Arrival</th><td>Read the mission ID, target ID, arrival time, and pose.</td></tr><tr><th scope=\"row\">Stable stop</th><td>Record the stability outcome and sampling start time. Report the reason if the stop remains unstable.</td></tr><tr><th scope=\"row\">Sampling complete</th><td>Return the timestamped reading, sensor status, and validity. Preserve a missing-reading marker when needed.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "Current material",
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>Current material</h2><p>Project materials describe a Unitree Go2 EDU, Livox Mid360, Jetson Orin NX, ESP32, and BME680. The BME680 supplies relative gas response. The pilot will compare controlled measurements with background, then use sensor response and recovery to set sampling windows and intervals.</p><p>Confirm integration and calibration progress, and which samples or logs are ready to share.</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Go2 and MID-360 assembly model",
+        "html": "<section class=\"evidence-section\" id=\"go2-mid360\">\n<h2>Go2 and MID-360 assembly model</h2>\n<p>The onboard sensing workstream completed the Go2 MID-360 mount kit for 3D printing. The team imported the kit’s STL meshes into the Go2 simulation model and assembled the C150 V2 head mount, riser, and mounting plate with the MID-360 tilted 45° forward. Pure3D and glocal-nav2 use the same assembly model.</p>\n<figure class=\"go2-viewer\" data-go2-viewer=\"\">\n  <div class=\"go2-stage\" data-go2-stage=\"\" data-label=\"Interactive 3D assembly of the Go2 and MID-360\">\n    <img alt=\"Rendered Go2 quadruped with a head-mounted MID-360 lidar and C150 V2 bracket\" height=\"800\" loading=\"lazy\" src=\"../assets/go2-mid360-assembly.webp\" width=\"1080\"/>\n    <p class=\"go2-status\" data-error=\"The 3D preview is unavailable. The assembly render is shown.\" data-loading=\"Loading the 3D model…\" hidden=\"\" role=\"status\"></p>\n  </div>\n  <div aria-label=\"3D model controls\" class=\"go2-toolbar\" data-go2-controls=\"\" hidden=\"\" role=\"group\">\n    <button class=\"button\" data-view=\"closer\" type=\"button\">Zoom in</button>\n    <button class=\"button\" data-view=\"farther\" type=\"button\">Zoom out</button>\n    <button class=\"button\" data-view=\"mount\" type=\"button\">Show lidar mount</button>\n    <button aria-pressed=\"true\" class=\"button\" data-view=\"guard\" type=\"button\">Lidar guard</button>\n    <button class=\"button\" data-view=\"reset\" type=\"button\">Reset to full view</button>\n  </div>\n  <p class=\"go2-help\" data-go2-help=\"\" hidden=\"\" id=\"go2-viewer-help\">Drag to rotate or pinch to zoom. Focus the model to zoom with the scroll wheel or + / −, rotate with the arrow keys, or reset with R.</p>\n  <figcaption>Web model exported from the Go2 simulation assembly. The orange guard is for unpowered fit checks. <a href=\"../../../static/models/go2-mid360.sources.txt\">Model credits</a></figcaption>\n</figure>\n<details class=\"detail\">\n  <summary>View the lidar mount reference image</summary>\n  <div class=\"gallery\">\n  <figure class=\"media\">\n    <a href=\"../assets/go2-mid360-mount.webp\"><img alt=\"Close-up of the C150 V2 bracket showing the head mount, riser, plate, and tilted MID-360\" height=\"750\" loading=\"lazy\" src=\"../assets/go2-mid360-mount.webp\" width=\"840\"/></a>\n    <figcaption>Head assembly detail. <a href=\"https://github.com/zhechen003/GO2-EDU-sensor_layout\">Original head-mount project</a></figcaption>\n  </figure>\n  <figure class=\"media\">\n    <a href=\"../assets/go2-mid360-guard.webp\"><img alt=\"Orange C150 V2 guard fitted around the MID-360 lidar\" height=\"750\" loading=\"lazy\" src=\"../assets/go2-mid360-guard.webp\" width=\"840\"/></a>\n    <figcaption>Fit-check configuration with the lidar guard.</figcaption>\n  </figure>\n  </div>\n</details>\n<p>Both workspaces loaded the full assembly in Gazebo and checked the lidar point cloud, IMU output, frame transforms, standing, and short forward motion. Next steps are to verify physical installation and lidar extrinsic calibration, then evaluate navigation to a target and sampling after a stable stop.</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "Next validation",
+        "html": "<section id=\"next\"><h2>Next validation</h2><ul><li>Repeat source and no-source measurements in an authorized setting. Record response, recovery, and background variation.</li><li>Replay unstable stops and missing readings to confirm retry and reselection behavior.</li><li>Confirm the stability and validity criteria, the available logs, and the minimum fields for exceptions.</li></ul>\n<p>At M1, the sensing adviser sets the sampling window from the response and recovery logs. M2 checks separate flags for unstable stops and missing readings. M3 checks that the physical robot begins sampling after settling. <a href=\"../major/index.en.html#validation\">Milestones and deliverables</a></p>\n</section>"
+      }
+    ],
+    "label": "Robotics and autonomous systems",
+    "evidence": "Go2 and MID-360 assembly model",
+    "feature_anchor": "go2-mid360"
+  }
+}

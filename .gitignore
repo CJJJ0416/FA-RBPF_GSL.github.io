@@ -6,3 +6,5 @@ test-results/
 __pycache__/
 /output/*
 !/output/group-meeting/
+
+/_site/

@@ -1,0 +1,185 @@
+backend:
+  name: github
+  repo: CJJJ0416/FA-RBPF_GSL.github.io
+  branch: main
+  site_domain: cjjj0416.github.io
+  auth_endpoint: auth
+  squash_merges: true
+publish_mode: editorial_workflow
+site_url: https://cjjj0416.github.io/FA-RBPF_GSL.github.io/
+display_url: https://cjjj0416.github.io/FA-RBPF_GSL.github.io/
+media_folder: output/group-meeting/assets/cms
+public_folder: /FA-RBPF_GSL.github.io/output/group-meeting/assets/cms
+locale: zh_Hans
+
+collections:
+  - name: news
+    label: 团队动态
+    label_singular: 团队动态
+    folder: content/news
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{fields.zh.title}} · {{fields.date}}"
+    sortable_fields: [date, slug]
+    fields:
+      - &url_slug
+        label: 固定网址标识
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '请填写小写英文、数字及短横线']
+        hint: 新条目请使用唯一标识。发布后保留原标识，已有链接会使用这个名称。
+      - &publication_date
+        label: 动态日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        default: "{{now}}"
+      - &category
+        label: 动态分类
+        name: category
+        widget: select
+        options:
+          - {label: 主线任务, value: major}
+          - {label: 个人进展, value: individual}
+          - {label: 调研任务, value: research}
+          - {label: 组会与 PQA, value: coordination}
+        default: coordination
+      - &news_zh
+        label: 中文
+        name: zh
+        widget: object
+        fields: &news_fields
+          - &title {label: 标题, name: title, widget: string}
+          - &summary {label: 列表摘要, name: summary, widget: text}
+          - &intro {label: 正文导语, name: intro, widget: text, required: false}
+          - &card_label {label: 栏目短标签, name: label, widget: string, required: false}
+          - label: 链接到已有页面
+            name: link
+            widget: string
+            required: false
+            hint: 留空会生成新闻详情页。若填写已有页面链接，请填写两种语言各自的链接。
+          - &body_blocks
+            label: 正文区块
+            name: blocks
+            widget: list
+            required: false
+            add_to_top: false
+            types:
+              - label: Markdown 正文
+                name: markdown
+                widget: object
+                summary: "{{fields.label}}"
+                fields:
+                  - {label: 区块名, name: label, widget: string, required: false}
+                  - {label: 正文, name: body, widget: markdown}
+              - label: 图片与 GIF
+                name: gallery
+                widget: object
+                fields:
+                  - label: 画面
+                    name: items
+                    widget: list
+                    fields:
+                      - {label: 小标题, name: title, widget: string}
+                      - {label: 图片或 GIF, name: image, widget: image}
+                      - {label: 替代文字, name: alt, widget: string}
+                      - {label: 图注, name: caption, widget: text, required: false}
+                      - {label: 静态封面, name: poster, widget: image, required: false}
+                      - {label: 像素宽度, name: width, widget: number, value_type: int, min: 1, required: false}
+                      - {label: 像素高度, name: height, widget: number, value_type: int, min: 1, required: false}
+              - label: 原有页面组件
+                name: html
+                widget: object
+                summary: "{{fields.label}}"
+                fields:
+                  - {label: 区块名, name: label, widget: string, required: false}
+                  - {label: HTML 源码, name: html, widget: code, default_language: html, output_code_only: true}
+      - label: English
+        name: en
+        widget: object
+        fields: *news_fields
+
+  - name: individual
+    label: 个人进展
+    label_singular: 个人课题
+    folder: content/individual
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{fields.zh.title}}"
+    fields:
+      - *url_slug
+      - &archive_date
+        label: 本次动态日期
+        name: date
+        widget: datetime
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        default: "{{now}}"
+      - &announce
+        label: 同步到团队动态及首页
+        name: announce
+        widget: boolean
+        required: false
+        default: true
+        hint: 开启时填写本次动态日期。发布后在团队动态及首页按该日期排序。
+      - &order
+        label: 目录顺序
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+        required: false
+      - label: 中文
+        name: zh
+        widget: object
+        fields: &individual_fields
+          - *title
+          - *summary
+          - *intro
+          - *card_label
+          - {label: 目录中的成果说明, name: evidence, widget: string, required: false}
+          - {label: 成果所在的同页锚点, name: feature_anchor, widget: string, required: false}
+          - *body_blocks
+      - label: English
+        name: en
+        widget: object
+        fields: *individual_fields
+
+  - name: research
+    label: 调研任务
+    label_singular: 调研任务或记录
+    folder: content/research
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{fields.zh.title}}"
+    fields:
+      - *url_slug
+      - *archive_date
+      - *announce
+      - *order
+      - label: 中文
+        name: zh
+        widget: object
+        fields: &research_fields
+          - *title
+          - *summary
+          - *intro
+          - *card_label
+          - *body_blocks
+      - label: English
+        name: en
+        widget: object
+        fields: *research_fields

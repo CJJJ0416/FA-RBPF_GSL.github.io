@@ -1,0 +1,134 @@
+{
+  "slug": "quadruped-navigation-2026-12-14",
+  "date": "2026-12-14",
+  "order": 0,
+  "category": "individual",
+  "zh": {
+    "title": "四足机器人在四种仿真地形中均抵达终点",
+    "summary": "平地横沟、横沟楼梯、圆柱阵和户外侵蚀地形均有到达记录。楼梯路线 9 次试验全部到达。",
+    "intro": "CJH 的四足导航在四种 Gazebo 仿真场景中抵达终点，先后验证了平地绕沟、带横沟的楼梯上行、圆柱阵穿行和户外绕障。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "动图从场景概览切换到加速后的仿真实录，白圈标出机器人。点按可单独打开动图。",
+        "html": "<p class=\"navigation-clips-help\">动图从场景概览切换到加速后的仿真实录，白圈标出机器人。点按可单独打开动图。</p>"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "title": "平地连续横沟",
+            "image": "../assets/navigation-trenches-demo-2026-12-14.gif",
+            "alt": "平地横沟仿真动图，白圈标出四足机器人，机器人沿通道绕过连续横沟",
+            "caption": "机器人通过有三道连续横沟的通道，32.44 秒到达终点。",
+            "poster": "../assets/navigation-trenches-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "横沟楼梯上行",
+            "image": "../assets/navigation-stairs-demo-2026-12-14.gif",
+            "alt": "楼梯仿真动图，白圈内的四足机器人沿带横沟的楼梯向上行进",
+            "caption": "三组设置各测 3 次，9 次均通过楼梯上的三道横沟并到达终点。最快一组的到达时间中位数为 32.18 秒。",
+            "poster": "../assets/navigation-stairs-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "均匀圆柱阵",
+            "image": "../assets/navigation-cylinders-demo-2026-12-14.gif",
+            "alt": "圆柱阵仿真动图，白圈内的四足机器人从排列成阵的圆柱之间穿过",
+            "caption": "机器人穿过分布规则的圆柱障碍并抵达终点，用时 49.78 秒。",
+            "poster": "../assets/navigation-cylinders-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "户外侵蚀地形",
+            "image": "../assets/navigation-erosion-demo-2026-12-14.gif",
+            "alt": "户外地形仿真动图，白圈内的四足机器人绕过侵蚀坑和弧形冲沟",
+            "caption": "机器人从一处侵蚀坑和一处弧形冲沟侧边绕行，53.58 秒到达终点。",
+            "poster": "../assets/navigation-erosion-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          }
+        ]
+      },
+      {
+        "type": "html",
+        "label": "查看户外绕行轨迹",
+        "html": "<details class=\"detail\">\n      <summary>查看户外绕行轨迹</summary>\n      <figure class=\"media\">\n        <img alt=\"模拟侵蚀地形的俯视图，蓝绿色轨迹从左向右绕过两处开口并到达终点，黄色线表示参考路线\" height=\"597\" src=\"../assets/navigation-erosion-2026-12-14.webp\" width=\"1440\"/>\n        <figcaption>户外仿真路线。蓝绿色是机器人里程计轨迹，黄色是给定的参考路线。</figcaption>\n      </figure>\n    </details>"
+      },
+      {
+        "type": "markdown",
+        "label": "四种场景均在 Gazebo 中使用给定参考路线。平地横沟、圆柱阵和户外侵蚀地形各列出一次有效运行",
+        "body": "四种场景均在 Gazebo 中使用给定参考路线。平地横沟、圆柱阵和户外侵蚀地形各列出一次有效运行，楼梯列出同一路线的九次复测。所列用时均为仿真时间。"
+      }
+    ],
+    "label": "个人进展"
+  },
+  "en": {
+    "title": "Quadruped reaches its goal on four simulated terrains",
+    "summary": "The quadruped reached the goal on flat trenches, trenched stairs, a cylinder array, and eroded outdoor terrain. All nine stair trials reached the goal.",
+    "intro": "CJH’s quadruped reached its goal in four Gazebo scenarios, bypassing trenches on flat ground, climbing trenched stairs, navigating a cylinder array, and detouring around outdoor hazards.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "Each GIF starts with a terrain overview and then",
+        "html": "<p class=\"navigation-clips-help\">Each GIF starts with a terrain overview and then shows the simulation run at increased speed. The white circle marks the robot. Select a GIF to open it on its own.</p>"
+      },
+      {
+        "type": "gallery",
+        "items": [
+          {
+            "title": "Successive trenches on flat ground",
+            "image": "../assets/navigation-trenches-demo-2026-12-14.gif",
+            "alt": "Flat-ground simulation clip with the quadruped circled in white as it bypasses successive trenches",
+            "caption": "The quadruped navigated a corridor with three successive trenches and reached the goal in 32.44 seconds.",
+            "poster": "../assets/navigation-trenches-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "Stairs interrupted by trenches",
+            "image": "../assets/navigation-stairs-demo-2026-12-14.gif",
+            "alt": "Stair simulation clip with the quadruped circled in white as it climbs the stairs interrupted by trenches",
+            "caption": "Three configurations ran three times each. All nine runs crossed the three stair trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.",
+            "poster": "../assets/navigation-stairs-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "Regular cylinder array",
+            "image": "../assets/navigation-cylinders-demo-2026-12-14.gif",
+            "alt": "Cylinder-array simulation clip with the quadruped circled in white as it moves between the cylinders",
+            "caption": "The quadruped navigated through the regularly spaced obstacles and reached the goal in 49.78 seconds.",
+            "poster": "../assets/navigation-cylinders-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          },
+          {
+            "title": "Eroded outdoor terrain",
+            "image": "../assets/navigation-erosion-demo-2026-12-14.gif",
+            "alt": "Outdoor simulation clip with the quadruped circled in white as it skirts an erosion pit and a curved gully",
+            "caption": "The quadruped skirted an erosion pit and a curved gully and reached the goal in 53.58 seconds.",
+            "poster": "../assets/navigation-erosion-demo-2026-12-14.webp",
+            "width": 432,
+            "height": 243
+          }
+        ]
+      },
+      {
+        "type": "html",
+        "label": "View the outdoor detour trace",
+        "html": "<details class=\"detail\">\n      <summary>View the outdoor detour trace</summary>\n      <figure class=\"media\">\n        <img alt=\"Simulated erosion terrain viewed from above, with a teal trajectory bypassing both openings and reaching the goal, and a yellow reference route\" height=\"597\" src=\"../assets/navigation-erosion-2026-12-14.webp\" width=\"1440\"/>\n        <figcaption>Outdoor simulation route. Teal shows the robot’s odometry trace. Yellow shows the supplied reference route.</figcaption>\n      </figure>\n    </details>"
+      },
+      {
+        "type": "markdown",
+        "label": "All four Gazebo scenarios used supplied referenc",
+        "body": "All four Gazebo scenarios used supplied reference routes. The flat trenches, cylinder array, and outdoor terrain each report one valid run. The stairs report nine repeat runs on the same route. All durations use simulation time."
+      }
+    ],
+    "label": "Individual progress"
+  }
+}

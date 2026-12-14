@@ -1,0 +1,62 @@
+{
+  "slug": "pqa",
+  "date": "2026-11-30",
+  "order": 3,
+  "category": "coordination",
+  "zh": {
+    "title": "PQA 提交与答辩准备",
+    "summary": "官方日程、Proposal 与查重材料，以及两场英文考核的准备重点。",
+    "intro": "每人提交 MPhil Thesis Proposal 和相似性报告。书面提案通过审阅后，全组参加路演，每人再做个人答辩。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "提交材料",
+        "html": "<section id=\"proposal\"><h2>提交材料</h2><p>按 Annex II 写个人 Proposal。小组部分说明真实问题、目标、分工和里程碑，个人部分说明文献缺口、研究问题、方法、验证和预期贡献，并交代预算、风险与组内交付接口。</p>\n<p>通过 iThenticate 生成相似性报告，排除引文与参考文献后相似度不超过 <strong>20%</strong>。按 eForm 邮件处理后续退修。</p><p><a href=\"https://shibboleth.turnitin.com/Shibboleth.sso/Login?target=https://shibboleth.turnitin.com/shibboleth/redwood/uscalp?shortName=hkust-gz&amp;entityID=https://idp.hkust-gz.edu.cn/idp/shibboleth\">iThenticate 校园登录</a></p>\n<p>小组部分可从 <a href=\"../major/index.html#problem\">Project Brief 的问题与范围</a> 提炼，个人部分用 <a href=\"../major/index.html#interfaces\">五课题接口</a> 和 <a href=\"../major/index.html#validation\">M1–M4 交付</a> 明确各课题如何验证并交付。</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "官方时间线",
+        "html": "<section id=\"schedule\"><h2>官方时间线</h2><div aria-label=\"PQA 安排通知\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>PQA 安排通知</caption><thead><tr><th scope=\"col\">时间</th><th scope=\"col\">事项</th><th scope=\"col\">负责人</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">2026/12/1–12/13</th><td>协调并登记两个候选时段，所有组员和委员会成员均同意两个时段。</td><td>学生组长与全组</td></tr><tr><th class=\"wrap-label\" scope=\"row\">2026/12/25（周五）</th><td>通过 12 月邮件公布的 PQA 申请链接上传个人 Proposal 和相似性报告。</td><td>每位学生</td></tr><tr><th class=\"wrap-label\" scope=\"row\">2026/12/26–12/28</th><td>RBM 初审，按 eForm 通知补改。</td><td>RBM 与相关学生</td></tr><tr><th class=\"wrap-label\" scope=\"row\">2026/12/28 至答辩前</th><td>项目导师（PS）和学术导师（AS）审阅提案。通过后参加两项口头考核。</td><td>导师与学生</td></tr><tr><th class=\"wrap-label\" scope=\"row\">2027/1/11–1/24</th><td>正式答辩窗口。同一场次完成小组路演和全体个人答辩，线下、全英文。</td><td>委员会与学生</td></tr></tbody></table></div><aside class=\"note\"><p><strong>组长排期。</strong> 每个候选时段都覆盖路演和全员答辩。五人组展示与问答合计 80 分钟，另计交接时间。最终时段、地点和具体上传要求以通知为准。</p></aside></section>"
+      },
+      {
+        "type": "html",
+        "label": "路演与答辩",
+        "html": "<section id=\"oral\"><h2>路演与答辩</h2><div aria-label=\"两项口头考核\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>两项口头考核</caption><thead><tr><th scope=\"col\">考核</th><th scope=\"col\">时长</th><th scope=\"col\">准备重点</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">Group Roadshow</th><td>10 分钟展示 + 5 分钟问答</td><td>需求证据、范围、团队协作、验证计划和风险。讲清哪项课题给哪一环提供证据。</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Individual Oral Defense</th><td>8 分钟展示 + 5 分钟问答</td><td>个人问题、文献缺口、方法依据、对照实验、学术贡献和组内交付。</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "彩排与退修",
+        "html": "<section id=\"internal\"><h2>彩排与退修</h2><ul><li><strong>12 月 11 日。</strong> 形成个人提案初稿和英文题目，给组内互看留出时间。</li>\n<li><strong>12 月 23 日。</strong> 完成查重，并在申请入口开放后尽早提交。</li>\n<li><strong>2027 年 1 月 4–8 日。</strong> 用英文做一次全流程计时彩排。</li></ul>\n<details class=\"detail\"><summary>查看退修和二次考核期限</summary>\n<ul><li>个人小修在收到结果后 1 周内重交，由 Academic Supervisor 审阅。</li>\n<li>个人大修在收到结果后 3 周内重交，由 PQA 委员会审阅。</li>\n<li>个人未通过或小组未通过时，在收到结果后 1 个月内重交，提交后 2 周内重考对应口头考核。小组未通过时，全组参加第二次 PQA。</li>\n<li>每轮最多两次机会。申诉在收到结果后 2 周内向未来技术学院提交书面理由。</li></ul></details>\n<p class=\"source\">依据 RBM PQA Guideline、Annex I–V 和安排邮件。内部节点由团队在组会上确认。</p></section>"
+      }
+    ],
+    "label": "PQA"
+  },
+  "en": {
+    "title": "PQA submissions and defenses",
+    "summary": "Official dates, proposal and similarity-report requirements, and preparation for both oral assessments.",
+    "intro": "Each student submits an MPhil thesis proposal and a similarity report. Students whose proposals pass review proceed to the group roadshow and individual oral defense.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "Submission materials",
+        "html": "<section id=\"proposal\"><h2>Submission materials</h2><p>Follow the Annex II template for the individual proposal. Cover the shared problem, objectives, roles, and milestones. Then explain your research gap, question, method, evaluation, expected contribution, budget, risks, and contribution to the group.</p>\n<p>Generate the report in iThenticate. Similarity must be <strong>20% or less</strong> after excluding quotations and references. Follow eForm notices for any revisions.</p><p><a href=\"https://shibboleth.turnitin.com/Shibboleth.sso/Login?target=https://shibboleth.turnitin.com/shibboleth/redwood/uscalp?shortName=hkust-gz&amp;entityID=https://idp.hkust-gz.edu.cn/idp/shibboleth\">iThenticate campus sign-in</a></p>\n<p>Use the <a href=\"../major/index.en.html#problem\">Project Brief’s problem and scope</a> for the shared section. Use the <a href=\"../major/index.en.html#interfaces\">workstream interfaces</a> and <a href=\"../major/index.en.html#validation\">M1–M4 deliverables</a> to define how each individual project will be evaluated and handed over.</p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "Official dates",
+        "html": "<section id=\"schedule\"><h2>Official dates</h2><div aria-label=\"PQA arrangement notice\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>PQA arrangement notice</caption><thead><tr><th scope=\"col\">Dates</th><th scope=\"col\">Action</th><th scope=\"col\">Owner</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">1–13 Dec 2026</th><td>Coordinate and register two candidate slots. All group and committee members agree to both slots.</td><td>Team lead and all group members</td></tr><tr><th class=\"wrap-label\" scope=\"row\">25 Dec 2026 (Fri)</th><td>Upload the individual proposal and similarity report through the application link sent by email in December.</td><td>Each student</td></tr><tr><th class=\"wrap-label\" scope=\"row\">26–28 Dec 2026</th><td>RBM runs the preliminary screening. Follow eForm messages for corrections.</td><td>RBM and relevant students</td></tr><tr><th class=\"wrap-label\" scope=\"row\">28 Dec 2026 to the PQA</th><td>The Project Supervisor (PS) and Academic Supervisor (AS) review the proposal. Passing this review is required for oral assessment.</td><td>Supervisors and students</td></tr><tr><th class=\"wrap-label\" scope=\"row\">11–24 Jan 2027</th><td>The group roadshow and all individual defenses take place in one session, in person and in English.</td><td>Committee and students</td></tr></tbody></table></div><aside class=\"note\"><p><strong>Booking the session.</strong> Both candidate slots cover the roadshow and all individual defenses. A five-person group needs 80 minutes for presentations and questions, plus handovers. Check the arrangement notice for the final slot, room, and upload instructions.</p></aside></section>"
+      },
+      {
+        "type": "html",
+        "label": "Oral assessments",
+        "html": "<section id=\"oral\"><h2>Oral assessments</h2><div aria-label=\"Oral assessment formats\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Oral assessment formats</caption><thead><tr><th scope=\"col\">Assessment</th><th scope=\"col\">Length</th><th scope=\"col\">Preparation focus</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">Group Roadshow</th><td>10 min presentation + 5 min Q&amp;A</td><td>Evidence of the need, scope, team interfaces, evaluation plan, and risks.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Individual Oral Defense</th><td>8 min presentation + 5 min Q&amp;A</td><td>Research question and gap, method rationale, comparisons, academic contribution, and group deliverable.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "Rehearsal and revisions",
+        "html": "<section id=\"internal\"><h2>Rehearsal and revisions</h2><ul><li><strong>11 December.</strong> Draft individual proposals and English titles for team review.</li><li><strong>23 December.</strong> Complete similarity checks and submit when the application opens.</li><li><strong>4–8 January 2027.</strong> Rehearse the complete session in English with timing.</li></ul>\n<details class=\"detail\"><summary>Revision and second-attempt deadlines</summary><ul><li>Minor individual revisions are due within one week of receiving the result. The academic supervisor reviews them.</li><li>Major individual revisions are due within three weeks. The PQA Committee reviews them.</li><li>After an individual or group failure, submit the revised proposal within one month and retake the required oral assessment within two weeks of submitting. A group failure requires the whole group to retake the PQA.</li><li>Each cycle allows two attempts. Appeal in writing to the College of Future Technology within two weeks of the result.</li></ul></details>\n<p class=\"source\">Sources include the RBM PQA Guideline, Annexes I–V, and the arrangement email. Confirm the team milestones during the meeting.</p></section>"
+      }
+    ],
+    "label": "PQA"
+  }
+}

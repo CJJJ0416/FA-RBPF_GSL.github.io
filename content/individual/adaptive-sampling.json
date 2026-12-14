@@ -1,0 +1,63 @@
+{
+  "slug": "adaptive-sampling",
+  "order": 1,
+  "announce": false,
+  "zh": {
+    "title": "自适应采样选点",
+    "summary": "结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。",
+    "intro": "结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "课题任务",
+        "html": "<section id=\"task\"><h2>课题任务</h2><p>在许可停驻点之间选择下一个采样目标。决策以气源估计、最新读数、可用视觉线索、通行限制和上次停驻状态为输入。遇到路线受阻或采样失败时，决定重选或在满足条件后重试。</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "输入与交付",
+        "html": "<section id=\"interface\"><h2>输入与交付</h2><div aria-label=\"首轮联调的三种决策输入\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>首轮联调的三种决策输入</caption><thead><tr><th scope=\"col\">触发条件</th><th scope=\"col\">向下游发送或处理的内容</th></tr></thead><tbody><tr><th scope=\"row\">开始巡检</th><td>接收候选点、许可范围和本轮观测，发布目标编号、坐标、坐标系和时间戳。</td></tr><tr><th scope=\"row\">到达且采样有效</th><td>接收有效读数和落点，更新估计并选择下一目标。</td></tr><tr><th scope=\"row\">受阻或采样失败</th><td>记录原因和原目标，在许可候选点中重选，或满足条件后重试。</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "已有对照方案",
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>已有对照方案</h2><p>Project Brief 已给出固定顺序采样与自适应采样的对照框架，两者共用未见布局、传感器、气源估计方法和巡检时限。行走、停稳及采样都计入时限。自适应策略的训练、回放和效果由负责人在会上更新。</p>\n<p>拟用强化学习根据气源估计逐次选点。对照记录风速与许可点因通道受阻而不可达的比例，按试验条件分别计算误差、无估计比例与误报率。<a href=\"../major/index.html#validation\">M3 选点对照</a></p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "下一步验证",
+        "html": "<section id=\"next\"><h2>下一步验证</h2><p>在同一未见布局和时限下比较定位误差、无估计比例、无源误报和选点延迟。先用成功、受阻和读数失败三类回放检查状态转换，再开展策略对照。</p>\n<p>会上确认固定顺序基线如何定义、气源估计由谁更新、视觉线索缺失时转入哪个分支，以及输出记录最少需要哪些字段。</p></section>"
+      }
+    ],
+    "label": "人工智能",
+    "evidence": "已有对照方案"
+  },
+  "en": {
+    "title": "Adaptive sampling",
+    "summary": "Choose the next permitted sampling point from the source estimate, visual cues, and the previous navigation or sampling outcome.",
+    "intro": "Choose the next permitted sampling point from the source estimate, visual cues, and the previous navigation or sampling outcome.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "Workstream role",
+        "html": "<section id=\"task\"><h2>Workstream role</h2><p>Choose the next target among permitted stops using the current source estimate, recent measurements, visual cues, travel constraints, and the previous stop's outcome. Decide whether to select a new point or retry after a failure.</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Inputs and outputs",
+        "html": "<section id=\"interface\"><h2>Inputs and outputs</h2><div aria-label=\"Decision inputs for the first integration run\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>Decision inputs for the first integration run</caption><thead><tr><th scope=\"col\">Trigger</th><th scope=\"col\">Action</th></tr></thead><tbody><tr><th class=\"wrap-label\" scope=\"row\">Inspection begins</th><td>Receive candidates, the permission boundary, and available observations. Publish the target ID, coordinates, frame, and timestamp.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Valid sample</th><td>Receive the reading and its location, update the source estimate, and select the next point.</td></tr><tr><th class=\"wrap-label\" scope=\"row\">Blocked route or sample failure</th><td>Record the reason and original target. Choose another permitted point or retry when conditions allow.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "Comparison plan",
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>Comparison plan</h2><p>The Project Brief specifies a fixed-order baseline and an adaptive strategy. Both use the same unseen layouts, sensor, estimator, and inspection time limit. Travel, settling, and sampling count toward the limit. The workstream owner will report training, replay, and results.</p>\n<p>The proposed strategy uses reinforcement learning to choose each stop from the current source estimate. For each matched comparison, record air speed and the share of permitted points made unreachable by blocked routes. Report errors, missing estimates, and false alarms by trial condition. <a href=\"../major/index.en.html#validation\">M3 sampling comparison</a></p>\n</section>"
+      },
+      {
+        "type": "html",
+        "label": "Next validation",
+        "html": "<section id=\"next\"><h2>Next validation</h2><p>In matched layouts and time budgets, compare source error, missing estimates, false positives, and decision latency. Replay a successful sample, a blocked route, and a missing reading before comparing the strategies.</p><p>Confirm the fixed-order baseline, ownership of source-estimate updates, the path for missing visual cues, and the minimum decision-log fields.</p></section>"
+      }
+    ],
+    "label": "Artificial intelligence",
+    "evidence": "Comparison protocol"
+  }
+}

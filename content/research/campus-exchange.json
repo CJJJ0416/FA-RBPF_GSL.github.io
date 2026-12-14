@@ -1,0 +1,52 @@
+{
+  "slug": "campus-exchange",
+  "order": 0,
+  "announce": false,
+  "date": "2026-11-26",
+  "zh": {
+    "title": "应急救援机器人进校园交流",
+    "summary": "活动现场记录，以及团队可验证的试点和交接问题。",
+    "intro": "项目组参加了 2026 年 11 月 26 日在香港科技大学（广州）举行的交流。会上讨论了应急机器人实战、复杂环境感知和场景验证。",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "活动现场",
+        "html": "<section id=\"what\"><h2>活动现场</h2><p>交流介绍安全应急救援机器人大赛的高层建筑火灾救援与自然灾害救援案例。校内团队展示了从实验室到比赛现场的经验，产学研讨论涉及校园应急安全、实战科目与验证方式。</p><figure class=\"media\"><img alt=\"校园交流会现场，多块屏幕显示活动主题\" height=\"1280\" loading=\"lazy\" src=\"../assets/campus-exchange.jpg\" width=\"1707\"/><figcaption>组内记录的交流现场。</figcaption></figure></section>"
+      },
+      {
+        "type": "html",
+        "label": "对首期巡检的启发",
+        "html": "<section id=\"observations\"><h2>对首期巡检的启发</h2><div class=\"gallery\">\n<figure><img alt=\"交流现场屏幕展示救援四足机器人平台\" height=\"1276\" loading=\"lazy\" src=\"../assets/campus-field-robot.jpg\" width=\"1702\"/><figcaption>交流展示中的救援机器人平台。</figcaption></figure>\n<figure><img alt=\"交流现场屏幕展示复杂环境下的多模态感知\" height=\"1276\" loading=\"lazy\" src=\"../assets/campus-sensing.jpg\" width=\"1702\"/><figcaption>交流展示中的多模态感知案例。</figcaption></figure>\n</div>\n<ul><li>用任务条件描述测试。说明机器人在哪种通路、哪一处停驻点、遇到何种异常。</li>\n<li>把到达、受阻、停驻不稳和观测缺失写入过程记录，便于复盘。</li>\n<li>安排一位接班角色，仅根据导出材料选择复查点并说明依据，检验证据是否够用。</li></ul></section>"
+      },
+      {
+        "type": "html",
+        "label": "带回组会的问题",
+        "html": "<section id=\"discussion\"><h2>带回组会的问题</h2><p>请参会成员各补充一项可核对的观察。会上决定先验证哪一种通行或交接问题、需要哪些场地和角色、怎样记录试验。</p>\n<p class=\"source\">资料来自组内现场照片及活动公开报道。<a href=\"https://pairslab.github.io/news/rescue-robotics-campus-2026/\">PAIRS Lab 活动报道</a>、<a href=\"https://tech.chinadaily.com.cn/a/202611/27/WS6b094a91e4b0e14252fce015.html\">中国日报网活动报道</a></p></section>"
+      }
+    ],
+    "label": "调研交流"
+  },
+  "en": {
+    "title": "Emergency rescue robotics on campus",
+    "summary": "Activities from the visit and questions for pilot validation and handover.",
+    "intro": "The team attended the 26 November 2026 event at HKUST(GZ). The discussions covered rescue robot trials, perception in difficult conditions, and practical evaluation.",
+    "blocks": [
+      {
+        "type": "html",
+        "label": "The campus event",
+        "html": "<section id=\"what\"><h2>The campus event</h2><p>The event presented high-rise fire rescue and disaster-response cases from the Safety and Emergency Rescue Robotics Competition. University teams shared how they took their work into field tasks. A panel discussed campus safety, evaluation tasks, and applied rescue robotics.</p><figure class=\"media\"><img alt=\"The campus event with the competition theme shown on the screens\" height=\"1280\" loading=\"lazy\" src=\"../assets/campus-exchange.jpg\" width=\"1707\"/><figcaption>Event photo from the team's field notes.</figcaption></figure></section>"
+      },
+      {
+        "type": "html",
+        "label": "Implications for the pilot",
+        "html": "<section id=\"observations\"><h2>Implications for the pilot</h2><div class=\"gallery\">\n  <figure><img alt=\"A rescue quadruped shown during the event\" height=\"1276\" loading=\"lazy\" src=\"../assets/campus-field-robot.jpg\" width=\"1702\"/><figcaption>Rescue robot platform presented at the event.</figcaption></figure>\n  <figure><img alt=\"A talk on multimodal perception in complex environments\" height=\"1276\" loading=\"lazy\" src=\"../assets/campus-sensing.jpg\" width=\"1702\"/><figcaption>Multimodal perception example.</figcaption></figure></div>\n  <ul><li>Describe evaluation conditions as tasks, including the route, stop, and exception.</li>\n  <li>Record arrival, blockage, unstable stops, and missing observations for replay.</li>\n  <li>Give a receiving staff member the exported record and ask them to choose the next recheck location and cite their evidence.</li></ul></section>"
+      },
+      {
+        "type": "html",
+        "label": "Questions for the meeting",
+        "html": "<section id=\"discussion\"><h2>Questions for the meeting</h2><p>Ask each attendee to bring one verifiable observation. Agree on the first travel or handover question to test, the roles and site conditions it requires, and what evidence to retain.</p>\n  <p class=\"source\">Sources include the team's photos, the <a href=\"https://pairslab.github.io/news/rescue-robotics-campus-2026/\">PAIRS Lab event record</a>, and <a href=\"https://tech.chinadaily.com.cn/a/202611/27/WS6b094a91e4b0e14252fce015.html\">China Daily's coverage</a>.</p></section>"
+      }
+    ],
+    "label": "Field research"
+  }
+}
