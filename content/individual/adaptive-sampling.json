@@ -3,9 +3,9 @@
   "order": 1,
   "announce": false,
   "zh": {
-    "title": "自适应采样选点",
-    "summary": "结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。",
-    "intro": "结合气源估计、视觉线索和许可范围选择下一采样点，接收导航和采样状态后更新决策。",
+    "title": "智能决策与任务规划",
+    "summary": "结合观测、通行限制和任务进度，决定下一处采样位置。",
+    "intro": "结合观测、通行限制和任务进度，决定下一处采样位置。",
     "blocks": [
       {
         "type": "html",
@@ -29,12 +29,13 @@
       }
     ],
     "label": "人工智能",
-    "evidence": "已有对照方案"
+    "evidence": "已有对照方案",
+    "question": "下一步去哪里采样？"
   },
   "en": {
-    "title": "Adaptive sampling",
-    "summary": "Choose the next permitted sampling point from the source estimate, visual cues, and the previous navigation or sampling outcome.",
-    "intro": "Choose the next permitted sampling point from the source estimate, visual cues, and the previous navigation or sampling outcome.",
+    "title": "Intelligent Decision-Making and Task Planning",
+    "summary": "Choose where to sample next using observations, access constraints and mission progress.",
+    "intro": "Choose where to sample next using observations, access constraints and mission progress.",
     "blocks": [
       {
         "type": "html",
@@ -58,6 +59,7 @@
       }
     ],
     "label": "Artificial intelligence",
-    "evidence": "Comparison protocol"
+    "evidence": "Comparison protocol",
+    "question": "Where should we sample next?"
   }
 }

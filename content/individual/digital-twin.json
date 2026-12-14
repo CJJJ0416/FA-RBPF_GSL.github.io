@@ -3,9 +3,9 @@
   "order": 4,
   "announce": false,
   "zh": {
-    "title": "空间配准与数字孪生",
-    "summary": "将机器人轨迹、设备图像、气体读数和漏查点落到同一坐标系，按任务编号导出交接记录。",
-    "intro": "将机器人轨迹、设备图像、气体读数和漏查点落到同一坐标系，按任务编号导出交接记录。",
+    "title": "多源信息融合与数字孪生",
+    "summary": "把轨迹、图像与气体读数对齐到同一场景，标出疑似气源和漏查点。",
+    "intro": "把轨迹、图像与气体读数对齐到同一场景，标出疑似气源和漏查点。",
     "blocks": [
       {
         "type": "html",
@@ -24,12 +24,13 @@
       }
     ],
     "label": "智能制造",
-    "evidence": "已有交接概念图"
+    "evidence": "已有交接概念图",
+    "question": "如何复查巡检结果？"
   },
   "en": {
-    "title": "Spatial registration and digital twin",
-    "summary": "Align robot trajectories, images, readings, and skipped locations in one frame for review.",
-    "intro": "Align robot trajectories, images, readings, and skipped locations in one frame for review.",
+    "title": "Multimodal Fusion and Digital Twins",
+    "summary": "Map robot paths, images and readings to a shared scene for reviewing likely sources and missed locations.",
+    "intro": "Map robot paths, images and readings to a shared scene for reviewing likely sources and missed locations.",
     "blocks": [
       {
         "type": "html",
@@ -48,6 +49,7 @@
       }
     ],
     "label": "Smart manufacturing",
-    "evidence": "Handover concept"
+    "evidence": "Handover concept",
+    "question": "How can a reviewer retrace the inspection?"
   }
 }

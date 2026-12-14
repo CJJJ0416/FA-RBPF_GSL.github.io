@@ -3,7 +3,7 @@
   "order": 0,
   "announce": false,
   "zh": {
-    "title": "调研任务",
+    "title": "实地调研",
     "summary": "调研回到三个现场问题。机器人获准到哪里，什么读数可用，接班人员凭什么决定下一处复查位置。",
     "intro": "调研回到三个现场问题。机器人获准到哪里，什么读数可用，接班人员凭什么决定下一处复查位置。",
     "blocks": [
@@ -14,8 +14,8 @@
       },
       {
         "type": "html",
-        "label": "调研任务与交流记录",
-        "html": "<section class=\"evidence-section\" id=\"activity\"><h2>调研任务与交流记录</h2><div class=\"archive-list\"></div><p>活动记录供团队提炼问题。人员、场地和试验合作由后续对接确认。</p></section>"
+        "label": "实地调研与交流记录",
+        "html": "<section class=\"evidence-section\" id=\"activity\"><h2>实地调研与交流记录</h2><div class=\"archive-list\"></div><p>活动记录供团队提炼问题。人员、场地和试验合作由后续对接确认。</p></section>"
       },
       {
         "type": "html",

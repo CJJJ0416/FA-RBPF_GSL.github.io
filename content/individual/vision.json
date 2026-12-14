@@ -3,9 +3,9 @@
   "order": 0,
   "announce": false,
   "zh": {
-    "title": "设备视觉识别",
-    "summary": "从巡检图像标出阀门、法兰等候选设备，给选点和交接记录提供可核对的视觉线索。",
-    "intro": "从巡检图像标出阀门、法兰等候选设备，给选点和交接记录提供可核对的视觉线索。",
+    "title": "视觉感知与场景理解",
+    "summary": "从现场图像中识别设备，为巡检目标提供位置和外观线索。",
+    "intro": "从现场图像中识别设备，为巡检目标提供位置和外观线索。",
     "blocks": [
       {
         "type": "html",
@@ -29,12 +29,13 @@
       }
     ],
     "label": "人工智能",
-    "evidence": "已有识别示例"
+    "evidence": "已有识别示例",
+    "question": "识别哪些设备值得检查？"
   },
   "en": {
-    "title": "Equipment recognition",
-    "summary": "Use inspection images to identify candidate valves and flanges for point selection and evidence handover.",
-    "intro": "Use inspection images to identify candidate valves and flanges for point selection and evidence handover.",
+    "title": "Visual Perception and Scene Understanding",
+    "summary": "Identify equipment in images and locate potential inspection targets.",
+    "intro": "Identify equipment in images and locate potential inspection targets.",
     "blocks": [
       {
         "type": "html",
@@ -58,6 +59,7 @@
       }
     ],
     "label": "Artificial intelligence",
-    "evidence": "Recognition example"
+    "evidence": "Recognition example",
+    "question": "Which equipment needs inspection?"
   }
 }

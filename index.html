@@ -5,76 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7ff">
   <meta name="description" content="结合室内与跨楼层导航、目标适配气体感知和主动采样，逐步缩小疑似来源范围，为专业人员提供可复核的位置线索和观测记录。">
-  <title>面向公共空间防爆防化任务的自主巡检与危险源定位 · RBM</title>
+  <title>气体泄漏定位与智能巡检 · RBM</title>
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/team.css">
   <script defer src="static/js/team.js"></script>
   <script defer src="static/js/latest-updates.js?v=3"></script>
 </head>
-<body>
+<body class="project-home">
   <a class="skip" href="#main">跳至正文</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="wordmark" href="index.html"><span>RBM</span> 巡检研究组</a>
-    <nav class="global-nav" aria-label="主导航"><a href="index.html" aria-current="page">主页</a><a href="output/group-meeting/major/index.html">主线任务</a><a href="output/group-meeting/individual/index.html">个人进展</a><a href="output/group-meeting/research/index.html">调研任务</a><a href="output/group-meeting/news/index.html">团队动态</a></nav>
+    <nav class="global-nav" aria-label="主导航"><a href="index.html" aria-current="page">主页</a><a href="output/group-meeting/major/index.html">项目概览</a><a href="output/group-meeting/individual/index.html">研究方向</a><a href="output/group-meeting/research/index.html">实地调研</a><a href="output/group-meeting/news/index.html">项目动态</a></nav>
     <a class="button language-switch" href="index.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
   </div></header>
   <main id="main" tabindex="-1">
-<header class="team-hero" id="overview">
-  <div class="wrap hero-layout">
-    <div>
-      <p class="meta">Red Bird MPhil</p>
-      <h1>面向公共空间防爆防化任务的自主巡检与危险源定位</h1>
-      <p class="lead" id="abstract">首期研究把一条室内气体警情转化成接班人员能复查的巡检记录，说明下一处查哪里，以及有哪些读数和图像支持判断。</p>
-      <div class="link-group">
-        <a href="output/group-meeting/major/index.html" class="button primary">查看首期试点</a>
+    <header class="team-hero" id="overview">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="meta">Red Bird MPhil</p>
+          <h1>气体泄漏定位<br>与智能巡检</h1>
+          <p class="lead" id="abstract">四足机器人在设备间和走廊搜寻疑似气源，把设备图像、采样位置和气体读数整理成可复查的巡检记录。</p>
+          <div class="link-group">
+            <a class="button primary" id="scenarios" href="output/group-meeting/major/index.html">了解项目</a>
+            <a class="button" href="output/group-meeting/experiments/index.html">查看实验</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img alt="四足平台与机载感知原型" height="392" src="static/images/research/quadruped-inspection-hardware.webp" width="544">
+        </figure>
       </div>
-    </div>
-    <figure class="hero-media">
-<img alt="四足平台与机载感知原型" fetchpriority="high" height="392" src="static/images/research/quadruped-inspection-hardware.webp" width="544"/>
-<figcaption>四足平台与机载感知原型</figcaption>
-</figure>
-  </div>
-</header>
+    </header>
 
-<dl class="wrap pilot-facts" aria-label="试点一览">
-  <div><dt>试点范围</dt><dd>一间获准进入的设备间及相邻走廊</dd></div><div><dt>试验配置</dt><dd>单台四足机器人，受控单源与无源对照</dd></div><div><dt>交接产物</dt><dd>疑似气源、关联观测和漏查点</dd></div>
-</dl>
+    <section class="wrap home-section" aria-labelledby="project-contents">
+      <div class="section-heading">
+        <h2 id="project-contents">研究方向</h2>
+        <a href="output/group-meeting/individual/index.html">查看全部方向 →</a>
+      </div>
+      <div class="area-grid" data-research-areas></div>
+    </section>
 
-<section class="wrap home-section" aria-labelledby="project-contents">
-  <h2 id="project-contents">项目内容</h2>
-  <nav aria-label="项目栏目">
-    <ul class="reading-path">
-      <li><h3><a href="output/group-meeting/major/index.html">Major 主线任务</a></h3><p>看试点范围、巡检流程和验收办法。</p><p><a href="output/group-meeting/assets/Project_Brief.pdf">下载新版 Project Brief（PDF）</a></p></li>
-<li><h3><a href="output/group-meeting/individual/index.html">Individual 个人进展</a></h3><p>看五项课题的已有证据与交付接口。</p></li>
-<li><h3><a href="output/group-meeting/research/index.html">调研任务</a></h3><p>看准入、可测性和接班复查需要核对什么。</p></li>
-    </ul>
-  </nav>
-</section>
+    <section class="home-system" aria-labelledby="method">
+      <div class="wrap home-section">
+        <div class="section-heading">
+          <h2 id="method">系统架构</h2>
+          <a id="validation" href="output/group-meeting/major/index.html#validation">查看验证计划 →</a>
+        </div>
+        <div data-system></div>
+      </div>
+    </section>
 
-<section class="wrap home-section">
-  <h2>研究背景</h2>
-  <div class="home-copy">
-    <div id="scenarios"><h3>应用场景</h3><p>研究面向高铁站、地铁站和机场等公共空间。团队在地铁与机场概念模型中推演接警和换班，随后把首期收敛到设备间及相邻走廊。 <a href="output/group-meeting/major/index.html#problem">试点范围如何确定</a></p>
-      <p>广州地铁安检犬为站内移动搜索提供了应用实例。管线检漏犬则为发现气味后继续搜索、缩小疑似来源范围提供了参照。<a href="output/group-meeting/major/index.html#field-practice">现场案例与试点任务</a></p></div>
-    <div id="method"><h3>研究问题</h3><ul><li>什么信号能够可靠检出？</li><li>下一步去哪里采样？</li><li>怎样缩小来源范围？</li><li>哪些记录能帮助接班人员复查？</li></ul></div>
-  </div>
-  <div class="home-resources">
-    <p>项目以室内导航和早期气体源定位研究为基础。首期先建立可测性，再在受控试验中核验巡检与交接。</p>
-    <div class="link-group">
-      <a class="button" id="navigation-demo" href="output/group-meeting/individual/navigation.html#demo">导航回放</a>
-      <a class="button" id="validation" href="output/group-meeting/major/index.html#validation">验证计划</a>
-    </div>
-  </div>
-</section>
+    <section class="wrap home-section" aria-labelledby="experiments">
+      <div class="section-heading">
+        <h2 id="experiments">精选实验与演示</h2>
+        <a href="output/group-meeting/experiments/index.html">查看全部实验 →</a>
+      </div>
+      <div class="showcase" data-featured></div>
+    </section>
 
-<section class="wrap home-section" aria-labelledby="latest-updates" data-latest-updates>
-  <div class="section-heading"><h2 id="latest-updates">最近动态</h2><a href="output/group-meeting/news/index.html">查看全部动态</a></div>
-  <div class="archive-list" data-latest-list hidden></div>
-  <nav class="related home-coordination" aria-label="组会与 PQA">
-    <a href="output/group-meeting/news/meeting.html">组会议程</a>
-    <a href="output/group-meeting/news/pqa.html">PQA 准备</a>
-  </nav>
-</section>
+    <section class="wrap home-section" aria-labelledby="latest-updates" data-latest-updates>
+      <div class="section-heading">
+        <h2 id="latest-updates">最近动态</h2>
+        <a href="output/group-meeting/news/index.html">查看全部动态 →</a>
+      </div>
+      <div class="archive-list" data-latest-list hidden></div>
+    </section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p></div></footer>
 </body>

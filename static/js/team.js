@@ -10,8 +10,7 @@ const languageSwitch = document.querySelector("[data-language-switch]");
 if (languageSwitch) {
   languageSwitch.addEventListener("click", () => {
     const target = new URL(languageSwitch.href);
-    const category = new URLSearchParams(location.search).get("category");
-    if (archive && category) target.searchParams.set("category", category);
+    if (archive) target.search = location.search;
     target.hash = location.hash;
     languageSwitch.href = target.href;
   });
@@ -20,10 +19,12 @@ if (languageSwitch) {
 if (archive) {
   const form = archive.querySelector("form");
   const search = form.elements.namedItem("q");
+  const topic = form.elements.namedItem("topic");
   const category = form.elements.namedItem("category");
   const entries = Array.from(archive.querySelectorAll("[data-category]"), element => ({
     element,
     category: element.dataset.category,
+    topics: (element.dataset.topics || "").split(" "),
     text: element.textContent.normalize("NFKC").toLowerCase(),
   }));
   const count = archive.querySelector("[data-results]");
@@ -35,6 +36,7 @@ if (archive) {
 
     for (const entry of entries) {
       const visible = (!category.value || entry.category === category.value)
+        && (!topic?.value || entry.topics.includes(topic.value))
         && words.every(word => entry.text.includes(word));
       entry.element.hidden = !visible;
       if (visible) matches++;
@@ -47,6 +49,8 @@ if (archive) {
 
     if (updateAddress && location.protocol !== "file:") {
       const url = new URL(location.href);
+      url.searchParams.delete("topic");
+      if (topic?.value) url.searchParams.set("topic", topic.value);
       url.searchParams.delete("q");
       url.searchParams.delete("category");
       if (search.value.trim()) url.searchParams.set("q", search.value.trim());
@@ -57,6 +61,7 @@ if (archive) {
 
   function readAddress() {
     const params = new URLSearchParams(location.search);
+    if (topic) topic.value = params.get("topic") || "";
     search.value = params.get("q") || "";
     category.value = params.get("category") || "";
     if (category.selectedIndex < 0) category.value = "";
@@ -64,6 +69,7 @@ if (archive) {
   }
 
   search.addEventListener("input", () => applyFilters(true));
+  topic?.addEventListener("change", () => applyFilters(true));
   category.addEventListener("change", () => applyFilters(true));
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -73,6 +79,7 @@ if (archive) {
     event.preventDefault();
     search.value = "";
     category.value = "";
+    if (topic) topic.value = "";
     applyFilters(true);
     search.focus();
   });

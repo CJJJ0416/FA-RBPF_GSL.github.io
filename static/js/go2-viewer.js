@@ -50,23 +50,34 @@ async function showAssembly() {
     orbit.maxPolarAngle = Math.PI - .05;
     const defaultAngle = new THREE.Vector3(-.69, .67, 1.84).normalize();
 
-    const loader = new PLYLoader();
-    const [geometry, guardGeometry] = await Promise.all([
-      loader.loadAsync(new URL('../models/go2-mid360.ply?v=front4-v1', import.meta.url).href),
-      loader.loadAsync(new URL('../models/go2-mid360-guard.ply?v=front4-v1', import.meta.url).href),
-    ]);
-    const material = new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      roughness: .68,
-      side: THREE.DoubleSide,
-    });
-    const guard = new THREE.Mesh(guardGeometry, material);
-    guard.visible = toolbar.querySelector('[data-view="guard"]').getAttribute('aria-pressed') === 'true';
-    scene.add(new THREE.Mesh(geometry, material), guard);
+    let assembly, guard;
+    if (viewer.dataset.assembly) {
+      const { readAssembly } = await import('./assembly.js');
+      const url = viewer.dataset.assembly;
+      const response = await fetch(url);
+      if (!response.ok) throw Error('Model unavailable');
+      const model = await readAssembly(await response.arrayBuffer(), url.split('.').pop());
+      scene.add(model);
+      assembly = new THREE.Sphere(new THREE.Vector3(), .46);
+    } else {
+      const loader = new PLYLoader();
+      const [geometry, guardGeometry] = await Promise.all([
+        loader.loadAsync(new URL('../models/go2-mid360.ply?v=front4-v1', import.meta.url).href),
+        loader.loadAsync(new URL('../models/go2-mid360-guard.ply?v=front4-v1', import.meta.url).href),
+      ]);
+      const material = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: .68,
+        side: THREE.DoubleSide,
+      });
+      guard = new THREE.Mesh(guardGeometry, material);
+      guard.visible = toolbar.querySelector('[data-view="guard"]').getAttribute('aria-pressed') === 'true';
+      scene.add(new THREE.Mesh(geometry, material), guard);
 
-    geometry.computeBoundingBox();
-    guardGeometry.computeBoundingBox();
-    const assembly = geometry.boundingBox.clone().union(guardGeometry.boundingBox).getBoundingSphere(new THREE.Sphere());
+      geometry.computeBoundingBox();
+      guardGeometry.computeBoundingBox();
+      assembly = geometry.boundingBox.clone().union(guardGeometry.boundingBox).getBoundingSphere(new THREE.Sphere());
+    }
     // Frame the front shoulder feet and tilted sensor together in the Y-up export.
     const mount = new THREE.Sphere(new THREE.Vector3(.153, .154, 0), .123);
     let frame = 0;
@@ -147,8 +158,8 @@ async function showAssembly() {
 
     toolbar.querySelector('[data-view="closer"]').addEventListener('click', () => zoom(.8));
     toolbar.querySelector('[data-view="farther"]').addEventListener('click', () => zoom(1.25));
-    toolbar.querySelector('[data-view="mount"]').addEventListener('click', () => fit(mount));
-    toolbar.querySelector('[data-view="guard"]').addEventListener('click', event => {
+    toolbar.querySelector('[data-view="mount"]')?.addEventListener('click', () => fit(mount));
+    toolbar.querySelector('[data-view="guard"]')?.addEventListener('click', event => {
       guard.visible = !guard.visible;
       event.currentTarget.setAttribute('aria-pressed', String(guard.visible));
       render();

@@ -10,7 +10,7 @@ on:
       - 'output/**'
       - 'static/**'
       - 'index*.html'
-      - 'tools/build_site.py'
+      - 'tools/**.py'
       - 'tools/requirements-site.txt'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -37,6 +37,8 @@ jobs:
         env:
           DECAP_OAUTH_BASE_URL: ${{ vars.DECAP_OAUTH_BASE_URL }}
         run: python tools/build_site.py
+      - name: Check bilingual links and shared Go2 assembly
+        run: python tools/check_site.py
       - name: Upload website
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

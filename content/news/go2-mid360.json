@@ -2,17 +2,24 @@
   "slug": "go2-mid360",
   "date": "2026-12-14",
   "order": 1,
-  "category": "individual",
+  "category": "experiment",
   "zh": {
     "title": "Go2 与 MID-360 装配模型上线",
     "link": "../individual/sensing.html#go2-mid360",
     "summary": "旋转 Go2 整机，近看前腿上方的四孔底座、C150 V2 立架和前倾 45° 的 MID-360。",
-    "label": "个人进展"
+    "label": "三维模型"
   },
   "en": {
     "title": "Interactive Go2 and MID-360 assembly",
     "link": "../individual/sensing.en.html#go2-mid360",
     "summary": "Rotate the Go2 and inspect the four-hole base above the front legs, the C150 V2 riser and the MID-360 tilted 45° forward.",
-    "label": "Individual progress"
-  }
+    "label": "3D model"
+  },
+  "topics": [
+    "sensing",
+    "navigation"
+  ],
+  "kind": "model",
+  "featured": true,
+  "cover": "../assets/go2-mid360-assembly.webp"
 }

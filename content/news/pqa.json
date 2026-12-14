@@ -58,5 +58,7 @@
       }
     ],
     "label": "PQA"
-  }
+  },
+  "topics": [],
+  "kind": "pqa"
 }

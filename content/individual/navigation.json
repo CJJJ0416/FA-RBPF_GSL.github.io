@@ -3,9 +3,9 @@
   "order": 2,
   "announce": false,
   "zh": {
-    "title": "无先验地图导航",
-    "summary": "根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。",
-    "intro": "根据实时点云和局部地形规划到点，向任务层回报到达或受阻。Pure3D_ws 的方法和实录集中在本页。",
+    "title": "自主导航与运动控制",
+    "summary": "让机器人感知地形、规划路线并执行运动，遇阻时反馈给任务规划。",
+    "intro": "让机器人感知地形、规划路线并执行运动，遇阻时反馈给任务规划。",
     "blocks": [
       {
         "type": "html",
@@ -34,12 +34,13 @@
       }
     ],
     "label": "人工智能",
-    "evidence": "已有 Gazebo 仿真记录"
+    "evidence": "已有 Gazebo 仿真记录",
+    "question": "机器人怎样到达目标？"
   },
   "en": {
-    "title": "Navigation without a prior map",
-    "summary": "Use online point clouds to plan toward a target and report arrival or blockage. This page covers the Pure3D_ws method and simulation records.",
-    "intro": "Use online point clouds to plan toward a target and report arrival or blockage. This page covers the Pure3D_ws method and simulation records.",
+    "title": "Autonomous Navigation and Motion Control",
+    "summary": "Read the terrain, plan a route and control the robot. Report blocked routes to the planner.",
+    "intro": "Read the terrain, plan a route and control the robot. Report blocked routes to the planner.",
     "blocks": [
       {
         "type": "html",
@@ -68,6 +69,7 @@
       }
     ],
     "label": "Artificial intelligence",
-    "evidence": "Gazebo simulation record"
+    "evidence": "Gazebo simulation record",
+    "question": "How can the robot reach its target?"
   }
 }

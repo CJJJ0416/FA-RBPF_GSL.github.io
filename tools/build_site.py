@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Publish the bilingual website from Git-backed editorial content."""
+
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -13,17 +15,24 @@ from urllib.parse import urljoin, urlsplit
 import markdown
 import yaml
 from bs4 import BeautifulSoup
+from sections import MENU, Sections, media, put, upload
 
 ROOT = Path(__file__).resolve().parents[1]
 MEETING = Path("output/group-meeting")
 ASSET_PREFIX = "/FA-RBPF_GSL.github.io/output/group-meeting/assets/"
 LANGUAGES = {"zh": ".html", "en": ".en.html"}
 COLLECTIONS = ("news", "individual", "research")
-SHELLS = {"news": "quadruped-navigation-2026-12-14", "individual": "adaptive-sampling", "research": "campus-exchange"}
+SHELLS = {
+    "news": "quadruped-navigation-2026-12-14",
+    "individual": "adaptive-sampling",
+    "research": "campus-exchange",
+}
 CATEGORIES = {
-    "major": ("主线任务", "Major project"),
-    "individual": ("个人进展", "Individual progress"),
-    "research": ("调研任务", "Field research"),
+    "major": ("项目里程碑", "Milestones"),
+    "individual": ("研究进展", "Research progress"),
+    "research": ("实地调研", "Field research"),
+    "experiment": ("实验与演示", "Experiments"),
+    "exchange": ("学术交流", "Exchange"),
     "coordination": ("组会与 PQA", "Meetings and PQA"),
 }
 ALLOWED_TAGS = set(
@@ -94,7 +103,11 @@ def gallery_html(block):
     for item in block.get("items") or []:
         source = escape(safe_url(item["image"]), quote=True)
         poster = item.get("poster")
-        reduced = f'<source media="(prefers-reduced-motion: reduce)" srcset="{escape(safe_url(poster), quote=True)}">' if poster else ""
+        reduced = (
+            f'<source media="(prefers-reduced-motion: reduce)" srcset="{escape(safe_url(poster), quote=True)}">'
+            if poster
+            else ""
+        )
         caption = f'<figcaption><strong>{escape(item["title"])}</strong>{escape(item.get("caption") or "")}</figcaption>'
         size = ""
         if item.get("width") and item.get("height"):
@@ -103,7 +116,9 @@ def gallery_html(block):
                 raise ValueError("Gallery image dimensions must be positive")
             size = f' width="{width}" height="{height}"'
         image = f'<img src="{source}" alt="{escape(item["alt"], quote=True)}"{size} loading="lazy">'
-        items.append(f'<figure class="media"><a href="{source}"><picture>{reduced}{image}</picture></a>{caption}</figure>')
+        items.append(
+            f'<figure class="media"><a href="{source}"><picture>{reduced}{image}</picture></a>{caption}</figure>'
+        )
     if not items:
         return ""
     return f'<div class="gallery navigation-clips">{"".join(items)}</div>'
@@ -157,9 +172,18 @@ def read_records():
                     continue
                 if not localized.get("link") and not localized.get("blocks"):
                     raise ValueError(f"Body content is required for {lang}: {path}")
+            for file in entry.get("files", []):
+                upload(file["id"])
+                if not (ROOT / "static/uploads" / file["id"]).is_file():
+                    raise ValueError("附件不存在 " + file["id"])
             entries.append(entry)
     if not any(e["slug"] == "index" for e in records["research"]):
         raise ValueError("The research overview is required")
+    known = {e["slug"] for e in records["individual"]}
+    for group in records.values():
+        for entry in group:
+            if not set(entry.get("topics", [])) <= known:
+                raise ValueError("未知研究方向 " + entry["slug"])
     return records
 
 
@@ -168,6 +192,11 @@ def news_item(entry, lang, collection, *, rel_prefix=""):
     category = entry.get("category") or collection
     default_link = f"{rel_prefix}{entry['slug']}{LANGUAGES[lang]}"
     return {
+        "topics": entry.get("topics", []),
+        "kind": entry.get("kind", ""),
+        "featured": entry.get("featured", False),
+        "recent": entry.get("recent", True),
+        "cover": safe_url(entry["cover"]) if entry.get("cover") else "",
         "date": entry.get("date") or "",
         "category": category,
         "category_label": section.get("label") or CATEGORIES[category][lang == "en"],
@@ -182,24 +211,11 @@ def news_card(item, *, heading="h2"):
     category = escape(item["category"], quote=True)
     href = escape(item["href"], quote=True)
     stamp = f'<time datetime="{day}">{day}</time>' if day else ""
+    topics = escape(" ".join(item["topics"]))
     return (
-        f'<article class="news-row" data-category="{category}"><div class="record-meta">'
+        f'<article class="news-row" data-topics="{topics}" data-category="{category}"><div class="record-meta">'
         f'{stamp}<span>{escape(item["category_label"])}</span></div><div><{heading}><a href="{href}">'
         f'{escape(item["title"])}</a></{heading}><p>{escape(item["summary"])}</p></div></article>'
-    )
-
-
-def workstream_card(entry, lang):
-    info = entry[lang]
-    href = f"{entry['slug']}{LANGUAGES[lang]}"
-    url = f"{href}#{escape(info['feature_anchor'], quote=True)}" if info.get("feature_anchor") else ""
-    result = escape(info.get("evidence") or "")
-    if url:
-        result = f'<a href="{url}">{result}</a>'
-    return (
-        f'<article class="workstream-row"><div><h3><a href="{href}">{escape(info["title"])}</a></h3>'
-        f'<p>{escape(info["summary"])}</p></div><div class="workstream-evidence">'
-        f'<span>{escape(info.get("label") or "")}</span><strong>{result}</strong></div></article>'
     )
 
 
@@ -208,7 +224,11 @@ def ordered_news(pairs):
 
 
 def newest_news(pairs):
-    return sorted(ordered_news(pairs), key=lambda pair: pair[0].get("date") or "", reverse=True)
+    return sorted(
+        ordered_news(pairs),
+        key=lambda pair: (bool(pair[0].get("pinned")), pair[0].get("date") or ""),
+        reverse=True,
+    )
 
 
 def update_toc(template, lang):
@@ -220,14 +240,14 @@ def update_toc(template, lang):
     if headings:
         del toc["hidden"]
     title = "本页内容" if lang == "zh" else "On this page"
-    entries = [f'<p>{title}</p>']
+    entries = [f"<p>{title}</p>"]
     for heading in headings:
         anchor = escape(heading.parent["id"], quote=True)
         entries.append(f'<a href="#{anchor}">{escape(heading.get_text(" ", strip=True))}</a>')
     replace_contents(toc, fragment("".join(entries)))
 
 
-def render_article(collection, entry, lang, output, research_cards):
+def render_article(collection, entry, lang, output, research_cards, sections):
     suffix = LANGUAGES[lang]
     slug = entry["slug"]
     info = entry[lang]
@@ -266,8 +286,85 @@ def render_article(collection, entry, lang, output, research_cards):
             activity = page.new_tag("div", attrs={"class": "archive-list"})
             article.append(activity)
         replace_contents(activity, fragment(research_cards))
-    if related and existing:
+    if entry.get("files"):
+        article.extend(fragment(media(entry, lang)))
+        if any(f["id"].endswith(".glb") for f in entry["files"]):
+            if not page.select_one('script[type="importmap"]'):
+                mapping = page.new_tag("script", type="importmap")
+                mapping.string = (
+                    '{"imports":{"three":"../../../static/vendor/three/three.module.min.js"}}'
+                )
+                page.head.append(mapping)
+            page.head.append(page.new_tag("script", type="module", src="../../../static/js/model.js"))
+    if collection == "individual":
+        page.body["class"] = [*page.body.get("class", []), "research-detail"]
+        page.select_one(".eyeline").string = info.get("label") or MENU[collection][sections.en]
+        if lang == "zh":
+            translation = page.new_tag("p", lang="en", attrs={"class": "research-translation"})
+            translation.string = entry["en"]["title"]
+            page.h1.insert_after(translation)
+        overview = article.select_one(":scope > #task")
+        if overview:
+            overview.h2.string = sections.t("研究概述", "Research overview")
+        else:
+            overview = page.new_tag("section", id="task")
+            heading = page.new_tag("h2")
+            heading.string = sections.t("研究概述", "Research overview")
+            overview.append(heading)
+            overview.append(page.new_tag("p"))
+            overview.p.string = (
+                sections.t(
+                    "接收任务规划提供的目标与通行约束，根据实时点云判断可通行区域，"
+                    "并将到达位姿或受阻位置交给任务规划和采样模块。",
+                    "The navigation module receives goals and access constraints from task planning, "
+                    "uses live point clouds to find traversable terrain, and reports the arrival pose "
+                    "or blocked location to planning and sensing.",
+                )
+                if slug == "navigation"
+                else info["summary"]
+            )
+            article.insert(0, overview)
+        method = article.select_one(":scope > #method, :scope > #interface")
+        if method:
+            method.h2.string = sections.t("技术路线", "Approach")
+            overview.insert_after(method.extract())
+        if entry.get("owner"):
+            owner = page.new_tag("p", attrs={"class": "meta"})
+            owner.string = sections.t("负责人 · ", "Lead · ") + entry["owner"]
+            page.select_one(".lead").insert_after(owner)
+        connections = fragment(sections.links(slug))[0]
+        (method or overview).insert_after(connections)
+        progress = page.new_tag("section", id="progress")
+        heading = page.new_tag("h2")
+        heading.string = sections.t("研究进展", "Research updates")
+        progress.append(heading)
+        article.append(progress)
+        matches = [i for i in sections.items if slug in i["topics"]]
+        if matches:
+            progress.extend(fragment('<div class="showcase">' + sections.cards(matches) + "</div>"))
+        else:
+            note = page.new_tag("p")
+            note.string = sections.t(
+                "暂无已发布的课题动态。", "No updates have been published for this area."
+            )
+            progress.append(note)
+        if related:
+            resources = page.new_tag("section", id="resources")
+            heading = page.new_tag("h2")
+            heading.string = sections.t("相关资料", "Related resources")
+            resources.append(heading)
+            resources.append(related)
+            article.append(resources)
+    elif entry.get("topics"):
+        links = "".join(
+            f'<a href="../individual/{key}{suffix}">{sections.title(key)}</a>' for key in entry["topics"]
+        )
+        article.extend(fragment(f'<nav class="related">{links}</nav>'))
+    if related and existing and collection != "individual":
         article.append(related)
+    if entry.get("fallback") and lang == "en":
+        page.select_one(".lead").insert_before(fragment('<p class="meta">Available in Chinese</p>')[0])
+    sections.frame(page, collection)
     update_toc(page, lang)
     (output / target).write_text(str(page), encoding="utf-8")
 
@@ -276,7 +373,8 @@ def render_collections(records, output):
     pairs = [(entry, "news") for entry in records["news"]]
     pairs.extend(
         (entry, collection)
-        for collection in ("individual", "research") for entry in records[collection]
+        for collection in ("individual", "research")
+        for entry in records[collection]
         if entry.get("announce") and entry["slug"] != "index"
     )
     archive = f"{MEETING.as_posix()}/news/"
@@ -284,18 +382,40 @@ def render_collections(records, output):
     feed = {"schema_version": 1, "locales": {}}
     for lang, suffix in LANGUAGES.items():
         items = [
-            news_item(entry, lang, collection, rel_prefix="" if collection == "news" else f"../{collection}/")
+            news_item(
+                entry, lang, collection, rel_prefix="" if collection == "news" else f"../{collection}/"
+            )
             for entry, collection in ordered
         ]
+        sections = Sections(records, lang, items)
         archive_url = f"{archive}index{suffix}"
-        feed["locales"][lang] = [dict(item, href=urljoin(archive_url, item["href"])) for item in items]
+        feed["locales"][lang] = [
+            dict(item, href=urljoin(archive_url, item["href"])) for item in items if item["recent"]
+        ]
         homepage = output / f"index{suffix}"
         home = soup(homepage.read_text(encoding="utf-8"))
         recent = feed["locales"][lang][:3]
         latest_list = home.select_one("[data-latest-list]")
         if recent:
-            replace_contents(latest_list, fragment("".join(news_card(item, heading="h3") for item in recent)))
+            replace_contents(
+                latest_list, fragment("".join(news_card(item, heading="h3") for item in recent))
+            )
             latest_list.attrs.pop("hidden", None)
+        base = MEETING.as_posix() + "/"
+        sections.frame(home, "")
+        put(home.select_one("[data-research-areas]"), sections.area_cards(base))
+        put(home.select_one("[data-system]"), sections.system(base))
+        featured = [item for item in items if item["featured"]][:3]
+        featured_cards = sections.cards(featured, base)
+        if len(featured) < 3:
+            featured_cards += sections.demos(base, anchor="navigation-demo")
+        else:
+            demo = home.new_tag(
+                "a", id="navigation-demo", href=f"{base}individual/navigation{suffix}#demo"
+            )
+            demo.string = sections.t("导航回放", "Navigation replay")
+            home.select_one("[data-featured]").insert_after(demo)
+        put(home.select_one("[data-featured]"), featured_cards)
         homepage.write_text(str(home), encoding="utf-8")
 
         news_list = output / MEETING / "news" / f"index{suffix}"
@@ -305,26 +425,106 @@ def render_collections(records, output):
         count = len(items)
         label = f"{count} 条记录" if lang == "zh" else f"{count} {'update' if count == 1 else 'updates'}"
         replace_contents(page.select_one("[data-results]"), label)
+        sections.frame(page, "news")
+        page.h1.string = MENU["news"][sections.en]
+        page.title.string = page.h1.string + " · RBM"
+        page.select_one(".lead").string = sections.t(
+            "按方向、类别或关键词查看进展。", "Find updates by area, category or keyword."
+        )
+        page.select_one(".lead").extend(
+            fragment(
+                f' <a href="../research/index{suffix}">{sections.t("实地调研","Field research")} ↗</a>'
+            )
+        )
+
+        def options(mapping, label):
+            return f'<option value="">{label}</option>' + "".join(
+                f'<option value="{k}">{escape(v)}</option>' for k, v in mapping.items()
+            )
+
+        put(
+            page.select_one("[name=category]"),
+            options(
+                {k: v[sections.en] for k, v in CATEGORIES.items()},
+                sections.t("全部类别", "All categories"),
+            ),
+        )
+        choices = options(
+            {k: v["title"] for k, v in sections.areas.items()}, sections.t("全部方向", "All areas")
+        )
+        page.select_one(".archive-tools button").insert_before(
+            fragment(
+                f'<label class="field">{MENU["individual"][sections.en]}<select name="topic">{choices}</select></label>'
+            )[0]
+        )
         news_list.write_text(str(page), encoding="utf-8")
 
+        for name in ("experiments", "resources", "major"):
+            path = output / MEETING / name / f"index{suffix}"
+            if name == "major":
+                other = soup(path.read_text(encoding="utf-8"))
+            else:
+                path.parent.mkdir(exist_ok=True)
+                other = soup(str(page))
+                put(other.main, sections.library(name))
+                other.select_one('meta[name="description"]')["content"] = other.select_one(
+                    ".lead"
+                ).get_text()
+            sections.frame(other, name)
+            other.h1.string = MENU[name][sections.en]
+            other.title.string = other.h1.string + " · RBM"
+            path.write_text(str(other), encoding="utf-8")
         individual_list = output / MEETING / "individual" / f"index{suffix}"
         page = soup(individual_list.read_text(encoding="utf-8"))
-        workstreams = [workstream_card(entry, lang) for entry, _ in ordered_news([(e, "individual") for e in records["individual"]])]
-        replace_contents(page.select_one(".workstream-list"), fragment("".join(workstreams)))
+        sections.frame(page, "individual")
+        page.select_one("h1").string = MENU["individual"][sections.en]
+        page.title.string = page.h1.string + " · RBM"
+        intro = sections.t(
+            "从识别现场设备到复查疑似气源，五个方向共享同一份巡检记录。",
+            "Five research areas share one inspection record, from identifying equipment to reviewing suspected sources.",
+        )
+        page.select_one(".lead").string = intro
+        page.select_one('meta[name="description"]')["content"] = intro
+        put(page.select_one(".workstream-list"), sections.areas_html())
+        page.main.extend(
+            fragment(
+                '<section class="wrap home-section"><h2>'
+                + sections.t("系统架构", "System architecture")
+                + "</h2>"
+                + sections.system("../")
+                + "</section>"
+            )
+        )
         individual_list.write_text(str(page), encoding="utf-8")
 
-        activities = newest_news([(entry, "research") for entry in records["research"] if entry["slug"] != "index"])
-        research_cards = "".join(news_card(news_item(entry, lang, "research"), heading="h3") for entry, _ in activities)
+        activities = newest_news(
+            [(entry, "research") for entry in records["research"] if entry["slug"] != "index"]
+        )
+        research_cards = "".join(
+            news_card(news_item(entry, lang, "research"), heading="h3") for entry, _ in activities
+        )
+        field_items = [
+            i for i in items if i["category"] == "research" and not i["href"].startswith("../research/")
+        ]
+        research_cards += "".join(
+            news_card(dict(i, href="../news/" + i["href"]), heading="h3") for i in field_items
+        )
         for collection in COLLECTIONS:
-            expected = {f"{entry['slug']}{suffix}" for entry in records[collection] if not entry[lang].get("link")}
+            expected = {
+                f"{entry['slug']}{suffix}" for entry in records[collection] if not entry[lang].get("link")
+            }
             expected.add(f"index{suffix}")
             for page_path in (output / MEETING / collection).glob(f"*{suffix}"):
-                if (lang == "en" or not page_path.name.endswith(LANGUAGES["en"])) and page_path.name not in expected:
+                if (
+                    lang == "en" or not page_path.name.endswith(LANGUAGES["en"])
+                ) and page_path.name not in expected:
                     page_path.unlink()
             for entry in records[collection]:
                 if not entry[lang].get("link"):
-                    render_article(collection, entry, lang, output, research_cards)
-    (output / "updates.json").write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    render_article(collection, entry, lang, output, research_cards, sections)
+    (output / "updates.json").write_text(
+        json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 def output_admin(output, oauth_base_url, local_cms):
@@ -334,18 +534,127 @@ def output_admin(output, oauth_base_url, local_cms):
         config["local_backend"] = True
     if oauth_base_url:
         parsed = urlsplit(oauth_base_url)
-        if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
-                or parsed.path not in {"", "/"} or parsed.query or parsed.fragment):
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.path not in {"", "/"}
+            or parsed.query
+            or parsed.fragment
+        ):
             raise ValueError("DECAP_OAUTH_BASE_URL must be an HTTPS service origin without a path")
         config["backend"]["base_url"] = oauth_base_url.rstrip("/")
     (output / "admin/config.yml").write_text(
         yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
-    page = output / "admin/index.html"
+    page = output / "admin/advanced.html"
     html = page.read_text(encoding="utf-8")
     if oauth_base_url or local_cms:
-        html = html.replace('data-cms-mode="pending"', f'data-cms-mode="{"local" if local_cms else "github"}"')
+        html = html.replace(
+            'data-cms-mode="pending"', f'data-cms-mode="{"local" if local_cms else "github"}"'
+        )
     page.write_text(html, encoding="utf-8")
+
+
+def source_record(path):
+    data = (ROOT / path).read_bytes()
+    sha = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    return {"path": path, "sha": sha, "data": json.loads(data)}
+
+
+def catalog(records, output, oauth):
+    entries = [
+        source_record(f'content/{collection}/{entry["slug"]}.json')
+        for collection, rows in records.items()
+        for entry in rows
+    ]
+    config = source_record("content/models/go2.json")
+    (output / "admin/catalog.json").write_text(
+        json.dumps({"oauth": oauth, "entries": entries, "go2": config}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return config["data"]
+
+
+def apply_assembly(output, config):
+    """Keep a single interactive model and poster across the two locales and placement slots."""
+    active = config["active"]
+    versions = {v["id"]: v for v in config["versions"]}
+    if active != "original" and active not in versions:
+        raise ValueError("Go2 模型版本不存在")
+    for version in versions.values():
+        for key, types in (("id", (".ply", ".glb")), ("poster", (".png", ".webp"))):
+            name = version[key]
+            upload(name)
+            if not name.endswith(types) or not (output / "static/uploads" / name).is_file():
+                raise ValueError("Go2 模型或封面不存在")
+    for lang, suffix in LANGUAGES.items():
+        en = lang == "en"
+        topic_path = output / MEETING / "individual" / f"sensing{suffix}"
+        topic = soup(topic_path.read_text(encoding="utf-8"))
+        viewer = topic.select_one("[data-go2-viewer]")
+        if not viewer:
+            raise ValueError("请保留机器人平台的 Go2 交互组件")
+        label = "Go2 + MID-360"
+        if active != "original":
+            version = versions[active]
+            label = version["name"]
+            viewer["data-assembly"] = upload(active)
+            viewer.img["src"] = upload(version["poster"])
+            viewer.img["alt"] = label
+            viewer.select_one("[data-go2-stage]")["data-label"] = label
+            for button in viewer.select('[data-view="mount"],[data-view="guard"]'):
+                button.decompose()
+            viewer.figcaption.string = label
+            section = topic.select_one("#go2-mid360")
+            section.h2.string = "Go2 assembly" if en else "Go2 整机装配"
+            history = topic.new_tag("details")
+            title = topic.new_tag("summary")
+            title.string = (
+                "Original MID-360 installation notes" if en else "原版 MID-360 安装说明与验证记录"
+            )
+            history.append(title)
+            for tag in list(section.find_all(recursive=False)):
+                if tag.name not in ("h2", "figure"):
+                    history.append(tag.extract())
+            section.append(history)
+            update_toc(topic, lang)
+        topic.select_one('script[src*="go2-viewer"]')[
+            "src"
+        ] = "../../../static/js/go2-viewer.js?v=assembly-2"
+        topic_path.write_text(str(topic), encoding="utf-8")
+        path = output / f"index{suffix}"
+        home = soup(path.read_text(encoding="utf-8"))
+        home.head.extend(
+            list(
+                soup(
+                    '<script type="importmap">{"imports":{"three":"./static/vendor/three/three.module.min.js"}}</script><script type="module" src="static/js/go2-viewer.js?v=assembly-2"></script>'
+                ).head.contents
+            )
+        )
+        hero = home.select_one(".hero-media")
+        original = hero.img["src"]
+        hero.clear()
+        hero.name = "div"
+        hero["class"].append("home-assembly")
+        viewer.img["loading"] = "eager"
+        for node, attr in [(viewer.img, "src"), (viewer, "data-assembly")]:
+            if node.has_attr(attr):
+                node[attr] = urljoin(str(MEETING) + "/individual/", node[attr])
+        viewer.select_one("[data-go2-help]").string = (
+            "Drag to rotate. Pinch to zoom." if en else "拖动旋转，双指缩放。"
+        )
+        viewer.figcaption.clear()
+        for url, text in (
+            (f"{MEETING}/individual/sensing{suffix}#go2-mid360", label),
+            (original, "Hardware photo" if en else "查看实物图"),
+        ):
+            a = home.new_tag("a", href=url)
+            a.string = text
+            viewer.figcaption.append(a)
+        hero.append(viewer)
+        path.write_text(str(home), encoding="utf-8")
 
 
 def main():
@@ -362,8 +671,16 @@ def main():
         shutil.copy2(ROOT / name, output / name)
     for name in ("static", "output", "admin"):
         shutil.copytree(ROOT / name, output / name)
+    oauth = os.environ.get("DECAP_OAUTH_BASE_URL", "").strip()
+    output_admin(output, oauth, args.local_cms)
+    config = catalog(records, output, oauth)
+    if config["active"] != "original":
+        current = next(v for v in config["versions"] if v["id"] == config["active"])
+        for entry in records["news"]:
+            if entry["slug"] == "go2-mid360":
+                entry["cover"] = upload(current["poster"])
     render_collections(records, output)
-    output_admin(output, os.environ.get("DECAP_OAUTH_BASE_URL", "").strip(), args.local_cms)
+    apply_assembly(output, config)
     print(f"Built {sum(len(group) for group in records.values())} bilingual CMS records in {output}")
 
 

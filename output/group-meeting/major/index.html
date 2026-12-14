@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7ff">
   <meta name="description" content="在一处获得许可的室内设备间及相邻走廊完成受控巡检，把疑似气源、观测依据和漏查点交给复查人员。">
-  <title>Major 主线任务 · RBM</title>
+  <title>项目概览 · RBM</title>
   <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../static/css/team.css">
   <script defer src="../../../static/js/team.js"></script>
@@ -14,14 +14,14 @@
   <a class="skip" href="#main">跳至正文</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="wordmark" href="../../../index.html"><span>RBM</span> 巡检研究组</a>
-    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="index.html" aria-current="page">主线任务</a><a href="../individual/index.html">个人进展</a><a href="../research/index.html">调研任务</a><a href="../news/index.html">团队动态</a></nav>
+    <nav class="global-nav" aria-label="主导航"><a href="../../../index.html">主页</a><a href="index.html" aria-current="page">项目概览</a><a href="../individual/index.html">研究方向</a><a href="../research/index.html">实地调研</a><a href="../news/index.html">项目动态</a></nav>
     <a class="button language-switch" href="index.en.html" hreflang="en" aria-label="Switch to English" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
   </div></header>
   <main id="main" tabindex="-1">
 <header class="wrap page-heading">
 <nav aria-label="当前位置" class="breadcrumb"><a href="../../../index.html">主页</a></nav>
 <p class="meta eyeline">Project Brief · 项目方案</p>
-<h1>Major 主线任务</h1>
+<h1>项目概览</h1>
 <p class="lead">公共空间移动机器人巡检、气体源定位与证据交接。首期在一处获准进入的设备间及相邻走廊验证从采样到复查的完整流程。</p>
 <p><a class="button secondary" href="../assets/Project_Brief.pdf">下载新版 Project Brief（PDF）</a></p>
 </header>
@@ -71,16 +71,16 @@
 </ol><p>剔除许可区以外的目标。受阻后重新选点，位姿丢失时暂停。排除无效样本，图像与气体线索冲突时用有效读数指导复采。未解决的情况写入记录，交接前复核。</p><aside class="note"><p><strong>两类地图用途。</strong> 任务层使用场地图定义许可范围与交接位置。导航层研究如何利用机载观测和空间记忆完成到点。</p></aside>
 </section><section id="interfaces">
 <h3>五项课题的接口</h3>
-<p>统一任务编号、时钟和地图坐标系。保留机器人、相机和气体传感器各自在采集时刻的位姿，并记录目标状态、读数有效性和异常原因。邵杰的采样模块提供读数。团队需确认里程计提供方、共享气源估计维护人和备用联系人。</p><details class="detail interface-detail"><summary>展开五项课题的交付与接收方</summary><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0">
+<p>统一任务编号、时钟和地图坐标系。保留机器人、相机和气体传感器各自在采集时刻的位姿，并记录目标状态、读数有效性和异常原因。邵杰的采样模块提供读数。团队需确认里程计提供方、共享气源估计维护人和备用联系人。</p><details class="detail interface-detail"><summary>展开五项课题的交付与接收方</summary><div aria-label="研究方向及首期接口" class="table-scroll" role="region" tabindex="0">
 <table>
-<caption>个人课题及首期接口</caption>
+<caption>研究方向及首期接口</caption>
 <thead><tr><th scope="col">课题</th><th scope="col">输出</th><th scope="col">接收方</th></tr></thead>
 <tbody>
-<tr><th class="wrap-label" scope="row"><a href="../individual/vision.html">设备视觉识别</a></th><td>从相机图像标出阀门、法兰等候选设备，输出类别、置信度和图像索引。</td><td>自适应选点、数字孪生</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.html">自适应采样选点</a></th><td>结合气源估计、可用视觉线索、许可区域和上一停驻结果，发布下一个许可目标。</td><td>导航、停稳与采样</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/navigation.html">无先验地图导航</a></th><td>根据深度、位姿与已走路线到点，回报到达或受阻及当时位姿。</td><td>自适应选点、停稳与采样</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/sensing.html">停稳与机载采样</a></th><td>确认停稳并触发采样，输出带时间戳的有效读数或故障状态。</td><td>气源估计、数字孪生</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.html">空间配准与数字孪生</a></th><td>用激光雷达将轨迹配准到场地模型，关联图像、读数和漏查点，按任务编号导出记录。</td><td>自适应选点、接班复查人员</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/vision.html">视觉感知与场景理解</a></th><td>从相机图像标出阀门、法兰等候选设备，输出类别、置信度和图像索引。</td><td>自适应选点、数字孪生</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.html">智能决策与任务规划</a></th><td>结合气源估计、可用视觉线索、许可区域和上一停驻结果，发布下一个许可目标。</td><td>导航、停稳与采样</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/navigation.html">自主导航与运动控制</a></th><td>根据深度、位姿与已走路线到点，回报到达或受阻及当时位姿。</td><td>自适应选点、停稳与采样</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/sensing.html">机器人平台与传感系统</a></th><td>确认停稳并触发采样，输出带时间戳的有效读数或故障状态。</td><td>气源估计、数字孪生</td></tr>
+<tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.html">多源信息融合与数字孪生</a></th><td>用激光雷达将轨迹配准到场地模型，关联图像、读数和漏查点，按任务编号导出记录。</td><td>自适应选点、接班复查人员</td></tr>
 </tbody>
 </table>
 </div></details><aside class="note"><p><strong>第一次联调。</strong> 先定一条同层受控路线、一个目标点和一个异常情形。核对成功案例从到达到导出，异常案例从状态报告到重选或重试。</p></aside>
@@ -118,7 +118,7 @@
 </tbody>
 </table>
 </div><p>场地管理方按现场规程授权准入、拍摄和恢复试验，设备与实验室管理方审批借用和台架使用。团队准备试验并协调技术故障处理。等待许可期间可继续仿真和回放。</p><p class="source">项目方案、阶段与目标依据 Proposal Brief。正式答辩窗口见 <a href="../news/pqa.html#schedule">PQA 官方时间线</a>。</p>
-</section></section><div class="related"><a href="../individual/index.html">查看个人课题</a><a href="../research/index.html">查看调研任务</a><a href="../news/meeting.html">回到组会议程</a></div></article>
+</section></section><div class="related"><a href="../individual/index.html">查看研究方向</a><a href="../research/index.html">查看实地调研</a><a href="../news/meeting.html">回到组会议程</a></div></article>
 <nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#pilot">首期试点</a><a href="#system">巡检与交接</a><a href="#evaluation">验证与验收</a></nav>
 </div>
   </main>

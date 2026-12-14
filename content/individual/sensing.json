@@ -3,9 +3,9 @@
   "order": 3,
   "announce": false,
   "zh": {
-    "title": "停稳与机载采样",
-    "summary": "协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。",
-    "intro": "协调机身停稳检查、传感器等待时间和读数有效性，给气源估计提供可用观测。",
+    "title": "机器人平台与传感系统",
+    "summary": "集成机器人、激光雷达与气体传感器，记录采样条件和读数。",
+    "intro": "集成机器人、激光雷达与气体传感器，记录采样条件和读数。",
     "blocks": [
       {
         "type": "html",
@@ -35,12 +35,13 @@
     ],
     "label": "机器人与自主系统",
     "evidence": "Go2 与 MID-360 装配模型",
-    "feature_anchor": "go2-mid360"
+    "feature_anchor": "go2-mid360",
+    "question": "怎样获得可靠的现场读数？"
   },
   "en": {
-    "title": "Stable stops and onboard sensing",
-    "summary": "Confirm that the robot has settled before triggering a measurement, then report the reading or the failure state.",
-    "intro": "Confirm that the robot has settled before triggering a measurement, then report the reading or the failure state.",
+    "title": "Robotic Platforms and Sensing Systems",
+    "summary": "Integrate the robot, lidar and gas sensors. Record readings alongside measurement conditions.",
+    "intro": "Integrate the robot, lidar and gas sensors. Record readings alongside measurement conditions.",
     "blocks": [
       {
         "type": "html",
@@ -70,6 +71,7 @@
     ],
     "label": "Robotics and autonomous systems",
     "evidence": "Go2 and MID-360 assembly model",
-    "feature_anchor": "go2-mid360"
+    "feature_anchor": "go2-mid360",
+    "question": "How do we obtain reliable readings?"
   }
 }

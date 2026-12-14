@@ -2,21 +2,85 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>内容管理 · RBM 巡检研究组</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="../static/images/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>内容工作台 · RBM</title>
+  <link rel="icon" href="../static/images/favicon.svg">
   <link rel="stylesheet" href="../static/css/team.css">
-  <script defer src="start.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <script type="importmap">{"imports":{"three":"../static/vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="studio.js"></script>
 </head>
-<body data-cms-mode="pending">
-  <main class="wrap page-heading" id="cms-intro">
-    <nav class="breadcrumb"><a href="../index.html">返回网站</a></nav>
-    <h1>内容管理</h1>
-    <p>编辑团队动态、个人进展和调研任务。草稿提交审核后可发布到网站。</p>
-    <p id="cms-status" role="status">GitHub 登录等待接入 Cloudflare 授权服务。</p>
-    <p><a href="https://github.com/CJJJ0416/FA-RBPF_GSL.github.io/blob/main/docs/content-management.md">管理与授权配置说明</a></p>
-  </main>
-  <div id="nc-root"></div>
-</body>
-</html>
+<body>
+<header><div class="wrap bar"><a class="wordmark" href="../"><span>RBM</span> 内容工作台</a><div id="mode">正在连接…</div><button class="button" id="auth" hidden>登录 GitHub</button><a href="../" target="_blank" rel="noopener">查看网站 ↗</a></div></header>
+<main class="wrap">
+  <p role="status" id="status" hidden></p>
+  <section id="desk">
+    <div class="line"><div><p class="meta">内容管理</p><h1>工作台</h1></div><div class="actions"><button class="button primary" data-add="progress">＋ 发布动态</button><button class="button" data-add="simulation">上传实验</button><button class="button" data-add="document">上传资料</button><button class="button" id="model-update">更新 Go2 模型</button></div></div>
+    <p class="tip">一篇内容可以关联多个研究方向。草稿和未发布的附件仅保存在当前浏览器。</p>
+    <div class="workspace">
+      <nav id="tabs" aria-label="内容分类">
+        <button data-tab="all">全部内容</button><button data-tab="draft">草稿箱</button><button data-tab="news">项目动态</button><button data-tab="individual">研究方向</button><button data-tab="experiments">实验与演示</button><button data-tab="resources">项目资料</button><button data-tab="research">实地调研</button><button data-tab="media">媒体库</button>
+        <a hidden href="advanced.html" id="advanced">高级编辑器 ↗</a>
+      </nav>
+      <div class="panel"><div class="line"><h2 id="count">正在读取</h2><input type="search" id="filter" aria-label="搜索标题" placeholder="按标题搜索"></div><div id="rows"></div></div>
+    </div>
+  </section>
+  <section id="composer" hidden>
+    <div class="line"><button class="button" id="back">← 工作台</button><h1 id="heading">新建内容</h1></div>
+    <form id="editor">
+      <div>
+        <div class="panel">
+          <label>标题 *<input name="title" required maxlength="130" placeholder="例如，四足机器人楼梯导航实验"></label>
+          <label>摘要<input name="summary" maxlength="350" placeholder="留空时从正文提取"></label>
+          <label id="owner-field" hidden>课题负责人<input name="owner" placeholder="选填"></label>
+          <div id="detail">
+            <p id="preserve" class="tip" hidden>原有图文和交互组件会保留。可在下方补充内容，或在高级编辑器中修改原组件。</p>
+            <label for="body">正文</label>
+            <div class="tools"><button type="button" data-format="heading">小标题</button><button type="button" data-format="bold">加粗</button><button type="button" data-format="list">列表</button><button type="button" data-format="link">链接</button></div>
+            <textarea name="body" id="body" rows="10" placeholder="写下研究进展、实验条件或结论。可选中文字后点击上方工具。"></textarea>
+            <label class="drop" id="drop">点击或拖入图片、视频、PDF、GLB 模型
+              <small>JPG、PNG、GIF、WebP、MP4、WebM、PDF 或独立 GLB。单次最多 50 MB。</small>
+              <input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.webm,.pdf,.glb">
+            </label>
+            <div id="uploads"></div>
+            <details><summary>英文版本（选填）</summary>
+              <p class="tip">未提供翻译时，英文页面会标明正文为中文。</p>
+              <label>英文标题<input name="english"></label><label>英文摘要<input name="abstract"></label><label>英文正文<textarea name="translation" rows="5"></textarea></label>
+            </details>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel" id="placement">
+          <label>内容类型<select name="kind"></select></label>
+          <label>日期<input type="date" name="date" required></label>
+          <fieldset><legend>关联研究方向（可多选）</legend><div id="topics"></div></fieldset>
+          <fieldset><legend>展示位置</legend>
+            <label><input type="checkbox" name="recent" checked>显示在最近动态</label>
+            <label><input type="checkbox" name="featured">首页精选实验</label>
+            <label><input type="checkbox" name="pinned">在动态列表置顶</label>
+          </fieldset>
+        </div>
+        <div class="panel"><div class="actions"><button type="button" class="button" id="draft">保存草稿</button><button type="button" class="button" id="peek">预览</button><button type="submit" class="button primary" id="publish">发布</button></div>
+        <p class="tip" id="hint"></p><button type="button" class="danger" id="withdraw" hidden>撤下这篇内容</button></div>
+      </aside>
+    </form>
+  </section>
+</main>
+<dialog id="go2-dialog" aria-labelledby="go2-title">
+  <div class="line"><h2 id="go2-title">更新 Go2 模型</h2><button class="button" id="model-close">关闭</button></div>
+  <p class="tip">首页和「机器人平台与传感系统」同步更新。旧版本保留，可切换回来。</p>
+  <p id="current-version"></p>
+  <label>选择操作<select id="version"></select></label>
+  <div id="model-input">
+    <label>整机文件<input type="file" id="assembly" accept=".glb,.ply"></label>
+    <p class="tip">将机器人和新增组件一起导出为单个 GLB 或带三角面的 PLY，Y 轴向上，最大 50 MB。GLB 需内嵌贴图。</p>
+    <label>版本名称<input id="model-name" maxlength="70" placeholder="例如，Go2 + MID-360 + 气体传感器"></label>
+  </div>
+  <div id="model-preview" hidden></div>
+  <p role="status" id="model-status"></p>
+  <button class="button primary" id="model-save" disabled>应用模型</button>
+</dialog>
+<dialog id="preview"><button class="button" id="close">关闭预览</button><article class="article"></article></dialog>
+</body></html>

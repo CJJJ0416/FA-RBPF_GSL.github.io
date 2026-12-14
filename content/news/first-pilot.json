@@ -7,12 +7,20 @@
     "title": "首期巡检与证据交接",
     "link": "../major/index.html",
     "summary": "试点范围、五个模块的联调顺序和首轮验证指标。",
-    "label": "主线任务"
+    "label": "项目里程碑"
   },
   "en": {
     "title": "Pilot inspection and evidence handover",
     "link": "../major/index.en.html",
     "summary": "Pilot scope, integration of five workstreams, and proposed evaluation targets.",
-    "label": "Major project"
-  }
+    "label": "Milestone"
+  },
+  "topics": [
+    "vision",
+    "adaptive-sampling",
+    "navigation",
+    "sensing",
+    "digital-twin"
+  ],
+  "kind": "milestone"
 }

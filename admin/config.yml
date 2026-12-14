@@ -14,8 +14,8 @@ locale: zh_Hans
 
 collections:
   - name: news
-    label: 团队动态
-    label_singular: 团队动态
+    label: 项目动态
+    label_singular: 项目动态
     folder: content/news
     extension: json
     format: json
@@ -44,9 +44,11 @@ collections:
         name: category
         widget: select
         options:
-          - {label: 主线任务, value: major}
-          - {label: 个人进展, value: individual}
-          - {label: 调研任务, value: research}
+          - {label: 项目里程碑, value: major}
+          - {label: 研究进展, value: individual}
+          - {label: 实地调研, value: research}
+          - {label: 实验与演示, value: experiment}
+          - {label: 学术交流, value: exchange}
           - {label: 组会与 PQA, value: coordination}
         default: coordination
       - &news_zh
@@ -105,8 +107,8 @@ collections:
         fields: *news_fields
 
   - name: individual
-    label: 个人进展
-    label_singular: 个人课题
+    label: 研究方向
+    label_singular: 研究方向
     folder: content/individual
     extension: json
     format: json
@@ -126,12 +128,12 @@ collections:
         format: "YYYY-MM-DD"
         default: "{{now}}"
       - &announce
-        label: 同步到团队动态及首页
+        label: 同步到项目动态及首页
         name: announce
         widget: boolean
         required: false
         default: true
-        hint: 开启时填写本次动态日期。发布后在团队动态及首页按该日期排序。
+        hint: 开启时填写本次动态日期。发布后在项目动态及首页按该日期排序。
       - &order
         label: 目录顺序
         name: order
@@ -156,8 +158,8 @@ collections:
         fields: *individual_fields
 
   - name: research
-    label: 调研任务
-    label_singular: 调研任务或记录
+    label: 实地调研
+    label_singular: 实地调研或记录
     folder: content/research
     extension: json
     format: json
