@@ -289,6 +289,15 @@ def render_collections(records, output):
         ]
         archive_url = f"{archive}index{suffix}"
         feed["locales"][lang] = [dict(item, href=urljoin(archive_url, item["href"])) for item in items]
+        homepage = output / f"index{suffix}"
+        home = soup(homepage.read_text(encoding="utf-8"))
+        recent = feed["locales"][lang][:3]
+        latest_list = home.select_one("[data-latest-list]")
+        if recent:
+            replace_contents(latest_list, fragment("".join(news_card(item, heading="h3") for item in recent)))
+            latest_list.attrs.pop("hidden", None)
+        homepage.write_text(str(home), encoding="utf-8")
+
         news_list = output / MEETING / "news" / f"index{suffix}"
         page = soup(news_list.read_text(encoding="utf-8"))
         rows = page.select_one("[data-archive] .archive-list")

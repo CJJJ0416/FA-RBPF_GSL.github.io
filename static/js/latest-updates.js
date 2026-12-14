@@ -76,5 +76,5 @@ if (latestUpdates && ["http:", "https:"].includes(location.protocol)) {
   document.addEventListener("visibilitychange", refreshLatestUpdates);
   window.addEventListener("pageshow", refreshLatestUpdates);
   window.setInterval(refreshLatestUpdates, refreshInterval);
-  refreshLatestUpdates();
+  if (latestList.hidden) refreshLatestUpdates();
 }
