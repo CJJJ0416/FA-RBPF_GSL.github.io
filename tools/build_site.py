@@ -248,6 +248,41 @@ def update_toc(template, lang):
     replace_contents(toc, fragment("".join(entries)))
 
 
+def use_previews(page, base="../assets/"):
+    """Use the checked-in web variants in both languages, keeping links to the originals."""
+    previews = ROOT / MEETING / "assets/preview"
+    for image in page.select("img[src]"):
+        original = image["src"]
+        if not original.startswith(base):
+            continue
+        name = original[len(base) :]
+        if not re.fullmatch(r"[\w.-]+\.(png|jpg|gif)", name):
+            continue
+        stem = Path(name).stem
+        if name.endswith(".gif"):
+            poster = image.parent.find("source", srcset=True)
+            loop = f"{stem}-loop.webp"
+            if poster and (previews / loop).is_file():
+                image["src"] = poster["srcset"]
+                image["data-loop"] = f"{base}preview/{loop}"
+            continue
+        if not (previews / f"{stem}-1x.webp").is_file():
+            continue
+        if not image.find_parent("a"):
+            image.wrap(page.new_tag("a", href=original))
+        image["src"] = f"{base}preview/{stem}-1x.webp"
+        image["srcset"] = f"{base}preview/{stem}-2x.webp 2x"
+        image["decoding"] = "async"
+        if image.find_parent(class_="brief-scenes") or stem == "campus-exchange":
+            image["loading"] = "eager"
+        elif stem == "handover-concept":
+            image["fetchpriority"] = "low"
+
+    for video in page.select('video[poster="../assets/navigation-demo.jpg"]'):
+        video["poster"] = f"{base}preview/navigation-demo-2x.webp"
+        video["preload"] = "none"
+
+
 def render_article(collection, entry, lang, output, research_cards, sections):
     suffix = LANGUAGES[lang]
     slug = entry["slug"]
@@ -365,6 +400,7 @@ def render_article(collection, entry, lang, output, research_cards, sections):
         article.append(related)
     if entry.get("fallback") and lang == "en":
         page.select_one(".lead").insert_before(fragment('<p class="meta">Available in Chinese</p>')[0])
+    use_previews(page)
     sections.frame(page, collection)
     update_toc(page, lang)
     (output / target).write_text(str(page), encoding="utf-8")
@@ -419,6 +455,7 @@ def render_collections(records, output):
             demo.string = sections.t("导航回放", "Navigation replay")
             home.select_one("[data-featured]").insert_after(demo)
         put(home.select_one("[data-featured]"), featured_cards)
+        use_previews(home, f"{base}assets/")
         homepage.write_text(str(home), encoding="utf-8")
 
         news_list = output / MEETING / "news" / f"index{suffix}"
@@ -473,6 +510,7 @@ def render_collections(records, output):
                 other.select_one('meta[name="description"]')["content"] = other.select_one(
                     ".lead"
                 ).get_text()
+            use_previews(other)
             sections.frame(other, name)
             other.h1.string = MENU[name][sections.en]
             other.title.string = other.h1.string + " · RBM"

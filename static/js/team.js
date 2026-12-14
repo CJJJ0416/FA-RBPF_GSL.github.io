@@ -93,3 +93,29 @@ if (printButton) {
   printButton.addEventListener("click", () => window.print());
   printButton.hidden = false;
 }
+
+// Keep the still visible while the animation loads. The picture's reduced-motion
+// source also handles a preference change after a loop has been cached.
+const loops = document.querySelectorAll(".navigation-clips img[data-loop]");
+if (loops.length) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const loadLoop = image => {
+    const animation = new Image();
+    animation.onload = () => { image.src = animation.src; };
+    animation.src = image.dataset.loop;
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || reduced.matches) continue;
+      observer.unobserve(target);
+      loadLoop(target);
+    }
+  }, { rootMargin: "100px" });
+  const observe = () => {
+    if (!reduced.matches) loops.forEach(image => {
+      if (image.src !== new URL(image.dataset.loop, document.baseURI).href) observer.observe(image);
+    });
+  };
+  reduced.addEventListener("change", observe);
+  observe();
+}

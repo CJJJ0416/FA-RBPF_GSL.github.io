@@ -27,21 +27,19 @@ def check(root):
         def problem(text):
             errors.append(f"{path.relative_to(root)}: {text}")
 
-        if (
-            len(page.select(".global-nav a")) != 6
-            or page.select_one(".footer-inner a[href$='admin/']")
-        ):
+        if len(page.select(".global-nav a")) != 6 or page.select_one(".footer-inner a[href$='admin/']"):
             problem("check navigation and footer")
         if len(page.select('script[type="importmap"]')) > 1:
             problem("multiple import maps")
-        for node in page.select(
-            "a[href],script[src],img[src],link[href],video[src],iframe[src],source[src],[data-assembly],[data-model]"
-        ):
-            source = next(
-                node[attr]
-                for attr in ("href", "src", "data-assembly", "data-model")
-                if node.has_attr(attr)
-            )
+        sources = [
+            node[attr]
+            for attr in ("href", "src", "poster", "data-assembly", "data-model", "data-loop")
+            for node in page.select(f"[{attr}]")
+            if node.name != "use"
+        ]
+        for node in page.select("img[srcset], source[srcset]"):
+            sources.extend(item.strip().split()[0] for item in node["srcset"].split(",") if item.strip())
+        for source in sources:
             url = urlsplit(urljoin(path.as_uri(), source))
             if url.scheme != "file":
                 continue
@@ -65,7 +63,9 @@ def check(root):
                     errors.append(f"{topic} missing {title}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Checked {len(pages)} pages, {sum(map(len, records.values()))} records and both Go2 placements.")
+    print(
+        f"Checked {len(pages)} pages, {sum(map(len, records.values()))} records and both Go2 placements."
+    )
 
 
 if __name__ == "__main__":
