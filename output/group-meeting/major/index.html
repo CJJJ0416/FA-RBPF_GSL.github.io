@@ -23,6 +23,7 @@
 <p class="meta eyeline">Project Brief · 项目方案</p>
 <h1>Major 主线任务</h1>
 <p class="lead">公共空间移动机器人巡检、气体源定位与证据交接。首期在一处获准进入的设备间及相邻走廊验证从采样到复查的完整流程。</p>
+<p><a class="button secondary" href="../assets/Project_Brief.pdf">下载新版 Project Brief（PDF）</a></p>
 </header>
 <div class="wrap article-layout article-layout--major">
 <article class="article">
@@ -60,10 +61,10 @@
 <li><h3>选择下一个许可点</h3><p>结合气源估计、设备线索、许可边界和可达性发布目标。导航根据实时深度与空间记忆执行，并回报到达或受阻。</p></li>
 <li><h3>停稳后采样</h3><p>到达后检查机身是否停稳并等待传感器响应。有效读数回到气源估计。受阻时重新选点，采样失败时按状态回报决定重试或重选。</p></li>
 <li><h3>生成交接记录</h3><p>数字孪生按任务编号和时间戳关联路线、图像、读数、状态及漏查点。接班人员打开记录，指出下一处检查点并引用对应的观测。</p></li>
-</ol><aside class="note"><p><strong>两类地图用途。</strong> 任务层使用场地图定义许可范围与交接位置。导航层研究如何利用机载观测和空间记忆完成到点。</p></aside>
+</ol><p>剔除许可区以外的目标。受阻后重新选点，位姿丢失时暂停。排除无效样本，图像与气体线索冲突时用有效读数指导复采。未解决的情况写入记录，交接前复核。</p><aside class="note"><p><strong>两类地图用途。</strong> 任务层使用场地图定义许可范围与交接位置。导航层研究如何利用机载观测和空间记忆完成到点。</p></aside>
 </section><section id="interfaces">
 <h3>五项课题的接口</h3>
-<p>统一任务编号、时钟和地图坐标系。保留机器人、相机和气体传感器各自在采集时刻的位姿，并记录目标状态、读数有效性和异常原因。机载采样模块提供气体读数，自适应选点课题负责对接共享气源估计。</p><details class="detail interface-detail"><summary>展开五项课题的交付与接收方</summary><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0">
+<p>统一任务编号、时钟和地图坐标系。保留机器人、相机和气体传感器各自在采集时刻的位姿，并记录目标状态、读数有效性和异常原因。邵杰的采样模块提供读数。团队需确认里程计提供方、共享气源估计维护人和备用联系人。</p><details class="detail interface-detail"><summary>展开五项课题的交付与接收方</summary><div aria-label="个人课题及首期接口" class="table-scroll" role="region" tabindex="0">
 <table>
 <caption>个人课题及首期接口</caption>
 <thead><tr><th scope="col">课题</th><th scope="col">输出</th><th scope="col">接收方</th></tr></thead>
@@ -86,7 +87,13 @@
 <p>界面供接班人员查看关联位置、原始图像、带时间戳的读数、疑似源和漏查点。交接试验以接班人员选出的下一处检查点和引用的观测为结果。</p>
 </section></section><section class="chapter" id="evaluation"><h2>验证与验收</h2><section id="validation">
 <h3>M1–M4 验证安排</h3>
-<ol class="milestones"><li><div class="phase-time"><strong>M1</strong><span>1–2 月</span></div><div><p>标出许可停驻点，记录设备标签，重复有源和无源测量。</p><p class="phase-output"><strong>核对交付</strong> 路线与采样规程、响应和恢复时间、仿真统一时限。</p></div></li><li><div class="phase-time"><strong>M2</strong><span>3–4 月</span></div><div><p>回放有效采样、路线受阻、停驻不稳和读数缺失。</p><p class="phase-output"><strong>核对交付</strong> 逐项核对图像与读数的采集位置，测量一次有效读数和一次失败报告的选点响应。</p></div></li><li><div class="phase-time"><strong>M3</strong><span>5–6 月</span></div><div><p>在相同的未见布局、传感器、估计方法和巡检时限下，对比固定顺序与自适应选点。</p><p class="phase-output"><strong>核对交付</strong> 按风速与通道受阻后不可达点比例记录条件，同时报告定位误差、缺失估计率及误报率。</p></div></li><li><div class="phase-time"><strong>M4</strong><span>7–8 月</span></div><div><p>在受控房间沿固定停驻点路线验证实机到达、停稳、采样和导出。</p><p class="phase-output"><strong>核对交付</strong> 对照日志核验 5 个受控案例的复查点、引用的证据和用时。</p></div></li></ol><p>巡检时限包含行走、停稳与采样。记录有源且给出估计的试验的定位误差中位数，同时把所有有源试验中的无估计比例和所有无源试验中的误报率单独报告。关闭视觉线索的对照用于评估图像对选点的作用。</p>
+<p>团队拟在 2027 年进行四次评审。High Bay 和体育馆是候选场地。场地准入、设备借用及运营方和接班人员的直接反馈仍待确认。</p>
+<ol class="milestones">
+<li><div class="phase-time"><strong>M1</strong><span>1–2 月</span></div><div><p>仿真一条房间与走廊路线，申请场地和台架使用。</p><p class="phase-output"><strong>核对交付</strong> 提交任务记录和路线草图，确定采样窗口及统一试验时限。</p></div></li>
+<li><div class="phase-time"><strong>M2</strong><span>3–5 月</span></div><div><p>回放四种停驻结果，并在仿真中断开里程计。</p><p class="phase-output"><strong>核对交付</strong> 核对一个停驻点的图像与读数配准，分别计时一次正常和一次故障交接。</p></div></li>
+<li><div class="phase-time"><strong>M3</strong><span>6–8 月</span></div><div><p>在未见布局中比较固定与自适应选点，在获准的校园路线测试固定点。</p><p class="phase-output"><strong>核对交付</strong> 复核定位误差、误报和决策时延后，再决定是否做自适应实机试验。</p></div></li>
+<li><div class="phase-time"><strong>M4</strong><span>9–11 月</span></div><div><p>邀请接班巡检人员评估五份记录，其中一份含漏查点。</p><p class="phase-output"><strong>核对交付</strong> 10 月下旬核对复查点与证据，11 月初预留复测时间。</p></div></li>
+</ol><p>巡检时限包含行走、停稳与采样。记录有源且给出估计的试验的定位误差中位数，同时把所有有源试验中的无估计比例和所有无源试验中的误报率单独报告。关闭视觉线索的对照用于评估图像对选点的作用。</p>
 </section><section id="metrics">
 <h3>拟验收指标与现场准备</h3>
 <div aria-label="Project Brief 中的拟验收目标，待 M1 确定统一时限并审议" class="table-scroll" role="region" tabindex="0">
@@ -94,13 +101,16 @@
 <caption>Project Brief 中的拟验收目标，待 M1 确定统一时限并审议</caption>
 <thead><tr><th scope="col">项目</th><th scope="col">目标</th></tr></thead>
 <tbody>
-<tr><th class="wrap-label" scope="row">单源定位（M3）</th><td>20 次未见布局仿真中，至少 18 次平面定位误差 ≤1.5 m。超时与无估计均计为失败。</td></tr>
-<tr><th class="wrap-label" scope="row">无源误报（M3）</th><td>相同试验时限下，20 次无源仿真最多误报 1 次。</td></tr>
+<tr><th class="wrap-label" scope="row">路线与传感（M1）</th><td>导出一条带任务编号的仿真路线。台架中，新一轮有源和背景试验各做五次，每组至少正确分类四次。</td></tr>
+<tr><th class="wrap-label" scope="row">联调回放（M2）</th><td>正确分类四种停驻结果，接收无效读数为零，并在一次里程计丢失仿真中停机。</td></tr>
+<tr><th class="wrap-label" scope="row">单源定位（M3）</th><td>每种策略各做 20 次未见布局仿真，其中，至少 18 次平面定位误差 ≤1.5 m。超时与无估计均计为失败。</td></tr>
+<tr><th class="wrap-label" scope="row">无源误报（M3）</th><td>相同试验时限下，每种策略各做 20 次无源仿真，最多误报 1 次。</td></tr>
 <tr><th class="wrap-label" scope="row">选点响应（M3）</th><td>Jetson Orin NX 回放中，从收到有效读数或失败报告起，至少 95% 的决策事件在 1 秒内发出目标或重试指令。</td></tr>
+<tr><th class="wrap-label" scope="row">校园实机（M3）</th><td>完成一次获准的固定点实机试验，对照日志核对到达、稳定采样及导出记录。</td></tr>
 <tr><th class="wrap-label" scope="row">接班复查（M4）</th><td>5 个受控案例中至少 4 个，接班人员打开导出后 2 分钟内指出正确复查点，并引用与日志相符的观测。</td></tr>
 </tbody>
 </table>
-</div><p>正式进场前与运营方和巡检人员核对准入、相机使用和对现场人员的影响。进场延期时先在受控房间验证。若测试响应与背景难以区分，先用模拟读数联调，同时由传感顾问复核传感器。</p><p class="source">项目方案、阶段与目标依据 Proposal Brief。正式答辩窗口见 <a href="../news/pqa.html#schedule">PQA 官方时间线</a>。</p>
+</div><p>场地管理方按现场规程授权准入、拍摄和恢复试验，设备与实验室管理方审批借用和台架使用。团队准备试验并协调技术故障处理。等待许可期间可继续仿真和回放。</p><p class="source">项目方案、阶段与目标依据 Proposal Brief。正式答辩窗口见 <a href="../news/pqa.html#schedule">PQA 官方时间线</a>。</p>
 </section></section><div class="related"><a href="../individual/index.html">查看个人课题</a><a href="../research/index.html">查看调研任务</a><a href="../news/meeting.html">回到组会议程</a></div></article>
 <nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#pilot">首期试点</a><a href="#system">巡检与交接</a><a href="#evaluation">验证与验收</a></nav>
 </div>

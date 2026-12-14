@@ -23,6 +23,7 @@
 <p class="meta eyeline">Project Brief · Pilot design</p>
 <h1>Major project</h1>
 <p class="lead">Mobile robotic inspection for gas source localization and evidence handover in public spaces. The pilot evaluates the full workflow in one authorised equipment room and its adjacent corridor.</p>
+<p><a class="button secondary" href="../assets/Project_Brief.pdf">Download the revised Project Brief (PDF)</a></p>
 </header>
 <div class="wrap article-layout article-layout--major">
 <article class="article">
@@ -60,10 +61,10 @@
 <li><h3>Select the next permitted stop</h3><p>Combine the estimated source region, equipment cues, permissions, and reachability. Navigation receives the goal, uses depth and spatial memory, and reports arrival or blockage.</p></li>
 <li><h3>Sample after settling</h3><p>Confirm that the robot has settled and wait for the sensor response. Valid readings update the estimate. A blocked route prompts reselection. The sampling status determines whether to retry or choose a new stop.</p></li>
 <li><h3>Export the handover record</h3><p>Link the route, images, readings, status, and missed stops by mission ID and time. Receiving staff consult the export, identify the next check, and cite its supporting observation.</p></li>
-</ol><aside class="note"><p><strong>Two uses of spatial information.</strong> The task layer uses the site map to define permission and handover locations. The navigation workstream studies arrival using onboard observations and spatial memory.</p></aside>
+</ol><p>Reject goals outside approved areas. Replan around a blockage and pause on pose loss. Exclude invalid samples and use valid readings to guide resampling when image and gas cues disagree. Log unresolved cases for review before handover.</p><aside class="note"><p><strong>Two uses of spatial information.</strong> The task layer uses the site map to define permission and handover locations. The navigation workstream studies arrival using onboard observations and spatial memory.</p></aside>
 </section><section id="interfaces">
 <h3>How the five workstreams connect</h3>
-<p>Use a shared mission ID, clock, and map frame. Keep the robot, camera, and gas-sensor poses at the corresponding acquisition times along with goal status, reading validity, and exception reasons. Onboard sensing supplies readings. Adaptive sampling coordinates the shared source-estimation interface.</p><details class="detail interface-detail"><summary>Workstream outputs and recipients</summary><div aria-label="Pilot interfaces" class="table-scroll" role="region" tabindex="0">
+<p>Use a shared mission ID, clock, and map frame. Keep the robot, camera, and gas-sensor poses at the corresponding acquisition times along with goal status, reading validity, and exception reasons. Shaojie’s module supplies readings. The team will confirm the odometry provider, shared estimator maintainer and fallback contacts.</p><details class="detail interface-detail"><summary>Workstream outputs and recipients</summary><div aria-label="Pilot interfaces" class="table-scroll" role="region" tabindex="0">
 <table>
 <caption>Pilot interfaces</caption>
 <thead><tr><th scope="col">Workstream</th><th scope="col">Output</th><th scope="col">Recipient</th></tr></thead>
@@ -86,7 +87,13 @@
 <p>The receiving view links locations, original images, timestamped readings, suspected regions, and missed stops. In the handover task, staff choose a next inspection point and identify the observation that supports it.</p>
 </section></section><section class="chapter" id="evaluation"><h2>Validation and acceptance</h2><section id="validation">
 <h3>M1–M4 validation plan</h3>
-<ol class="milestones"><li><div class="phase-time"><strong>M1</strong><span>Jan–Feb</span></div><div><p>Mark permitted stops, confirm room and equipment labels, and repeat source and no-source measurements.</p><p class="phase-output"><strong>Deliverable</strong> Route and sampling procedure, response and recovery times, and a common simulation time limit.</p></div></li><li><div class="phase-time"><strong>M2</strong><span>Mar–Apr</span></div><div><p>Replay valid sampling, blocked routes, unstable stops, and missing readings.</p><p class="phase-output"><strong>Deliverable</strong> Verify the separate capture locations of images and readings. Time one valid-reading response and one failure response.</p></div></li><li><div class="phase-time"><strong>M3</strong><span>May–Jun</span></div><div><p>Compare fixed-order and adaptive sampling with matched unseen layouts, sensing, estimation, and inspection limits.</p><p class="phase-output"><strong>Deliverable</strong> Record air speed and the share of permitted stops blocked by route constraints. Report localization error, missing estimates, and false alarms.</p></div></li><li><div class="phase-time"><strong>M4</strong><span>Jul–Aug</span></div><div><p>Follow a fixed-stop route in a controlled room and verify robot arrival, stability, sampling, and export.</p><p class="phase-output"><strong>Deliverable</strong> For five controlled cases, check staff-selected recheck points, cited observations, and review times against trial logs.</p></div></li></ol><p>Travel, settling, and sampling share the time budget. Report median localization error among source-present runs that return an estimate. Report missing estimates across all source-present runs and false alarms across all no-source runs. A run without image cues tests their role in choosing stops.</p>
+<p>The team proposes four reviews for 2027. The High Bay and sports hall are candidate sites. Room access, equipment loans and direct feedback from venue and receiving staff are pending.</p>
+<ol class="milestones">
+<li><div class="phase-time"><strong>M1</strong><span>Jan–Feb</span></div><div><p>Simulate one room-and-corridor route. Seek venue and bench access.</p><p class="phase-output"><strong>Deliverable</strong> A task record and route sketch. Set the sampling window and comparison time limit.</p></div></li>
+<li><div class="phase-time"><strong>M2</strong><span>Mar–May</span></div><div><p>Replay four stop outcomes and a simulated loss of odometry.</p><p class="phase-output"><strong>Deliverable</strong> Check image and reading registration at one stop. Time one valid and one failed exchange.</p></div></li>
+<li><div class="phase-time"><strong>M3</strong><span>Jun–Aug</span></div><div><p>Compare fixed and adaptive stops on held-out layouts. Run fixed stops on an approved campus route.</p><p class="phase-output"><strong>Deliverable</strong> Review location, false alarms and decision time before adaptive robot trials.</p></div></li>
+<li><div class="phase-time"><strong>M4</strong><span>Sep–Nov</span></div><div><p>Ask a receiving inspector to use five exported cases, including one missed stop.</p><p class="phase-output"><strong>Deliverable</strong> Review choices and evidence in late October. Reserve early November for a repeat.</p></div></li>
+</ol><p>Travel, settling, and sampling share the time budget. Report median localization error among source-present runs that return an estimate. Report missing estimates across all source-present runs and false alarms across all no-source runs. A run without image cues tests their role in choosing stops.</p>
 </section><section id="metrics">
 <h3>Proposed targets and site preparation</h3>
 <div aria-label="Project Brief acceptance targets, subject to M1 review and a shared time limit" class="table-scroll" role="region" tabindex="0">
@@ -94,13 +101,16 @@
 <caption>Project Brief acceptance targets, subject to M1 review and a shared time limit</caption>
 <thead><tr><th scope="col">Measure</th><th scope="col">Target</th></tr></thead>
 <tbody>
-<tr><th class="wrap-label" scope="row">Localization (M3)</th><td>At least 18 of 20 single-source simulations on unseen layouts have a horizontal error no greater than 1.5 m. Count timeouts and missing estimates as failures.</td></tr>
-<tr><th class="wrap-label" scope="row">False alarms (M3)</th><td>At most one false alarm in 20 no-source simulations under the same time limit.</td></tr>
+<tr><th class="wrap-label" scope="row">Route and sensing (M1)</th><td>Export one simulated route with a task ID. On the bench, correctly classify at least four of five new source trials and four of five background trials.</td></tr>
+<tr><th class="wrap-label" scope="row">Integration replay (M2)</th><td>Classify all four stop outcomes, accept zero invalid readings and halt in the simulated odometry-loss case.</td></tr>
+<tr><th class="wrap-label" scope="row">Localization (M3)</th><td>For each strategy, at least 18 of 20 single-source simulations on unseen layouts have a horizontal error no greater than 1.5 m. Count timeouts and missing estimates as failures.</td></tr>
+<tr><th class="wrap-label" scope="row">False alarms (M3)</th><td>For each strategy, at most one false alarm in 20 no-source simulations under the same time limit.</td></tr>
 <tr><th class="wrap-label" scope="row">Point selection (M3)</th><td>On Jetson Orin NX replay, issue a target or retry in one second for at least 95% of events that require a decision. Start timing when the planner receives a valid reading or failure report.</td></tr>
+<tr><th class="wrap-label" scope="row">Campus run (M3)</th><td>Complete one authorised fixed-stop run and reconcile arrival, stable sampling and the export with the log.</td></tr>
 <tr><th class="wrap-label" scope="row">Handover (M4)</th><td>In at least four of five controlled cases, staff choose the correct recheck point and cite a matching observation within two minutes of opening the export.</td></tr>
 </tbody>
 </table>
-</div><p>Before a site trial, review access, camera use, and disruption with the operator and inspectors. If access is delayed, run the trial in a controlled room. If the test response overlaps background, use simulated readings to continue integration while the sensing adviser checks the sensor.</p><p class="source">The scope, implementation stages, and targets come from the Proposal Brief. The <a href="../news/pqa.en.html#schedule">official PQA schedule</a> gives the defense dates.</p>
+</div><p>The venue authorises access, filming and any restart under its procedures. Equipment custodians approve loans and bench use. The team prepares the test and coordinates technical recovery. Simulation and replay can continue while approvals are pending.</p><p class="source">The scope, implementation stages, and targets come from the Proposal Brief. The <a href="../news/pqa.en.html#schedule">official PQA schedule</a> gives the defense dates.</p>
 </section></section><div class="related"><a href="../individual/index.en.html">Individual progress</a><a href="../research/index.en.html">Field research</a><a href="../news/meeting.en.html">Meeting agenda</a></div></article>
 <nav aria-label="Page contents" class="toc"><p>On this page</p><a href="#pilot">Pilot scope</a><a href="#system">Inspection and handover</a><a href="#evaluation">Validation and acceptance</a></nav>
 </div>
