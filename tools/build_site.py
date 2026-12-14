@@ -567,6 +567,20 @@ def optimize_home(home, output, active):
     style = home.new_tag("style")
     style.string = css.replace("url(../images/", "url(static/images/")
     home.select_one('link[href="static/css/team.css"]').replace_with(style)
+    # Let the small poster paint before the viewer and mesh compete for bandwidth.
+    poster = home.select_one("[data-go2-stage] img")
+    poster["fetchpriority"] = "high"
+    hint = home.new_tag(
+        "link", rel="preload", href=poster["src"], attrs={"as": "image", "fetchpriority": "high"}
+    )
+    style.insert_before(hint)
+    # Deliver the three tiny homepage behaviours with the markup, after their DOM.
+    for script in home.select('head script[defer][src^="static/js/"]'):
+        filename = script["src"].split("?")[0]
+        inline = home.new_tag("script")
+        inline.string = (output / filename).read_text(encoding="utf-8")
+        script.decompose()
+        home.body.append(inline)
     for module in ("three.module.min.js", "three.core.min.js", "OrbitControls.js", "PLYLoader.js"):
         home.head.append(home.new_tag("link", rel="modulepreload", href=f"static/vendor/three/{module}"))
     if active == "original":
@@ -580,8 +594,6 @@ def optimize_home(home, output, active):
                 attrs={"as": "fetch", "crossorigin": "anonymous", "fetchpriority": "low"},
             )
         )
-        poster = home.select_one("[data-go2-stage] img")
-        poster["fetchpriority"] = "high"
         for image in home.select("[data-featured] img"):
             if image["src"] == poster["src"].split("?")[0]:
                 image["src"] = poster["src"]
