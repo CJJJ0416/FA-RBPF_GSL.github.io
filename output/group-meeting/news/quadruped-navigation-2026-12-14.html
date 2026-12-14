@@ -26,16 +26,52 @@
 </header>
 <div class="wrap article-layout">
   <article class="article" aria-label="本页内容">
-    <figure class="media">
-      <img src="../assets/navigation-erosion-2026-12-14.webp" width="1440" height="597" alt="模拟侵蚀地形的俯视图，蓝绿色轨迹从左向右绕过两处开口并到达终点，黄色线表示参考路线">
-      <figcaption>户外仿真路线。蓝绿色是机器人里程计轨迹，黄色是给定的参考路线。</figcaption>
-    </figure>
-    <ul>
-      <li><strong>平地连续横沟。</strong>机器人通过有三道连续横沟的通道，32.44 秒到达终点。</li>
-      <li><strong>横沟楼梯上行。</strong>三组设置各测 3 次，9 次均通过楼梯上的三道横沟并到达终点。最快一组的到达时间中位数为 32.18 秒。</li>
-      <li><strong>均匀圆柱阵。</strong>机器人穿过分布规则的圆柱障碍并抵达终点，用时 49.78 秒。</li>
-      <li><strong>户外侵蚀地形。</strong>机器人从一处侵蚀坑和一处弧形冲沟侧边绕行，53.58 秒到达终点。</li>
-    </ul>
+    <p class="navigation-clips-help">动图从场景概览切换到加速后的仿真实录，白圈标出机器人。点按可单独打开动图。</p>
+    <div class="gallery navigation-clips">
+      <figure class="media">
+        <a href="../assets/navigation-trenches-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-trenches-demo-2026-12-14.webp">
+            <img src="../assets/navigation-trenches-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="平地横沟仿真动图，白圈标出四足机器人，机器人沿通道绕过连续横沟">
+          </picture>
+        </a>
+        <figcaption><strong>平地连续横沟</strong>机器人通过有三道连续横沟的通道，32.44 秒到达终点。</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-stairs-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-stairs-demo-2026-12-14.webp">
+            <img src="../assets/navigation-stairs-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="楼梯仿真动图，白圈内的四足机器人沿带横沟的楼梯向上行进">
+          </picture>
+        </a>
+        <figcaption><strong>横沟楼梯上行</strong>三组设置各测 3 次，9 次均通过楼梯上的三道横沟并到达终点。最快一组的到达时间中位数为 32.18 秒。</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-cylinders-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-cylinders-demo-2026-12-14.webp">
+            <img src="../assets/navigation-cylinders-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="圆柱阵仿真动图，白圈内的四足机器人从排列成阵的圆柱之间穿过">
+          </picture>
+        </a>
+        <figcaption><strong>均匀圆柱阵</strong>机器人穿过分布规则的圆柱障碍并抵达终点，用时 49.78 秒。</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-erosion-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-erosion-demo-2026-12-14.webp">
+            <img src="../assets/navigation-erosion-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="户外地形仿真动图，白圈内的四足机器人绕过侵蚀坑和弧形冲沟">
+          </picture>
+        </a>
+        <figcaption><strong>户外侵蚀地形</strong>机器人从一处侵蚀坑和一处弧形冲沟侧边绕行，53.58 秒到达终点。</figcaption>
+      </figure>
+    </div>
+    <details class="detail">
+      <summary>查看户外绕行轨迹</summary>
+      <figure class="media">
+        <img src="../assets/navigation-erosion-2026-12-14.webp" width="1440" height="597" alt="模拟侵蚀地形的俯视图，蓝绿色轨迹从左向右绕过两处开口并到达终点，黄色线表示参考路线">
+        <figcaption>户外仿真路线。蓝绿色是机器人里程计轨迹，黄色是给定的参考路线。</figcaption>
+      </figure>
+    </details>
     <p>四种场景均在 Gazebo 中使用给定参考路线。平地横沟、圆柱阵和户外侵蚀地形各列出一次有效运行，楼梯列出同一路线的九次复测。所列用时均为仿真时间。</p>
     <div class="related"><a href="../individual/navigation.html">四足导航课题资料</a><a href="quadruped-navigation-2026-12-14.md">Markdown 新闻稿</a></div>
   </article>

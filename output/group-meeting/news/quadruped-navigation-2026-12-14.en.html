@@ -26,16 +26,52 @@
 </header>
 <div class="wrap article-layout">
   <article class="article" aria-label="In this update">
-    <figure class="media">
-      <img src="../assets/navigation-erosion-2026-12-14.webp" width="1440" height="597" alt="Simulated erosion terrain viewed from above, with a teal trajectory bypassing both openings and reaching the goal, and a yellow reference route">
-      <figcaption>Outdoor simulation route. Teal shows the robot’s odometry trace. Yellow shows the supplied reference route.</figcaption>
-    </figure>
-    <ul>
-      <li><strong>Successive trenches on flat ground.</strong> The quadruped navigated a corridor with three successive trenches and reached the goal in 32.44 seconds.</li>
-      <li><strong>Stairs interrupted by trenches.</strong> Three configurations ran three times each. All nine runs crossed the three stair trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.</li>
-      <li><strong>Regular cylinder array.</strong> The quadruped navigated through the regularly spaced obstacles and reached the goal in 49.78 seconds.</li>
-      <li><strong>Eroded outdoor terrain.</strong> The quadruped skirted an erosion pit and a curved gully and reached the goal in 53.58 seconds.</li>
-    </ul>
+    <p class="navigation-clips-help">Each GIF starts with a terrain overview and then shows the simulation run at increased speed. The white circle marks the robot. Select a GIF to open it on its own.</p>
+    <div class="gallery navigation-clips">
+      <figure class="media">
+        <a href="../assets/navigation-trenches-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-trenches-demo-2026-12-14.webp">
+            <img src="../assets/navigation-trenches-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="Flat-ground simulation clip with the quadruped circled in white as it bypasses successive trenches">
+          </picture>
+        </a>
+        <figcaption><strong>Successive trenches on flat ground</strong>The quadruped navigated a corridor with three successive trenches and reached the goal in 32.44 seconds.</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-stairs-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-stairs-demo-2026-12-14.webp">
+            <img src="../assets/navigation-stairs-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="Stair simulation clip with the quadruped circled in white as it climbs the stairs interrupted by trenches">
+          </picture>
+        </a>
+        <figcaption><strong>Stairs interrupted by trenches</strong>Three configurations ran three times each. All nine runs crossed the three stair trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-cylinders-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-cylinders-demo-2026-12-14.webp">
+            <img src="../assets/navigation-cylinders-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="Cylinder-array simulation clip with the quadruped circled in white as it moves between the cylinders">
+          </picture>
+        </a>
+        <figcaption><strong>Regular cylinder array</strong>The quadruped navigated through the regularly spaced obstacles and reached the goal in 49.78 seconds.</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="../assets/navigation-erosion-demo-2026-12-14.gif">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/navigation-erosion-demo-2026-12-14.webp">
+            <img src="../assets/navigation-erosion-demo-2026-12-14.gif" width="432" height="243" loading="lazy" alt="Outdoor simulation clip with the quadruped circled in white as it skirts an erosion pit and a curved gully">
+          </picture>
+        </a>
+        <figcaption><strong>Eroded outdoor terrain</strong>The quadruped skirted an erosion pit and a curved gully and reached the goal in 53.58 seconds.</figcaption>
+      </figure>
+    </div>
+    <details class="detail">
+      <summary>View the outdoor detour trace</summary>
+      <figure class="media">
+        <img src="../assets/navigation-erosion-2026-12-14.webp" width="1440" height="597" alt="Simulated erosion terrain viewed from above, with a teal trajectory bypassing both openings and reaching the goal, and a yellow reference route">
+        <figcaption>Outdoor simulation route. Teal shows the robot’s odometry trace. Yellow shows the supplied reference route.</figcaption>
+      </figure>
+    </details>
     <p>All four Gazebo scenarios used supplied reference routes. The flat trenches, cylinder array, and outdoor terrain each report one valid run. The stairs report nine repeat runs on the same route. All durations use simulation time.</p>
     <div class="related"><a href="../individual/navigation.en.html">Quadruped navigation workstream</a><a href="quadruped-navigation-2026-12-14.md">Markdown story</a></div>
   </article>

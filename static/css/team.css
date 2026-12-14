@@ -126,6 +126,11 @@ time, td.numeric, .big-value { font-variant-numeric: tabular-nums; }
 .media video { background: #152832; aspect-ratio: 1260 / 676; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.1rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .35rem; }
+.navigation-clips { gap: 1.35rem 1rem; }
+.navigation-clips .media { margin: 0; }
+.navigation-clips img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--paper); }
+.navigation-clips figcaption strong { display: block; margin-bottom: .15rem; color: var(--ink); }
+.navigation-clips-help { margin-bottom: .75rem; color: var(--muted); }
 .brief-scenes figure { margin: 0; }
 .brief-scenes img { aspect-ratio: 11 / 6; object-fit: contain; background: var(--paper); }
 .brief-flow li { padding-block: .45rem; }
