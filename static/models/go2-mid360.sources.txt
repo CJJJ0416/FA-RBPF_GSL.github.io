@@ -1,0 +1,18 @@
+Go2 + MID-360 web preview
+
+This simplified, vertex-coloured PLY uses the visual geometry and joint
+transforms of the Go2 + C150 V2 simulation assembly in Pure3D. It shows
+the standing configuration with a separate PLY for the optional lidar guard.
+
+Go2 body and legs: quadruped_ros2_control, Humble branch.
+https://github.com/legubiao/quadruped_ros2_control/tree/a808acbd0bdb9d298d07de3c954010e3d57a15f6/descriptions/unitree/go2_description
+Upstream repository license: go2-upstream-license.txt
+
+C150 V2 original head-mount design: Copyright (c) 2026 zhechen003,
+CERN Open Hardware Licence Version 2 - Permissive.
+https://github.com/zhechen003/GO2-EDU-sensor_layout
+License: c150-license.txt
+The onboard sensing workstream adapted the head mount and added
+the riser, mounting plate and fit-check guard for its Go2 MID-360 kit.
+
+MID-360 sensor: mid360_rules.dae from the project's Gazebo simulator.

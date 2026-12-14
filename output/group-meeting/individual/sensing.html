@@ -9,6 +9,8 @@
   <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../static/css/team.css">
   <script defer src="../../../static/js/team.js"></script>
+  <script type="importmap">{"imports":{"three":"../../../static/vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="../../../static/js/go2-viewer.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -23,16 +25,34 @@
 <section class="evidence-section" id="go2-mid360">
 <h2>Go2 与 MID-360 装配模型</h2>
 <p>机载采样课题完成了 Go2 的 MID-360 雷达架打印件套装。团队已将套件的 STL 网格导入 Go2 仿真模型，在机身头部装配 C150 V2 贴合座、立架和安装板，MID-360 前倾 45°。Pure3D 和 glocal-nav2 共用这套装配模型。</p>
-<div class="gallery">
-<figure class="media">
-<a href="../assets/go2-mid360-assembly.webp"><img src="../assets/go2-mid360-assembly.webp" width="1080" height="800" loading="lazy" alt="装有头顶 MID-360 激光雷达和 C150 V2 支架的 Go2 四足机器人整机渲染图"></a>
-<figcaption>Go2 整机仿真模型。</figcaption>
+<figure class="go2-viewer" data-go2-viewer>
+  <div class="go2-stage" data-go2-stage data-label="可旋转的 Go2 与 MID-360 三维装配模型">
+    <img src="../assets/go2-mid360-assembly.webp" width="1080" height="800" loading="lazy" alt="装有 MID-360 激光雷达和 C150 V2 支架的 Go2 四足机器人整机渲染图">
+    <p class="go2-status" role="status" data-loading="正在载入三维模型…" data-error="三维预览暂不可用，当前显示整机渲染图。" hidden></p>
+  </div>
+  <div class="go2-toolbar" data-go2-controls role="group" aria-label="三维模型操作" hidden>
+    <button class="button" type="button" data-view="closer">放大</button>
+    <button class="button" type="button" data-view="farther">缩小</button>
+    <button class="button" type="button" data-view="mount">查看雷达架</button>
+    <button class="button" type="button" data-view="guard" aria-pressed="true">雷达保护架</button>
+    <button class="button" type="button" data-view="reset">回到整机视角</button>
+  </div>
+  <p class="go2-help" id="go2-viewer-help" data-go2-help hidden>拖动旋转，双指缩放。点选模型后，可用滚轮或 + / − 缩放，方向键旋转，R 复位。</p>
+  <figcaption>根据 Go2 仿真装配导出的网页模型。橙色保护架用于断电试装。<a href="../../../static/models/go2-mid360.sources.txt">模型来源</a></figcaption>
 </figure>
-<figure class="media">
-<a href="../assets/go2-mid360-mount.webp"><img src="../assets/go2-mid360-mount.webp" width="840" height="750" loading="lazy" alt="C150 V2 雷达架近景，显示贴合座、立架、安装板和倾斜的 MID-360"></a>
-<figcaption>头部装配细节。贴合座基于开源头座设计。<a href="https://github.com/zhechen003/GO2-EDU-sensor_layout">原始头座项目</a></figcaption>
-</figure>
-</div>
+<details class="detail">
+  <summary>查看雷达架参考图</summary>
+  <div class="gallery">
+  <figure class="media">
+    <a href="../assets/go2-mid360-mount.webp"><img src="../assets/go2-mid360-mount.webp" width="840" height="750" loading="lazy" alt="C150 V2 雷达架近景，显示贴合座、立架、安装板和倾斜的 MID-360"></a>
+    <figcaption>头部装配细节。<a href="https://github.com/zhechen003/GO2-EDU-sensor_layout">原始头座项目</a></figcaption>
+  </figure>
+  <figure class="media">
+    <a href="../assets/go2-mid360-guard.webp"><img src="../assets/go2-mid360-guard.webp" width="840" height="750" loading="lazy" alt="橙色 C150 V2 雷达保护架环绕 MID-360 激光雷达"></a>
+    <figcaption>安装保护架后的试装效果。</figcaption>
+  </figure>
+  </div>
+</details>
 <p>两个工程均在 Gazebo 中加载了完整装配，验证了雷达点云、IMU 输出、坐标变换、站立和短距离前进。后续将验证实机安装与雷达外参，以及四足平台的导航到点和停稳采样。</p>
 </section><section id="next"><h2>下一步验证</h2><ul><li>在许可场地重复有源与无源测量，记录响应、恢复时间及背景波动。</li><li>回放停驻不稳与读数缺失，核对选点收到状态后如何重试或重选。</li><li>会上确认责任人、停稳判据、有效性标准和异常日志的最小字段。</li></ul>
 <p>M1 由传感顾问根据响应和恢复记录定出采样窗口。M2 对照日志核对停驻不稳与读数缺失是否分别标记，M3 检查实机是否在停稳后才触发采样。<a href="../major/index.html#validation">里程碑与交付</a></p>

@@ -333,3 +333,30 @@ td.numeric { white-space: nowrap; }
   .article > .evidence-section { padding-inline: .7rem; }
   tbody th { white-space: normal; min-width: 5.8rem; }
 }
+
+.go2-viewer { margin-block: 1.25rem 1.5rem; }
+.go2-stage {
+  position: relative;
+  height: clamp(19rem, 52vw, 27rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: radial-gradient(ellipse at 52% 42%, #fff 2%, #e3ebf4 70%, #d5e0ed 100%);
+}
+.go2-stage img { width: 100%; height: 100%; object-fit: contain; }
+.go2-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.go2-stage canvas:active { cursor: grabbing; }
+.go2-stage canvas:focus-visible { outline-offset: -5px; }
+.go2-status {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: .55rem .85rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9rem;
+}
+.go2-toolbar { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .7rem .25rem; }
+.go2-toolbar .button { min-height: 2.75rem; }
+.go2-help { margin: .55rem 0 0; font-size: .875rem; color: var(--muted); }
+.go2-toolbar .button[aria-pressed="true"] { background: var(--soft); border-color: #a3bce6; color: var(--brand); }

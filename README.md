@@ -45,6 +45,12 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 团队交流入口会打开 GitHub 的新 Issue 表单，由访问者自行决定是否提交。网站不在后台提交消息、不收集表单或部署跟踪脚本。尚未公开联系邮箱，因此未填入任何邮箱地址。
 
+## 团队动态稿件
+
+个人进展可按[四足导航动态的 Markdown 稿](./output/group-meeting/news/quadruped-navigation-2026-12-14.md)写。标题写完成的结果，导语交代任务和场景，配一张能说明结果的图和两到三条要点。用具体数字交代结果，标明实机或仿真、次数和关键试验条件。方法详情链接到个人课题页。
+
+发布时在中文和英文团队动态列表各加一条简讯，并链接到同语种的新闻正文。
+
 ## 资料与版式说明
 
 布局参考用户指定的 [TestWeb-ICRA](https://sust-test-org.github.io/TestWeb-ICRA.github.io/) 与其标注的 [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template)。本网站独立实现，没有使用参考站的演示视频、示例研究图片或占位论文链接。
