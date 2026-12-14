@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7ff">
-  <meta name="description" content="The quadruped bypassed two openings in 53.58 seconds. It reached the goal in all nine trials on stairs interrupted by three trenches.">
-  <title>Quadruped reaches its goal after skirting a pit and gully in simulation · RBM</title>
+  <meta name="description" content="The quadruped reached the goal on flat trenches, trenched stairs, a cylinder array, and eroded outdoor terrain. All nine stair trials reached the goal.">
+  <title>Quadruped reaches its goal on four simulated terrains · RBM</title>
   <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../static/css/team.css">
   <script defer src="../../../static/js/team.js"></script>
@@ -21,8 +21,8 @@
 <header class="wrap page-heading">
   <nav class="breadcrumb"><a href="index.en.html">Team updates</a></nav>
   <p class="meta eyeline"><time datetime="2026-12-14">2026-12-14</time></p>
-  <h1>Quadruped reaches its goal after skirting a pit and gully in simulation</h1>
-  <p class="lead">CJH’s quadruped navigation project completed a new round of Gazebo tests on uneven outdoor terrain and stairs interrupted by trenches.</p>
+  <h1>Quadruped reaches its goal on four simulated terrains</h1>
+  <p class="lead">CJH’s quadruped reached its goal in four Gazebo scenarios, bypassing trenches on flat ground, climbing trenched stairs, navigating a cylinder array, and detouring around outdoor hazards.</p>
 </header>
 <div class="wrap article-layout">
   <article class="article" aria-label="In this update">
@@ -31,10 +31,12 @@
       <figcaption>Outdoor simulation route. Teal shows the robot’s odometry trace. Yellow shows the supplied reference route.</figcaption>
     </figure>
     <ul>
-<li><strong>Outdoor detour.</strong> The quadruped passed a rock-strewn section and skirted an erosion pit and a curved gully. It reached the goal in 53.58 seconds.</li>
-<li><strong>Stair traversal.</strong> Each of three configurations ran three times. All nine runs crossed all three trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.</li>
-<li><strong>Test conditions.</strong> The outdoor result comes from a single simulation run. The stair results come from repeated runs on one simulated route. Both tests used a supplied reference route.</li>
+      <li><strong>Successive trenches on flat ground.</strong> The quadruped navigated a corridor with three successive trenches and reached the goal in 32.44 seconds.</li>
+      <li><strong>Stairs interrupted by trenches.</strong> Three configurations ran three times each. All nine runs crossed the three stair trenches and reached the goal. The fastest configuration had a median completion time of 32.18 seconds.</li>
+      <li><strong>Regular cylinder array.</strong> The quadruped navigated through the regularly spaced obstacles and reached the goal in 49.78 seconds.</li>
+      <li><strong>Eroded outdoor terrain.</strong> The quadruped skirted an erosion pit and a curved gully and reached the goal in 53.58 seconds.</li>
     </ul>
+    <p>All four Gazebo scenarios used supplied reference routes. The flat trenches, cylinder array, and outdoor terrain each report one valid run. The stairs report nine repeat runs on the same route. All durations use simulation time.</p>
     <div class="related"><a href="../individual/navigation.en.html">Quadruped navigation workstream</a><a href="quadruped-navigation-2026-12-14.md">Markdown story</a></div>
   </article>
 </div>
