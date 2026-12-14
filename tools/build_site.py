@@ -4,7 +4,6 @@
 import argparse
 import hashlib
 import json
-import os
 import re
 import shutil
 from datetime import date
@@ -527,35 +526,18 @@ def render_collections(records, output):
     )
 
 
-def output_admin(output, oauth_base_url, local_cms):
-    with (ROOT / "admin/config.yml").open(encoding="utf-8") as config_file:
-        config = yaml.safe_load(config_file)
-    if local_cms:
-        config["local_backend"] = True
-    if oauth_base_url:
-        parsed = urlsplit(oauth_base_url)
-        if (
-            parsed.scheme != "https"
-            or not parsed.hostname
-            or parsed.username
-            or parsed.password
-            or parsed.path not in {"", "/"}
-            or parsed.query
-            or parsed.fragment
-        ):
-            raise ValueError("DECAP_OAUTH_BASE_URL must be an HTTPS service origin without a path")
-        config["backend"]["base_url"] = oauth_base_url.rstrip("/")
-    (output / "admin/config.yml").write_text(
+def output_local_admin(output, local_cms):
+    if not local_cms:
+        return
+    config_path = output / "admin/config.yml"
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    config["local_backend"] = True
+    config_path.write_text(
         yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
     page = output / "admin/advanced.html"
     html = page.read_text(encoding="utf-8")
-    if oauth_base_url or local_cms:
-        html = html.replace(
-            'data-cms-mode="pending"', f'data-cms-mode="{"local" if local_cms else "github"}"'
-        )
-    page.write_text(html, encoding="utf-8")
-
+    page.write_text(html.replace('data-cms-mode="pending"', 'data-cms-mode="local"'), encoding="utf-8")
 
 def source_record(path):
     data = (ROOT / path).read_bytes()
@@ -563,7 +545,7 @@ def source_record(path):
     return {"path": path, "sha": sha, "data": json.loads(data)}
 
 
-def catalog(records, output, oauth):
+def write_local_catalog(records, output):
     entries = [
         source_record(f'content/{collection}/{entry["slug"]}.json')
         for collection, rows in records.items()
@@ -571,10 +553,9 @@ def catalog(records, output, oauth):
     ]
     config = source_record("content/models/go2.json")
     (output / "admin/catalog.json").write_text(
-        json.dumps({"oauth": oauth, "entries": entries, "go2": config}, ensure_ascii=False),
+        json.dumps({"entries": entries, "go2": config}, ensure_ascii=False),
         encoding="utf-8",
     )
-    return config["data"]
 
 
 def apply_assembly(output, config):
@@ -660,7 +641,9 @@ def apply_assembly(output, config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "_site", help="Empty output directory")
-    parser.add_argument("--local-cms", action="store_true", help="Enable Decap's local development proxy")
+    editor = parser.add_mutually_exclusive_group()
+    editor.add_argument("--local-studio", action="store_true", help="Include the loopback preview editor")
+    editor.add_argument("--local-cms", action="store_true", help="Enable Decap's local development proxy")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
@@ -669,11 +652,13 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "index.en.html", ".nojekyll"):
         shutil.copy2(ROOT / name, output / name)
-    for name in ("static", "output", "admin"):
-        shutil.copytree(ROOT / name, output / name)
-    oauth = os.environ.get("DECAP_OAUTH_BASE_URL", "").strip()
-    output_admin(output, oauth, args.local_cms)
-    config = catalog(records, output, oauth)
+    shutil.copytree(ROOT / "static", output / "static")
+    shutil.copytree(ROOT / MEETING, output / MEETING)
+    config = source_record("content/models/go2.json")["data"]
+    if args.local_studio or args.local_cms:
+        shutil.copytree(ROOT / "admin", output / "admin")
+        output_local_admin(output, args.local_cms)
+        write_local_catalog(records, output)
     if config["active"] != "original":
         current = next(v for v in config["versions"] if v["id"] == config["active"])
         for entry in records["news"]:

@@ -23,9 +23,8 @@ lock = threading.Lock()
 
 def build(source, output):
     subprocess.run(
-        [sys.executable, str(source / "tools/build_site.py"), "--output", str(output)],
+        [sys.executable, str(source / "tools/build_site.py"), "--output", str(output), "--local-studio"],
         check=True,
-        env={**os.environ, "DECAP_OAUTH_BASE_URL": ""},
     )
     path = output / "admin/catalog.json"
     catalog = json.loads(path.read_text())

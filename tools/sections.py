@@ -230,7 +230,6 @@ class Sections:
             old.decompose()
         footer_links = [
             (f"{base}research/index{self.s}", self.t("实地调研", "Field research")),
-            (f"{root}admin/", self.t("内容管理", "Content studio")),
         ]
         if not section:
             footer_links[0:0] = [(f"{base}resources/index{self.s}", self.t("项目资料", "Resources"))]

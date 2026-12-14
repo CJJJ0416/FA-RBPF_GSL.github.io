@@ -1,4 +1,4 @@
-"""Verify bilingual routes, shared Go2 placement, and the public catalog after building."""
+"""Verify bilingual routes, shared Go2 placement, and public routes after building."""
 
 import json
 import sys
@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, urljoin, unquote
 
 from bs4 import BeautifulSoup
+
+from build_site import ROOT, read_records
 
 
 def check(root):
@@ -15,9 +17,11 @@ def check(root):
         p: BeautifulSoup(p.read_text(encoding="utf-8"), "html5lib")
         for p in [*root.glob("index*.html"), *meeting.glob("*/*.html")]
     }
-    catalog = json.loads((root / "admin/catalog.json").read_text())
-    active = catalog["go2"]["data"]["active"]
+    records = read_records()
+    active = json.loads((ROOT / "content/models/go2.json").read_text())["active"]
     errors = []
+    if (root / "admin").exists():
+        errors.append("the public build must not include the editor")
     for path, page in pages.items():
 
         def problem(text):
@@ -25,7 +29,7 @@ def check(root):
 
         if (
             len(page.select(".global-nav a")) != 6
-            or len(page.select(".footer-inner a[href$='admin/']")) != 1
+            or page.select_one(".footer-inner a[href$='admin/']")
         ):
             problem("check navigation and footer")
         if len(page.select('script[type="importmap"]')) > 1:
@@ -53,10 +57,7 @@ def check(root):
                 errors.append(f"incorrect Go2 assembly in {path}")
             elif bool(viewer.select_one("[data-view=guard]")) != (active == "original"):
                 errors.append(f"unexpected Go2 guard control in {path}")
-        for record in catalog["entries"]:
-            data = record["data"]
-            if not record["path"].startswith("content/news/"):
-                continue
+        for data in records["news"]:
             for topic in data.get("topics", []):
                 section = pages[meeting / f"individual/{topic}{suffix}"].select_one("#progress")
                 title = data["en" if suffix == ".en.html" else "zh"]["title"]
@@ -64,7 +65,7 @@ def check(root):
                     errors.append(f"{topic} missing {title}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Checked {len(pages)} pages, {len(catalog['entries'])} records and both Go2 placements.")
+    print(f"Checked {len(pages)} pages, {sum(map(len, records.values()))} records and both Go2 placements.")
 
 
 if __name__ == "__main__":
