@@ -2,14 +2,14 @@
 
 from html import escape
 
-# Module ID -> localised name, owner, position in the 1120 x 388 diagram.
+# Module ID -> localised name, public credit or bilingual caption, position.
 ROLES = {
     "vision": ("图像分析", "Image analysis", "Jinchi Yao", 40, 54),
     "adaptive-sampling": ("采样决策", "Sampling decisions", "Yingjiu Zheng", 425, 99),
     "digital-twin": ("三维数字孪生", "3D digital twin", "Jingken Chen", 830, 54),
     "sensing": ("机载采样", "Onboard sampling", "Shaojie Zheng", 40, 246),
-    "estimate": ("气源估计", "Source estimate", None, 440, 258),
-    "navigation": ("局部导航", "Local navigation", "Jinhao Chen", 830, 246),
+    "estimate": ("气源估计", "Source estimate", ("团队共同任务", "Shared team task"), 440, 258),
+    "navigation": ("局部导航", "Local navigation", ("路径规划与控制", "Planning and control"), 830, 246),
 }
 
 # Original directed exchanges. The board only labels the current handoffs.
@@ -157,19 +157,19 @@ def team_diagram(areas, base, suffix, *, english):
         return escape(ROLES[key][english])
 
     nodes = []
-    for key, (_, _, owner, x, y) in ROLES.items():
-        person = owner or t("团队共同任务", "Shared team task")
+    for key, (_, _, caption, x, y) in ROLES.items():
+        detail = escape(t(*caption) if isinstance(caption, tuple) else caption)
         pos = f"--x:{x / 1120:.5%};--y:{y / 388:.5%}"
         attrs = f'class="team-node team-node--{key}" data-role="{key}" style="{pos}"'
         label = (
             f'<svg aria-hidden="true" viewBox="0 0 64 64"><use href="static/images/roles.svg#{key}"/></svg>'
-            f"<div><strong>{name(key)}</strong><span>{person}</span></div>"
+            f"<div><strong>{name(key)}</strong><span>{detail}</span></div>"
         )
-        if owner:
+        if key in areas:
             area = escape(areas[key]["title"])
             nodes.append(
                 f'<a {attrs} href="{base}individual/{key}{suffix}" '
-                f'aria-label="{name(key)} · {person} · {area}">{label}</a>'
+                f'aria-label="{name(key)} · {detail} · {area}">{label}</a>'
             )
         else:
             nodes.append(f"<div {attrs}>{label}</div>")

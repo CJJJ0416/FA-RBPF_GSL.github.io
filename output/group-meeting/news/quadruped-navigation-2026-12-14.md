@@ -6,7 +6,7 @@
 
 ### 四足机器人在四种仿真地形中均抵达终点
 
-CJH 的四足导航在四种 Gazebo 仿真场景中抵达终点，先后验证了平地绕沟、带横沟的楼梯上行、圆柱阵穿行和户外绕障。
+在 Gazebo 仿真中，四足机器人沿给定的参考路线完成了四项导航任务。它绕过平地上的连续横沟，登上带横沟的楼梯，穿过圆柱阵，并在户外地形中绕开侵蚀坑和冲沟。
 
 动图从场景概览切换到加速后的仿真实录，白圈标出机器人。点按可单独打开动图。
 
@@ -40,7 +40,7 @@ CJH 的四足导航在四种 Gazebo 仿真场景中抵达终点，先后验证�
 
 ### Quadruped reaches its goal on four simulated terrains
 
-CJH’s quadruped reached its goal in four Gazebo scenarios, bypassing trenches on flat ground, climbing trenched stairs, navigating a cylinder array, and detouring around outdoor hazards.
+The quadruped reached its goal on four routes in Gazebo, each with a supplied reference path. It skirted trenches on level ground, climbed stairs interrupted by trenches, passed between rows of cylinders and detoured around an erosion pit and a gully.
 
 Each GIF starts with a terrain overview and then shows the simulation run at increased speed. The white circle marks the robot. Select a GIF to open it on its own.
 

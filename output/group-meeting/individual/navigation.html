@@ -36,10 +36,7 @@
 <tr><th scope="row">支撑</th><td>区分重叠楼层与楼梯踏面，沿合规连边确定可达支撑。</td></tr>
 <tr><th scope="row">规划</th><td>在可达支撑上选择目标，以 GVF 引导短路径，用 MPPI 执行速度。</td></tr>
 <tr><th scope="row">恢复</th><td>起步连接失效时制动。用更新的里程计确认停止后，从当前位置重选连接并重新检查占用。</td></tr>
-</tbody></table></section><section id="next"><h2>下一步联调</h2><p>先在同层受控路线接收一个许可目标，回报到达或受阻及当时位姿。停稳由采样模块确认，受阻由选点模块决定下一处目标。记录成功、受阻和超时，核对原任务编号和目标编号在各模块间一致。</p>
-<p>会上确认到达与受阻判据、等待超时的归属、首轮联调场地，以及可独立支持个人 PQA 的无先验地图对照实验。</p>
-<p>Project Brief 中，任务层负责定义许可目标，导航课题负责根据深度与已走路线执行并回报状态。M3 的实机检查先核对是否到达已标记的停驻点，再把状态交给停稳与采样模块。<a href="../major/index.html#workflow">查看巡检流程</a></p>
-</section><div class="related"><a href="index.html">返回研究进展目录</a><a href="../major/index.html#interfaces">首期联调与验收</a><a href="sensing.html">机器人平台与传感系统</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#results">仿真记录</a><a href="#demo">RViz 演示</a><a href="#method">导航方法</a><a href="#next">下一步联调</a></nav></div>
+</tbody></table></section><section id="next"><h2>下一步联调</h2><p>小组将先在同一楼层的受控路线上核对两种情况。机器人到达目标后，导航模块回传位姿，采样模块确认机器人停稳后再采集读数。路线受阻时，导航模块报告受阻位置，选点模块再选择允许访问的备选点。</p><p>联调时要核对任务编号和采样点编号。假如机器人在 A 点前受阻，转去 B 点采样，记录中应保留 A 点的受阻状态，并将读数归到 B 点。<a href="../major/index.html#workflow">查看巡检流程</a></p></section><div class="related"><a href="index.html">返回研究进展目录</a><a href="../major/index.html#interfaces">首期联调与验收</a><a href="sensing.html">机器人平台与传感系统</a></div></article><nav aria-label="本页内容" class="toc"><p>本页内容</p><a href="#results">仿真记录</a><a href="#demo">RViz 演示</a><a href="#method">导航方法</a><a href="#next">下一步联调</a></nav></div>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · 公共空间移动机器人巡检与证据交接</p></div></footer>
 </body>
