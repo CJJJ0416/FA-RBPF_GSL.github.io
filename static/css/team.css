@@ -425,6 +425,23 @@ td.numeric { white-space: nowrap; }
 .model { display: grid; place-items: center; position: relative; }
 .model canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .article, .news-row, .page-heading h1 { overflow-wrap: anywhere; }
+/* Keep short Chinese news clauses together at punctuation, including feed refreshes. */
+html:lang(zh) :is(.news-row h2, .news-row h3, .exhibit h3, .page-heading:has(time) h1) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  html:lang(zh) .page-heading:has(time) h1 {
+    font-size: clamp(1.6rem, 8.55vw, 2.1rem);
+    max-inline-size: 10em;
+  }
+}
+@media (max-width: 360px) {
+  html:lang(zh) :is(.news-row h2, .exhibit h3) {
+    font-size: clamp(1rem, 5vw, 1.14rem);
+    letter-spacing: -.015em;
+  }
+}
 .archive-tools .field { min-width: 0; }
 .archive-tools select { max-width: 100%; }
 @media (max-width: 850px) {

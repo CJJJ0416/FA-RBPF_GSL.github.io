@@ -4,7 +4,7 @@
 
 ## 中文
 
-### 四足机器人在四种仿真地形中均抵达终点
+### 四足导航迎来新进展！本组复杂地形仿真测试取得可喜成果
 
 在 Gazebo 仿真中，四足机器人沿给定的参考路线完成了四项导航任务。它绕过平地上的连续横沟，登上带横沟的楼梯，穿过圆柱阵，并在户外地形中绕开侵蚀坑和冲沟。
 
@@ -38,7 +38,7 @@
 
 ## English
 
-### Quadruped reaches its goal on four simulated terrains
+### Our team makes strides in quadruped navigation on challenging simulated terrain
 
 The quadruped reached its goal on four routes in Gazebo, each with a supplied reference path. It skirted trenches on level ground, climbed stairs interrupted by trenches, passed between rows of cylinders and detoured around an erosion pit and a gully.
 
