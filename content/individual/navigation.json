@@ -4,9 +4,29 @@
   "announce": false,
   "zh": {
     "title": "自主导航与运动控制",
-    "summary": "让机器人感知地形、规划路线并执行运动，遇阻时反馈给任务规划。",
-    "intro": "让机器人感知地形、规划路线并执行运动，遇阻时反馈给任务规划。",
+    "summary": "在没有先验地形图的情况下，判断四足机器人能否抵达指定采样点，并记录受阻的位置。",
+    "intro": "巡检任务给出一个采样点。机器人沿途观察地形，决定从哪里通过。若所有可用路线都受阻，它要告诉小组最后到达了哪里。",
     "blocks": [
+      {
+        "type": "html",
+        "label": "研究概述",
+        "html": "<section id=\"task\"><h2>研究概述</h2><p><strong>面向复杂地形的四足机器人导航的可通行性学习方法研究</strong></p><p>楼梯上少了一片雷达回波，可能是踏板被挡住了，也可能真的有缺口。研究关注两种错误。把缺口当成路，机器人可能走向没有支撑的位置。把遮挡当成缺口，又可能放弃唯一能到达采样点的路线。</p><p><a href=\"../news/quadruped-pqa-2026-12-20.html\">2026 年 12 月 20 日 · 阅读开题进展</a></p></section>"
+      },
+      {
+        "type": "html",
+        "label": "导航方法",
+        "html": "<section id=\"method\"><h2>导航方法</h2><p>Pure3D 按采集时的位姿对齐激光雷达点云，在机器人周围维护一张随移动更新的局部地图。模型根据净空、坡度和台阶高度限制，为观测点估计通行代价。规划器再把高度不同的地面分开，检查相邻区域是否能连通。</p>\n<table><caption>从在线观测到导航输出</caption><thead><tr><th scope=\"col\">环节</th><th scope=\"col\">处理</th></tr></thead><tbody>\n<tr><th scope=\"row\">观测</th><td>注册点云与位姿，更新滚动观测区域和每点通行代价。</td></tr>\n<tr><th scope=\"row\">支撑</th><td>区分重叠楼层与楼梯踏面，沿合规连边确定可达支撑。</td></tr>\n<tr><th scope=\"row\">规划</th><td>在可达支撑上选择目标，以 GVF 引导短路径，用 MPPI 执行速度。</td></tr>\n<tr><th scope=\"row\">恢复</th><td>起步连接失效时制动。用更新的里程计确认停止后，从当前位置重选连接并重新检查占用。</td></tr>\n</tbody></table></section>"
+      },
+      {
+        "type": "html",
+        "label": "怎样检验可通行性学习",
+        "html": "<section id=\"study\"><h2>怎样检验可通行性学习</h2><figure class=\"media\"><a href=\"../assets/navigation-access-2026-12-20.webp\"><img width=\"1480\" height=\"482\" src=\"../assets/navigation-access-2026-12-20.webp\" alt=\"相同网格中的红叉分别位于开阔区域和狭窄入口，后者切断了从 S 到 G 的通路。\"></a><figcaption>连通性示意。红叉表示一个被判为不可通行的位置。它在 A 中位于通路一侧，在 B 中挡住了通往目标 G 的唯一入口。</figcaption></figure><p>开题方案拟在相同的地形观测、规划器和控制器下，比较几何规则、现有的逐点学习方法，以及加入局部连通性判断的学习方法。机器人只接收一个最终目标，独立的参考地形只用于离线标注和评价。</p><p>对没有通路的地形，统计错误放行的比例。对确实有路的地形，统计错误拒绝的比例。再在未参与训练的场景里检查能否到达，逐一追查观察、建图、判断和执行各环节。</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "下一步联调",
+        "html": "<section id=\"next\"><h2>下一步联调</h2><p>目标请求包含任务编号、采样点编号、目标位姿和时间。到达后由采样模块检查是否停稳。路线受阻时，导航模块回报最后可信的位姿，选点模块可以另选许可目标。定位丢失时先停车，待重新核准位置后再继续。</p><p>小组将核对一次受阻和一次有效采样能否在交接记录中分别查到。小组比较固定与自适应选点时，导航方法保持一致。<a href=\"../major/index.html#workflow\">查看巡检流程</a></p></section>"
+      },
       {
         "type": "html",
         "label": "12 月 14 日动态 · 四足机器人在四种仿真地形中均抵达终点",
@@ -21,16 +41,6 @@
         "type": "html",
         "label": "RViz 演示",
         "html": "<section id=\"demo\"><h2>RViz 演示</h2><figure class=\"media\">\n<video aria-label=\"Pure3D_ws RViz 导航演示\" controls=\"\" height=\"676\" playsinline=\"\" poster=\"../assets/navigation-demo.jpg\" preload=\"metadata\" width=\"1260\">\n<source src=\"../assets/navigation-demo.mp4\" type=\"video/mp4\"/>\n<a href=\"../assets/navigation-demo.mp4\">打开 RViz 导航演示视频</a>\n</video>\n<figcaption>蓝色线框标出滚动观测盒，彩色点云显示通行代价。画面用于讲解导航工作过程。</figcaption>\n</figure></section>"
-      },
-      {
-        "type": "html",
-        "label": "导航方法",
-        "html": "<section id=\"method\"><h2>导航方法</h2><p>用实时点云维护滚动观测区域，估计通行代价并组织为分层支撑面。在合法连边和可达支撑上选择目标，GVF 为短路径提供方向，MPPI 生成并执行速度。</p>\n<table><caption>从在线观测到导航输出</caption><thead><tr><th scope=\"col\">环节</th><th scope=\"col\">处理</th></tr></thead><tbody>\n<tr><th scope=\"row\">观测</th><td>注册点云与位姿，更新滚动观测区域和每点通行代价。</td></tr>\n<tr><th scope=\"row\">支撑</th><td>区分重叠楼层与楼梯踏面，沿合规连边确定可达支撑。</td></tr>\n<tr><th scope=\"row\">规划</th><td>在可达支撑上选择目标，以 GVF 引导短路径，用 MPPI 执行速度。</td></tr>\n<tr><th scope=\"row\">恢复</th><td>起步连接失效时制动。用更新的里程计确认停止后，从当前位置重选连接并重新检查占用。</td></tr>\n</tbody></table></section>"
-      },
-      {
-        "type": "html",
-        "label": "下一步联调",
-        "html": "<section id=\"next\"><h2>下一步联调</h2><p>先在同层受控路线接收一个许可目标，回报到达或受阻及当时位姿。停稳由采样模块确认，受阻由选点模块决定下一处目标。记录成功、受阻和超时，核对原任务编号和目标编号在各模块间一致。</p>\n<p>会上确认到达与受阻判据、等待超时的归属、首轮联调场地，以及可独立支持个人 PQA 的无先验地图对照实验。</p>\n<p>Project Brief 中，任务层负责定义许可目标，导航课题负责根据深度与已走路线执行并回报状态。M3 的实机检查先核对是否到达已标记的停驻点，再把状态交给停稳与采样模块。<a href=\"../major/index.html#workflow\">查看巡检流程</a></p>\n</section>"
       }
     ],
     "label": "人工智能",
@@ -39,9 +49,29 @@
   },
   "en": {
     "title": "Autonomous Navigation and Motion Control",
-    "summary": "Read the terrain, plan a route and control the robot. Report blocked routes to the planner.",
-    "intro": "Read the terrain, plan a route and control the robot. Report blocked routes to the planner.",
+    "summary": "Determine whether a quadruped can reach a sampling stop without a prior terrain map and record any blockage.",
+    "intro": "The task planner supplies a sampling stop. The robot reads the terrain as it moves. If every available approach is blocked, the team needs to know where the robot stopped.",
     "blocks": [
+      {
+        "type": "html",
+        "label": "Research overview",
+        "html": "<section id=\"task\"><h2>Research overview</h2><p><strong>Learning Terrain Traversability for Quadruped Navigation in Complex Environments</strong></p><p>A break in LiDAR returns can hide a stair tread or reveal a real opening. Joining across an opening may send the robot onto unsupported ground. Rejecting a hidden tread may remove the only way to a sampling stop.</p><p><a href=\"../news/quadruped-pqa-2026-12-20.en.html\">20 December 2026 · Read the proposal update</a></p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Navigation method",
+        "html": "<section id=\"method\"><h2>Navigation method</h2><p>Pure3D aligns LiDAR points with their acquisition poses and updates a local terrain map as the robot moves. It estimates point costs given clearance, slope and step limits. The planner separates surfaces by height and checks which neighboring patches connect.</p><div aria-label=\"From online observation to navigation output\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>From online observation to navigation output</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Processing</th></tr></thead><tbody><tr><th scope=\"row\">Observation</th><td>Register point clouds with odometry and update the rolling observation window and pointwise traversability cost.</td></tr><tr><th scope=\"row\">Support</th><td>Distinguish stacked floors and stair treads. Find reachable support through valid graph edges.</td></tr><tr><th scope=\"row\">Planning</th><td>Select a target on reachable support, use GVF for path guidance, and use MPPI to execute velocity.</td></tr><tr><th scope=\"row\">Recovery</th><td>Brake if the start connection is lost. Confirm the stop from updated odometry, select a new connection from the current pose, and recheck occupancy.</td></tr></tbody></table></div></section>"
+      },
+      {
+        "type": "html",
+        "label": "How will we evaluate traversability learning?",
+        "html": "<section id=\"study\"><h2>How will we evaluate traversability learning?</h2><figure class=\"media\"><a href=\"../assets/navigation-access-2026-12-20.webp\"><img width=\"1480\" height=\"482\" src=\"../assets/navigation-access-2026-12-20.webp\" alt=\"The red cross moves from an open area to the only entrance, cutting the connection between S and G.\"></a><figcaption>Connectivity schematic. The red cross marks one rejected location. It lies beside the route in A and closes the only entrance to goal G in B.</figcaption></figure><p>The proposed study compares a geometric rule, the current point model and a model that also learns local reachability. All three receive the same observations for each offline comparison and share a planner and controller. The robot gets a single final goal. Independent reference terrain stays offline for labeling and evaluation.</p><p>We will count accepted crossings among impossible pairs and rejected routes among feasible pairs. Trials in unseen layouts will then test arrival. We will trace failures through sensing, mapping, terrain assessment and motion.</p></section>"
+      },
+      {
+        "type": "html",
+        "label": "Pilot integration",
+        "html": "<section id=\"next\"><h2>Pilot integration</h2><p>Each request carries task and stop IDs, a target pose and a timestamp. On arrival, the sampling module checks stability. If the route is blocked, navigation reports the last reliable pose so the planner can choose another permitted target. Loss of pose requires a halt until registration is checked.</p><p>The team will trace a missed stop and a valid sample separately in the handover. Navigation will remain fixed when the team compares fixed and adaptive stop selection. <a href=\"../major/index.en.html#workflow\">See the inspection workflow</a></p></section>"
+      },
       {
         "type": "html",
         "label": "14 December update · Quadruped reaches its goal ",
@@ -56,20 +86,11 @@
         "type": "html",
         "label": "RViz demo",
         "html": "<section id=\"demo\"><h2>RViz demo</h2><figure class=\"media\"><video aria-label=\"Pure3D_ws RViz navigation demo\" controls=\"\" height=\"676\" playsinline=\"\" poster=\"../assets/navigation-demo.jpg\" preload=\"metadata\" width=\"1260\"><source src=\"../assets/navigation-demo.mp4\" type=\"video/mp4\"/><a href=\"../assets/navigation-demo.mp4\">Open the RViz video</a></video><figcaption>The blue outline marks the rolling observation window. Color in the point cloud indicates traversability cost.</figcaption></figure></section>"
-      },
-      {
-        "type": "html",
-        "label": "Navigation method",
-        "html": "<section id=\"method\"><h2>Navigation method</h2><p>Online point clouds maintain a rolling observation window. The planner estimates traversability and organizes it into layered support surfaces. It selects a target on reachable support, uses GVF to guide a short path, and uses MPPI for velocity execution.</p><div aria-label=\"From online observation to navigation output\" class=\"table-scroll\" role=\"region\" tabindex=\"0\"><table><caption>From online observation to navigation output</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Processing</th></tr></thead><tbody><tr><th scope=\"row\">Observation</th><td>Register point clouds with odometry and update the rolling observation window and pointwise traversability cost.</td></tr><tr><th scope=\"row\">Support</th><td>Distinguish stacked floors and stair treads. Find reachable support through valid graph edges.</td></tr><tr><th scope=\"row\">Planning</th><td>Select a target on reachable support, use GVF for path guidance, and use MPPI to execute velocity.</td></tr><tr><th scope=\"row\">Recovery</th><td>Brake if the start connection is lost. Confirm the stop from updated odometry, select a new connection from the current pose, and recheck occupancy.</td></tr></tbody></table></div></section>"
-      },
-      {
-        "type": "html",
-        "label": "Pilot integration",
-        "html": "<section id=\"next\"><h2>Pilot integration</h2><p>Start with a permitted target on a controlled same-floor route. Report arrival or blockage and the corresponding pose. Onboard sensing confirms stability. Point selection decides the next target when the route is blocked. Test success, blockage, and timeout while checking that the mission and target IDs match across modules.</p><p>Confirm criteria for arrival and blockage, timeout ownership, the first integration route, and the separate mapless experiment that will support the individual PQA.</p>\n<p>The Project Brief assigns permitted goals to the task layer. Navigation follows them using depth and the route already travelled, then reports the outcome. At M3, the physical trial checks arrival at a marked stop before handing status to the sensing module. <a href=\"../major/index.en.html#workflow\">Inspection workflow</a></p>\n</section>"
       }
     ],
     "label": "Artificial intelligence",
     "evidence": "Gazebo simulation record",
     "question": "How can the robot reach its target?"
-  }
+  },
+  "owner": "CJH"
 }
