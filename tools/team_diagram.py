@@ -9,7 +9,7 @@ ROLES = {
     "digital-twin": ("三维数字孪生", "3D digital twin", "Jingken Chen", 830, 54),
     "sensing": ("机载采样", "Onboard sampling", "Shaojie Zheng", 40, 246),
     "estimate": ("气源估计", "Source estimate", ("团队共同任务", "Shared team task"), 440, 258),
-    "navigation": ("局部导航", "Local navigation", ("路径规划与控制", "Planning and control"), 830, 246),
+    "navigation": ("局部导航", "Local navigation", ("路径规划", "Path planning"), 830, 246),
 }
 
 # Original directed exchanges. The board only labels the current handoffs.
