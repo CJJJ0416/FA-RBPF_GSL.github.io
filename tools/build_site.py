@@ -29,13 +29,11 @@ SHELLS = {
     "research": "campus-exchange",
 }
 CATEGORIES = {
-    "major": ("项目里程碑", "Milestones"),
-    "individual": ("研究进展", "Research progress"),
-    "research": ("实地调研", "Field research"),
-    "experiment": ("实验与演示", "Experiments"),
-    "exchange": ("学术交流", "Exchange"),
-    "coordination": ("组会与 PQA", "Meetings and PQA"),
+    "progress": ("项目进展", "Project progress"),
+    "outreach": ("调研与交流", "Visits and exchanges"),
+    "coordination": ("组会与考核", "Meetings and assessments"),
 }
+ANNOUNCEMENT_CATEGORIES = {"individual": "progress", "research": "outreach"}
 ALLOWED_TAGS = set(
     "a abbr article aside b blockquote br button caption code dd del details div dl dt em "
     "figcaption figure h2 h3 h4 h5 h6 hr i img li mark ol p picture pre s section small source span "
@@ -156,10 +154,10 @@ def read_records():
             if entry.get("date"):
                 if date.fromisoformat(entry["date"]).isoformat() != entry["date"]:
                     raise ValueError(f"Publication date must use YYYY-MM-DD: {path}")
-            if entry.get("category", collection) not in CATEGORIES and collection == "news":
-                raise ValueError(f"Unknown news category: {path}")
             if collection == "news" and not entry.get("category"):
                 raise ValueError(f"News category is required: {path}")
+            if entry.get("category") and entry["category"] not in CATEGORIES:
+                raise ValueError(f"Unknown news category: {path}")
             if (collection == "news" or entry.get("announce")) and not entry.get("date"):
                 raise ValueError(f"Publication date required for a news listing: {path}")
             links = [entry[lang].get("link") for lang in LANGUAGES]
@@ -190,32 +188,38 @@ def read_records():
 
 def news_item(entry, lang, collection, *, rel_prefix=""):
     section = entry[lang]
-    category = entry.get("category") or collection
+    category = entry.get("category") or ANNOUNCEMENT_CATEGORIES[collection]
     default_link = f"{rel_prefix}{entry['slug']}{LANGUAGES[lang]}"
     return {
         "topics": entry.get("topics", []),
         "kind": entry.get("kind", ""),
+        "kind_label": section.get("label", "") if collection != "individual" else "",
         "featured": entry.get("featured", False),
         "recent": entry.get("recent", True),
         "cover": safe_url(entry["cover"]) if entry.get("cover") else "",
         "date": entry.get("date") or "",
         "category": category,
-        "category_label": section.get("label") or CATEGORIES[category][lang == "en"],
+        "category_label": CATEGORIES[category][lang == "en"],
         "href": safe_url(section.get("link") or default_link),
         "title": section["title"],
         "summary": section["summary"],
     }
 
 
-def news_card(item, *, heading="h2"):
+def news_card(item, *, archive=False):
+    heading = "h2" if archive else "h3"
     day = escape(item["date"])
     category = escape(item["category"], quote=True)
+    kind = escape(item["kind"], quote=True)
+    labels = f'<span>{escape(item["category_label"])}</span>'
+    if archive and item["kind_label"] and item["kind_label"] != item["category_label"]:
+        labels = f'<div class="record-labels">{labels} <small>{escape(item["kind_label"])}</small></div>'
     href = escape(item["href"], quote=True)
     stamp = f'<time datetime="{day}">{day}</time>' if day else ""
     topics = escape(" ".join(item["topics"]))
     return (
-        f'<article class="news-row" data-topics="{topics}" data-category="{category}"><div class="record-meta">'
-        f'{stamp}<span>{escape(item["category_label"])}</span></div><div><{heading}><a href="{href}">'
+        f'<article class="news-row" data-topics="{topics}" data-category="{category}" data-kind="{kind}">'
+        f'<div class="record-meta">{stamp}{labels}</div><div><{heading}><a href="{href}">'
         f'{escape(item["title"])}</a></{heading}><p>{escape(item["summary"])}</p></div></article>'
     )
 
@@ -434,9 +438,7 @@ def render_collections(records, output):
         recent = feed["locales"][lang][:3]
         latest_list = home.select_one("[data-latest-list]")
         if recent:
-            replace_contents(
-                latest_list, fragment("".join(news_card(item, heading="h3") for item in recent))
-            )
+            replace_contents(latest_list, fragment("".join(map(news_card, recent))))
             latest_list.attrs.pop("hidden", None)
         base = MEETING.as_posix() + "/"
         sections.frame(home, "")
@@ -461,31 +463,29 @@ def render_collections(records, output):
         news_list = output / MEETING / "news" / f"index{suffix}"
         page = soup(news_list.read_text(encoding="utf-8"))
         rows = page.select_one("[data-archive] .archive-list")
-        replace_contents(rows, fragment("".join(map(news_card, items))))
+        replace_contents(rows, fragment("".join(news_card(item, archive=True) for item in items)))
         count = len(items)
         label = f"{count} 条记录" if lang == "zh" else f"{count} {'update' if count == 1 else 'updates'}"
         replace_contents(page.select_one("[data-results]"), label)
         sections.frame(page, "news")
         page.h1.string = MENU["news"][sections.en]
         page.title.string = page.h1.string + " · RBM"
-        page.select_one(".lead").string = sections.t(
-            "按方向、类别或关键词查看进展。", "Find updates by area, category or keyword."
-        )
-        page.select_one(".lead").extend(
-            fragment(
-                f' <a href="../research/index{suffix}">{sections.t("实地调研","Field research")} ↗</a>'
-            )
-        )
+        lead = page.select_one(".lead")
+        lead.string = sections.t(
+            "选择类别后，可按具体类型筛选。", "Choose a category to narrow the results by type."
+        ) + " "
+        lead.extend(fragment(f'<a href="../research/index{suffix}">{sections.t("实地调研记录","Field notes")} ↗</a>'))
 
         def options(mapping, label):
             return f'<option value="">{label}</option>' + "".join(
                 f'<option value="{k}">{escape(v)}</option>' for k, v in mapping.items()
             )
 
+        active_categories = {item["category"] for item in items}
         put(
             page.select_one("[name=category]"),
             options(
-                {k: v[sections.en] for k, v in CATEGORIES.items()},
+                {k: v[sections.en] for k, v in CATEGORIES.items() if k in active_categories},
                 sections.t("全部类别", "All categories"),
             ),
         )
@@ -494,7 +494,7 @@ def render_collections(records, output):
         )
         page.select_one(".archive-tools button").insert_before(
             fragment(
-                f'<label class="field">{MENU["individual"][sections.en]}<select name="topic">{choices}</select></label>'
+                f'<label class="field">{sections.t("研究方向","Research area")}<select name="topic">{choices}</select></label>'
             )[0]
         )
         news_list.write_text(str(page), encoding="utf-8")
@@ -542,13 +542,13 @@ def render_collections(records, output):
             [(entry, "research") for entry in records["research"] if entry["slug"] != "index"]
         )
         research_cards = "".join(
-            news_card(news_item(entry, lang, "research"), heading="h3") for entry, _ in activities
+            news_card(news_item(entry, lang, "research")) for entry, _ in activities
         )
         field_items = [
-            i for i in items if i["category"] == "research" and not i["href"].startswith("../research/")
+            i for i in items if i["kind"] == "field" and not i["href"].startswith("../research/")
         ]
         research_cards += "".join(
-            news_card(dict(i, href="../news/" + i["href"]), heading="h3") for i in field_items
+            news_card(dict(i, href="../news/" + i["href"])) for i in field_items
         )
         for collection in COLLECTIONS:
             expected = {

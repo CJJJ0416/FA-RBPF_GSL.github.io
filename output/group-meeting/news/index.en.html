@@ -7,8 +7,8 @@
   <meta name="description" content="A searchable archive of the inspection team&#x27;s project updates.">
   <title>Team updates · RBM</title>
   <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../static/css/team.css">
-  <script defer src="../../../static/js/team.js"></script>
+  <link rel="stylesheet" href="../../../static/css/team.css?v=categories-1">
+  <script defer src="../../../static/js/team.js?v=categories-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -18,25 +18,48 @@
     <a class="button language-switch" href="index.html" hreflang="zh-CN" aria-label="切换为中文" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
   </div></header>
   <main id="main" tabindex="-1">
-<header class="wrap page-heading"><h1>Team updates</h1><p class="lead">Browse meeting arrangements, project progress, and field research. Open any entry for the full record.</p></header>
+<header class="wrap page-heading"><h1>Team updates</h1><p class="lead">Browse project progress, visits and exchanges, meetings and assessments.</p></header>
 <section class="wrap" aria-label="Updates" data-archive>
   <form class="archive-tools" hidden>
-    <label class="field search">Search<input type="search" name="q" placeholder="For example: Pure3D, PQA, or campus"></label>
-    <label class="field">Category<select name="category"><option value="">All categories</option><option value="major">Project overview</option><option value="individual">Research updates</option><option value="research">Field research</option><option value="coordination">Meetings and PQA</option></select></label>
+    <label class="field search">Search<input type="search" name="q" placeholder="Try Go2 or simulation"></label>
+    <label class="field">Category<select name="category"><option value="">All categories</option><option value="progress">Project progress</option><option value="outreach">Visits and exchanges</option><option value="coordination">Meetings and assessments</option></select></label>
     <button class="button" type="reset">Clear filters</button>
   </form>
-  <p class="result-count" aria-live="polite" data-results>6 updates</p>
+  <div class="archive-summary">
+    <div class="archive-kinds" role="group" aria-label="Update type" hidden></div>
+    <p class="result-count" aria-live="polite" data-results>7 updates</p>
+  </div>
   <p class="empty" data-empty hidden>No matching updates. Try another keyword or clear the filters.</p>
   <div class="archive-list">
-    <article class="news-row" data-category="individual">
-      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><span>Research updates</span></div>
+    <article class="news-row" data-topics="vision sensing digital-twin" data-category="outreach" data-kind="field">
+      <div class="record-meta"><time datetime="2026-12-22">2026-12-22</time><div class="record-labels"><span>Visits and exchanges</span> <small>Field research</small></div></div>
+      <div><h2><a href="../research/shenzhen-field-trip-2026-12-16.md">Our team visits ASTRALL Dynamics in Shenzhen</a></h2><p>A photo from an industrial inspection showed a robot facing a row of nearly identical valves. It gave us an idea for documenting where our robot takes gas samples.</p></div>
+    </article>
+    <article class="news-row" data-topics="navigation" data-category="progress" data-kind="simulation">
+      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><div class="record-labels"><span>Project progress</span> <small>Simulation</small></div></div>
       <div><h2><a href="quadruped-navigation-2026-12-14.en.html">Our team makes strides in quadruped navigation on challenging simulated terrain</a></h2><p>The quadruped reached the goal on flat trenches, trenched stairs, a cylinder array, and eroded outdoor terrain. All nine stair trials reached the goal.</p></div>
     </article>
-    <article class="news-row" data-category="individual">
-      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><span>Research updates</span></div>
-      <div><h2><a href="../individual/sensing.en.html#go2-mid360">Interactive Go2 and MID-360 assembly</a></h2><p>Rotate and zoom the full assembly, inspect the C150 V2 mount up close, and toggle the lidar guard.</p></div>
+    <article class="news-row" data-topics="sensing navigation" data-category="progress" data-kind="model">
+      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><div class="record-labels"><span>Project progress</span> <small>3D model</small></div></div>
+      <div><h2><a href="../individual/sensing.en.html#go2-mid360">Interactive Go2 and MID-360 assembly</a></h2><p>Rotate the Go2 and inspect the four-hole base above the front legs, the C150 V2 riser and the MID-360 tilted 45° forward.</p></div>
     </article>
-    <article class="news-row" data-category="coordination"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>Team meeting</span></div><div><h2><a href="meeting.en.html">First formal meeting after the PS reassignment</a></h2><p>Confirm supervisor assignments, integration owners, and two candidate PQA slots.</p></div></article><article class="news-row" data-category="coordination"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>PQA</span></div><div><h2><a href="pqa.en.html">PQA submissions and defenses</a></h2><p>Official dates, proposal and similarity-report requirements, and preparation for both oral assessments.</p></div></article><article class="news-row" data-category="major"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>Project overview</span></div><div><h2><a href="../major/index.en.html">Pilot inspection and evidence handover</a></h2><p>Pilot scope, integration of five workstreams, and proposed evaluation targets.</p></div></article><article class="news-row" data-category="research"><div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><span>Field research</span></div><div><h2><a href="../research/campus-exchange.en.html">Emergency rescue robotics on campus</a></h2><p>Activities from the visit and questions for pilot validation and handover.</p></div></article></div>
+    <article class="news-row" data-topics="" data-category="coordination" data-kind="meeting">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>Meetings and assessments</span> <small>Team meeting</small></div></div>
+      <div><h2><a href="meeting.en.html">First formal meeting after the PS reassignment</a></h2><p>Confirm supervisor assignments, integration owners, and two candidate PQA slots.</p></div>
+    </article>
+    <article class="news-row" data-topics="" data-category="coordination" data-kind="pqa">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>Meetings and assessments</span> <small>PQA</small></div></div>
+      <div><h2><a href="pqa.en.html">PQA submissions and defenses</a></h2><p>Official dates, proposal and similarity-report requirements, and preparation for both oral assessments.</p></div>
+    </article>
+    <article class="news-row" data-topics="vision adaptive-sampling navigation sensing digital-twin" data-category="progress" data-kind="milestone">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>Project progress</span> <small>Milestone</small></div></div>
+      <div><h2><a href="../major/index.en.html">Pilot inspection and evidence handover</a></h2><p>Pilot scope, integration of five workstreams, and proposed evaluation targets.</p></div>
+    </article>
+    <article class="news-row" data-topics="sensing" data-category="outreach" data-kind="exchange">
+      <div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><div class="record-labels"><span>Visits and exchanges</span> <small>Academic exchange</small></div></div>
+      <div><h2><a href="../research/campus-exchange.en.html">Emergency rescue robotics on campus</a></h2><p>Activities from the visit and questions for pilot validation and handover.</p></div>
+    </article>
+  </div>
 </section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · Public-space robotic inspection and evidence handover</p></div></footer>

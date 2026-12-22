@@ -44,13 +44,10 @@ collections:
         name: category
         widget: select
         options:
-          - {label: 项目里程碑, value: major}
-          - {label: 研究进展, value: individual}
-          - {label: 实地调研, value: research}
-          - {label: 实验与演示, value: experiment}
-          - {label: 学术交流, value: exchange}
-          - {label: 组会与 PQA, value: coordination}
-        default: coordination
+          - {label: 项目进展, value: progress}
+          - {label: 调研与交流, value: outreach}
+          - {label: 组会与考核, value: coordination}
+        default: progress
       - &news_zh
         label: 中文
         name: zh

@@ -3,8 +3,8 @@
   "date": "2026-12-22",
   "announce": true,
   "order": 0,
-  "category": "research",
-  "kind": "exchange",
+  "category": "outreach",
+  "kind": "field",
   "topics": [
     "vision",
     "sensing",

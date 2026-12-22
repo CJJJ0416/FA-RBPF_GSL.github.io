@@ -144,9 +144,10 @@ class Sections:
         for item in entries:
             href = resolve(item["href"])
             cover = item.get("cover")
+            label = item["kind_label"] or item["category_label"]
             image = f'<img loading="lazy" alt="" src="{resolve(cover)}">' if cover else ""
             cards.append(
-                f'<a class="exhibit" href="{href}">{image}<span>{esc(item["category_label"])} · {esc(item["date"])}</span><h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p></a>'
+                f'<a class="exhibit" href="{href}">{image}<span>{esc(label)} · {esc(item["date"])}</span><h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p></a>'
             )
         return "".join(cards)
 

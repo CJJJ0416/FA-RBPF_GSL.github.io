@@ -5,13 +5,13 @@ const $ = selector => document.querySelector(selector);
 const form = $('#editor'), fields = form.elements;
 const value = name => fields.namedItem(name).value.trim();
 const kinds = {
-  progress:['研究进展','Progress','individual'],simulation:['仿真实验','Simulation','experiment'],
-  hardware:['实机实验','Hardware test','experiment'],integration:['系统集成','Integration','experiment'],
-  model:['三维模型','3D model','experiment'],field:['实地调研','Field research','research'],
-  exchange:['学术交流','Exchange','exchange'],milestone:['项目里程碑','Milestone','major'],
-  meeting:['组会记录','Meeting','coordination'],pqa:['PQA','PQA','coordination'],document:['项目资料','Document','coordination']
+  progress:['研究进展','Research update','progress'],simulation:['仿真实验','Simulation','progress'],
+  hardware:['实机实验','Hardware test','progress'],integration:['系统集成','Integration','progress'],
+  model:['三维模型','3D model','progress'],field:['实地调研','Field research','outreach'],
+  exchange:['学术交流','Academic exchange','outreach'],milestone:['项目里程碑','Milestone','progress'],
+  meeting:['组会安排','Team meeting','coordination'],pqa:['PQA','PQA','coordination'],document:['项目资料','Document','coordination']
 };
-const experiment = kind => kinds[kind]?.[2] === 'experiment';
+const experiment = kind => ['simulation','hardware','integration','model'].includes(kind);
 const uid = () => crypto.randomUUID().replaceAll('-','');
 const today = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const assetURL = file => '../static/uploads/'+file.id;

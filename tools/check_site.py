@@ -7,7 +7,33 @@ from urllib.parse import urlsplit, urljoin, unquote
 
 from bs4 import BeautifulSoup
 
-from build_site import ROOT, read_records
+from build_site import CATEGORIES, ROOT, read_records
+
+
+def check_archive(page, feed, lang, errors):
+    options = {
+        opt["value"]: opt.get_text(strip=True)
+        for opt in page.select('select[name="category"] option[value]')
+        if opt["value"]
+    }
+    rows = page.select("[data-archive] .news-row")
+    if set(options) != {row.get("data-category") for row in rows}:
+        errors.append(f"{lang}: archive has empty or missing categories")
+    for row in rows:
+        category = row.get("data-category")
+        label = row.select_one(".record-meta span")
+        if not label or label.get_text(strip=True) != options.get(category):
+            errors.append(f"{lang}: archive label does not match filter for {category}")
+        if row.get("data-kind") in {"simulation", "hardware", "integration", "model", "milestone"}:
+            if category != "progress":
+                errors.append(f"{lang}: {row['data-kind']} must appear under project progress")
+    for item in feed:
+        category = item["category"]
+        if category not in options or options[category] != item["category_label"]:
+            errors.append(f"{lang}: feed category does not match archive for {item['href']}")
+    for key, label in options.items():
+        if key not in CATEGORIES or label != CATEGORIES[key][lang == "en"]:
+            errors.append(f"{lang}: incorrect filter label for {key}")
 
 
 def check(root):
@@ -48,7 +74,10 @@ def check(root):
                 problem(f"missing asset or page {source}")
             elif dest in pages and url.fragment and not pages[dest].find(id=unquote(url.fragment)):
                 problem(f"missing anchor {source}")
+    feed = json.loads((root / "updates.json").read_text(encoding="utf-8"))["locales"]
     for suffix in (".html", ".en.html"):
+        lang = "en" if suffix == ".en.html" else "zh"
+        check_archive(pages[meeting / f"news/index{suffix}"], feed[lang], lang, errors)
         for path in (root / f"index{suffix}", meeting / f"individual/sensing{suffix}"):
             viewer = pages[path].select_one("[data-go2-viewer]")
             if not viewer or viewer.get("data-assembly", "original").split("/")[-1] != active:
@@ -58,7 +87,7 @@ def check(root):
         for data in records["news"]:
             for topic in data.get("topics", []):
                 section = pages[meeting / f"individual/{topic}{suffix}"].select_one("#progress")
-                title = data["en" if suffix == ".en.html" else "zh"]["title"]
+                title = data[lang]["title"]
                 if not section or title not in section.get_text():
                     errors.append(f"{topic} missing {title}")
     if errors:

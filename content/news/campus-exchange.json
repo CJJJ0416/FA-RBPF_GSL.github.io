@@ -2,7 +2,7 @@
   "slug": "campus-exchange",
   "date": "2026-11-26",
   "order": 5,
-  "category": "exchange",
+  "category": "outreach",
   "zh": {
     "title": "安全应急救援机器人大赛进校园交流",
     "link": "../research/campus-exchange.html",
@@ -13,7 +13,7 @@
     "title": "Emergency rescue robotics on campus",
     "link": "../research/campus-exchange.en.html",
     "summary": "Activities from the visit and questions for pilot validation and handover.",
-    "label": "Exchange"
+    "label": "Academic exchange"
   },
   "topics": [
     "sensing"

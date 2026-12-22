@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7ff">
-  <meta name="description" content="按关键词和类别查找项目动态、组会、PQA、项目进展和调研记录。">
+  <meta name="description" content="按类别、研究方向或关键词查找项目进展、调研与交流、组会与考核。">
   <title>项目动态 · RBM</title>
   <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../static/css/team.css">
-  <script defer src="../../../static/js/team.js"></script>
+  <link rel="stylesheet" href="../../../static/css/team.css?v=categories-1">
+  <script defer src="../../../static/js/team.js?v=categories-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -19,25 +19,48 @@
   </div></header>
   <main id="main" tabindex="-1">
 
-<header class="wrap page-heading"><h1>项目动态</h1><p class="lead">查看组会安排、研究进展和调研活动。点击一条记录进入详情。</p></header>
+<header class="wrap page-heading"><h1>项目动态</h1><p class="lead">按类别或关键词查看项目进展、调研与交流、组会与考核。</p></header>
 <section aria-label="项目动态列表" class="wrap" data-archive="">
 <form class="archive-tools" hidden="">
-<label class="field search">搜索<input name="q" placeholder="例如：Pure3D、答辩或校园交流" type="search"/></label>
-<label class="field">类别<select name="category"><option value="">全部类别</option><option value="major">项目概览</option><option value="individual">研究进展</option><option value="research">调研交流</option><option value="coordination">组会与 PQA</option></select></label>
+<label class="field search">搜索<input name="q" placeholder="例如：Go2、仿真实验或校园交流" type="search"/></label>
+<label class="field">类别<select name="category"><option value="">全部类别</option><option value="progress">项目进展</option><option value="outreach">调研与交流</option><option value="coordination">组会与考核</option></select></label>
 <button class="button" type="reset">清除筛选</button>
 </form>
-<p aria-live="polite" class="result-count" data-results="">6 条记录</p>
+<div class="archive-summary">
+    <div class="archive-kinds" role="group" aria-label="动态类型" hidden></div>
+    <p class="result-count" aria-live="polite" data-results>7 条记录</p>
+  </div>
 <p class="empty" data-empty="" hidden="">没有符合条件的记录。可以换一个关键词或清除筛选。</p>
 <div class="archive-list">
-    <article class="news-row" data-category="individual">
-      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><span>研究进展</span></div>
+    <article class="news-row" data-topics="vision sensing digital-twin" data-category="outreach" data-kind="field">
+      <div class="record-meta"><time datetime="2026-12-22">2026-12-22</time><div class="record-labels"><span>调研与交流</span> <small>实地调研</small></div></div>
+      <div><h2><a href="../research/shenzhen-field-trip-2026-12-16.md">本组走访璇玑动力，调研四足机器人巡检</a></h2><p>璇玑动力展示了四足机器人在工业园区的巡检案例。画面里一排相似的阀门，给了我们记录气体采样位置的新思路。</p></div>
+    </article>
+    <article class="news-row" data-topics="navigation" data-category="progress" data-kind="simulation">
+      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><div class="record-labels"><span>项目进展</span> <small>仿真实验</small></div></div>
       <div><h2><a href="quadruped-navigation-2026-12-14.html">四足导航迎来新进展！本组复杂地形仿真测试取得可喜成果</a></h2><p>平地横沟、横沟楼梯、圆柱阵和户外侵蚀地形均有到达记录。楼梯路线 9 次试验全部到达。</p></div>
     </article>
-    <article class="news-row" data-category="individual">
-      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><span>研究进展</span></div>
-      <div><h2><a href="../individual/sensing.html#go2-mid360">Go2 与 MID-360 装配模型上线</a></h2><p>在网页中旋转和缩放整机，查看 C150 V2 雷达架近景，并切换显示保护架。</p></div>
+    <article class="news-row" data-topics="sensing navigation" data-category="progress" data-kind="model">
+      <div class="record-meta"><time datetime="2026-12-14">2026-12-14</time><div class="record-labels"><span>项目进展</span> <small>三维模型</small></div></div>
+      <div><h2><a href="../individual/sensing.html#go2-mid360">Go2 与 MID-360 装配模型上线</a></h2><p>旋转 Go2 整机，近看前腿上方的四孔底座、C150 V2 立架和前倾 45° 的 MID-360。</p></div>
     </article>
-    <article class="news-row" data-category="coordination"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>组会安排</span></div><div><h2><a href="meeting.html">PS 调整后的首次正式组会</a></h2><p>核对导师对应、联调负责人和两个 PQA 候选时段。</p></div></article><article class="news-row" data-category="coordination"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>PQA</span></div><div><h2><a href="pqa.html">PQA 提交与答辩准备</a></h2><p>官方日程、Proposal 与查重材料，以及两场英文考核的准备重点。</p></div></article><article class="news-row" data-category="major"><div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><span>项目概览</span></div><div><h2><a href="../major/index.html">首期巡检与证据交接</a></h2><p>试点范围、五个模块的联调顺序和首轮验证指标。</p></div></article><article class="news-row" data-category="research"><div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><span>调研交流</span></div><div><h2><a href="../research/campus-exchange.html">安全应急救援机器人大赛进校园交流</a></h2><p>活动现场记录，以及团队可验证的试点和交接问题。</p></div></article></div>
+    <article class="news-row" data-topics="" data-category="coordination" data-kind="meeting">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>组会与考核</span> <small>组会安排</small></div></div>
+      <div><h2><a href="meeting.html">PS 调整后的首次正式组会</a></h2><p>核对导师对应、联调负责人和两个 PQA 候选时段。</p></div>
+    </article>
+    <article class="news-row" data-topics="" data-category="coordination" data-kind="pqa">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>组会与考核</span> <small>PQA</small></div></div>
+      <div><h2><a href="pqa.html">PQA 提交与答辩准备</a></h2><p>官方日程、Proposal 与查重材料，以及两场英文考核的准备重点。</p></div>
+    </article>
+    <article class="news-row" data-topics="vision adaptive-sampling navigation sensing digital-twin" data-category="progress" data-kind="milestone">
+      <div class="record-meta"><time datetime="2026-11-30">2026-11-30</time><div class="record-labels"><span>项目进展</span> <small>项目里程碑</small></div></div>
+      <div><h2><a href="../major/index.html">首期巡检与证据交接</a></h2><p>试点范围、五个模块的联调顺序和首轮验证指标。</p></div>
+    </article>
+    <article class="news-row" data-topics="sensing" data-category="outreach" data-kind="exchange">
+      <div class="record-meta"><time datetime="2026-11-26">2026-11-26</time><div class="record-labels"><span>调研与交流</span> <small>学术交流</small></div></div>
+      <div><h2><a href="../research/campus-exchange.html">安全应急救援机器人大赛进校园交流</a></h2><p>活动现场记录，以及团队可验证的试点和交接问题。</p></div>
+    </article>
+  </div>
 </section>
 
   </main>
