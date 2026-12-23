@@ -8,9 +8,9 @@
 <title>校园实验室巡检 · 项目概览 · RBM</title>
 <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../static/css/team.css">
-<link rel="stylesheet" href="overview.css?v=66c668f464">
+<link rel="stylesheet" href="overview.css?v=632bd4a9f2">
 <script defer src="../../../static/js/team.js"></script>
-<script defer src="overview.js?v=7340424141"></script>
+<script defer src="overview.js?v=fc83df8fda"></script>
 <script defer src="centers.js"></script>
 </head>
 <body>
@@ -162,7 +162,7 @@
   <h3>机载气体检测</h3>
   <p>学校的<a href="https://instrumentsharelab.hkust-gz.edu.cn/Equipment/Show?id=2d5a6e29-4597-472c-a49a-20ba41bd887d">电催化反应系统</a>设有多种气体入口。以这类实验室为例，机器狗沿走廊巡检，在 A 室门外的 P2 点测到气体读数异常。</p>
   <div class="layer-box">
-<div class="gas-tools">    <fieldset class="layers" hidden>
+    <fieldset class="layers" hidden>
       <legend class="sr-only">机载气体检测 · 切换模拟情形</legend>
       <label>
         <input name="gas" type="radio" value="route">
@@ -173,8 +173,6 @@
         <span>异常采样点</span>
       </label>
     </fieldset>
-      <a class="far-link" href="#far">如何定位泄漏源？ <span aria-hidden="true">↓</span></a>
-    </div>
     <div class="variants" aria-live="polite" aria-atomic="true">
       <div class="variant" data-view="route" hidden>
         <figure>
@@ -190,7 +188,7 @@
       </div>
     </div>
   </div>
-  <p>机器狗先上报 P2 的异常读数。气体会随气流扩散，仅凭这一次采样还无法判断泄漏发生在哪间实验室。我们计划在受控试验中用 FAR 选择后续采样点，根据新读数逐步缩小气源范围。</p>
+  <p>P2 是机器狗测到异常的位置。气体可能随气流沿走廊扩散，单凭这次读数还无法确定泄漏源。</p>
 </section>
     <section class="event" id="alert" data-case="alert">
   <h3>上报与报警</h3>
@@ -254,134 +252,14 @@
       <div><dt>无效样本</dt><dd>P2 缺少有效读数，无法判断当地是否发生泄漏。已有警报保持不变。</dd></div>
     </dl>
   </div>
-  <p>报警无需等待气源定位或图像复核。值班人员收到警报后，可以查看采样点、原始读数和附近的门牌图像。</p>
+  <p>系统报警无需等待气源定位。值班人员打开警报后，可以在楼层图上找到 P2，核对 09:10 的原始读数、传感器状态和附近的门牌图像。</p>
 </section>
     <aside class="safety" id="field-practice">
       <h3>试验范围</h3>
       <p>示例演示项目巡检系统的报警流程，尚未接入学校报警系统。实际警情按校方现行流程上报和处置。试验不安排机器狗进入疑似危险区域。</p>
       <p class="source"><a href="https://lhsd.hkust-gz.edu.cn/events/%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%BC%82%E5%B8%B8%E6%8A%A5%E8%AD%A6%E6%8A%A5%E5%91%8A%E6%B5%81%E7%A8%8B%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E6%8C%87%E5%8D%97%E5%8F%91%E5%B8%83/">学校实验室异常报警报告指南发布说明</a></p>
     </aside>
-<section class="event far" id="far" data-case="far">
-  <h3>从异常采样点到气源定位</h3>
-  <p>P2 在 A 室门外。气体可能从门内飘出，也可能沿走廊扩散过来。读数达到报警条件时，巡检系统先通知值班人员。后续采样可以帮助判断气体从哪里来。</p>
-  <p class="source">以下用同一条校园巡检路线演示 FAR 方法。场景、读数和选点参数均为模拟，假设室内气流较弱，只有一个固定气源。</p>
-  <fieldset class="layers" hidden>
-    <legend class="sr-only">查看 FAR 定位步骤</legend>
-    <label>
-      <input name="far" type="radio" value="full" aria-controls="far-full" checked>
-      <span>探索与初始化</span>
-    </label>
-    <label>
-      <input name="far" type="radio" value="plan" aria-controls="far-plan">
-      <span>选择采样点</span>
-    </label>
-    <label>
-      <input name="far" type="radio" value="result" aria-controls="far-result">
-      <span>更新与判定</span>
-    </label>
-  </fieldset>
-  <div class="far-step" id="far-full" data-view="full">
-    <h4>从 P2 的异常读数出发</h4>
-  <figure data-floor="full">
-    <img width="720" height="400" src="figures/far-full-zh.svg" alt="机器狗从 P1 到达 A 室门外的 P2。走廊里有多处可能的气源位置，主要分布在 P2 附近。A 室和 B 室均未采样。" decoding="sync">
-    <figcaption>橙色点标出机器狗在 09:10 采样的位置。绿色圆点代表可能的气源位置，两个房间内均未采样。</figcaption>
-  </figure>    <p>机器狗从 P1 走到 P2，沿途把已知通道与未知区域的交界处记为锚点。前沿锚点树探索算法（FATE）把每段路上新发现的可通行区域保存在探索树中。</p>
-    <p>当一段时间内的读数波动表明机器狗接触到气体羽流时，FAR 从检测节点沿探索树向上回溯。它在这些节点对应的区域中抽取可能的气源位置，用粒子表示。树上越靠近检测节点的区域，每个网格被抽中的机会越大。</p>
-  </div>
-  <div class="far-step" id="far-plan" data-view="plan">
-    <h4>回到 P1，还是继续往前走？</h4>
-    <div class="far-routes" role="status" aria-atomic="true">
-        <figure data-floor="plan-p1" data-pick="P1" hidden>
-    <img width="720" height="400" src="figures/far-plan-p1-zh.svg" alt="机器狗从 P2 向左返回 P1。绿色方块标出下一采样点 P1。" decoding="sync">
-    <figcaption>选中 P1。机器狗沿原路返回，再测一次 P1 的读数。</figcaption>
-  </figure>
-        <figure data-floor="plan-p3" data-pick="P3">
-    <img width="720" height="400" src="figures/far-plan-p3-zh.svg" alt="机器狗从 A 室门外的 P2 沿走廊走到 P3。绿色方块标出下一采样点 P3。" decoding="sync">
-    <figcaption>选中 P3。机器狗沿走廊向前，在两间实验室之间采样。</figcaption>
-  </figure>
-        <figure data-floor="plan-p4" data-pick="P4" hidden>
-    <img width="720" height="400" src="figures/far-plan-p4-zh.svg" alt="机器狗从 P2 向 B 室方向移动，先在绿色方块 P3 采样。P3 至 P4 是待定路段。" decoding="sync">
-    <figcaption>选中 P4。机器狗先在 P3 采样，再决定是否走完虚线所示的路段。</figcaption>
-  </figure>
-    </div>
-    <div class="far-planning">
-      <div>
-        <div class="far-control" hidden>
-          <div class="far-control-row">
-            <label for="far-cost">路程权重 <strong data-far-percent>50%</strong></label>
-            <button type="button" data-far-reset>恢复默认值</button>
-          </div>
-          <input id="far-cost" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%" aria-describedby="far-ends">
-          <div id="far-ends"><span>优先信息增益</span><span>优先短路程</span></div>
-        </div>
-        <p class="source" data-far-hint hidden>表中使用假设值，路程以 P2 到 P1 的距离为 1。拖动滑块可查看选择如何变化。</p>
-      </div>
-      <table class="far-table" aria-label="回到 P1，还是继续往前走？">
-        <thead><tr><th scope="col">候选点</th><th scope="col">信息增益</th><th scope="col">相对路程</th><th scope="col">得分</th></tr></thead>
-        <tbody>
-          <tr data-point="P1" data-ei="0.2" data-distance="1.0" data-next="P1">
-            <th scope="row">P1</th>
-            <td>0.20</td><td>1.00</td><td data-score>0.509</td>
-          </tr>
-          <tr data-point="P3" data-ei="0.48" data-distance="2.08" data-next="P3" aria-current="true">
-            <th scope="row">P3</th>
-            <td>0.48</td><td>2.08</td><td data-score>0.573</td>
-          </tr>
-          <tr data-point="P4" data-ei="0.6" data-distance="3.18" data-next="P3">
-            <th scope="row">P4</th>
-            <td>0.60</td><td>3.18</td><td data-score>0.500</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-<p>回到 P1 可以复测刚走过的路段，往 P3、P4 走则能获得新的读数。FAR 会权衡路程和预期信息增益，也就是下一次采样能在多大程度上区分不同的气源假设。</p>    <p>路程权重为 50% 时，P3 得分最高。若选中更远的 P4，机器狗也会先在沿途的 P3 采样，再根据新读数决定是否继续。</p>
-  </div>
-  <div class="far-step" id="far-result" data-view="result">
-    <h4>新读数能确定泄漏源吗？</h4>
-      <figure data-floor="result-p1" data-check="P1" hidden>
-    <img width="720" height="400" src="figures/far-result-p1-zh.svg" alt="机器狗在 P1 采样后，橙色虚线框标出 P2 附近的待复查路段。两个房间内均未采样。" decoding="sync">
-    <figcaption>假设 P1 的读数低于 P2。走廊中 P2 附近仍需复查，仅凭两处读数还无法确定气体来自哪间实验室。</figcaption>
-  </figure>
-      <figure data-floor="result-p3" data-check="P3">
-    <img width="720" height="400" src="figures/far-result-p3-zh.svg" alt="机器狗在 P3 采样后，橙色虚线框标出 P2 附近的待复查路段。两个房间内均未采样。" decoding="sync">
-    <figcaption>假设 P3 的读数低于 P2。走廊中 P2 附近仍需复查，仅凭两处读数还无法确定气体来自哪间实验室。</figcaption>
-  </figure>
-    <p>FAR 将新读数与每个粒子的预测值比较。越能解释读数的假设，权重越高。算法同时修正气源强度，再用粒子位置的加权平均值估计气源位置。</p>
-    <p>只有当粒子连续多次聚集到足够小的范围，FAR 才报告气源位置。若任务结束时仍未满足条件，系统保留 P2 的异常记录，并将气源位置标为待确认。</p>
-    <details class="far-method">
-      <summary>论文中的室内试验</summary>
-      <p>论文中的 10 次室内试验使用 BME680 记录乙醇源的相对响应。FAR 在 9 次试验中报告了位置，均距标称气源不超过 0.5 米。试验 1 的最终估计误差为 0.37 米，但未满足报告条件。试验 2 报告了位置，误差为 0.08 米。</p>
-      <p class="source">气源摆放的不确定度约为 0.3 米，校园机器狗的定位精度仍待验证。</p>
-    </details>
-  </div>
-  <details class="far-method">
-    <summary>查看 FAR 的计算方法</summary>
-    <h4>探索与羽流检测</h4>
-    <p>前沿锚点树探索（FATE）优先沿新分支深入探索，回溯时用最小生成树安排剩余锚点。FAR 用近期读数的中位数绝对偏差（MAD）度量波动。式（13）决定何时开始定位，校园系统的报警条件单独设置。</p>
-    <div class="far-math">
-    <span>s = 1.4826 MAD(W)</span><span>log max(s², ε) ≥ τ<sub>low</sub></span>
-</div>
-    <h4>从探索记录生成初始粒子</h4>
-    <p>检测节点取自上一段行程中记录新增可通行网格的节点。若没有新增网格，则使用到达锚点所属的节点。沿父链向上走 h 步，区域内每格的抽样权重为 γ 的 h² 次方。式（14–15）对所有可通行网格的权重归一化。</p>
-    <div class="far-math">
-    <span>u(c) = γ<sup>h²</sup></span><span>p₀(c) = u(c) / ∑<sub>c′</sub> u(c′)</span>
-</div>
-    <h4>滚动选点</h4>
-    <p>Rolling RRT-Infotaxis 只为搜索半径内、路径足够长的可达叶节点评分。它先用直线距离近似预测读数，暂时忽略墙体和强度方差，按模拟读数更新权重。式（16）用 K 次模拟采样中粒子权重的熵 S 的平均降幅表示信息增益 EI。式（17）用路程权重平衡信息增益和路径长度 ℓ，两者分别按候选集中的最大值归一化。</p>
-    <div class="far-math">
-    <span>EI(v) = S − (1/K) ∑<sub>m</sub> S<sup>(m)</sup>(v)</span>
-    <span>g(v) = (1 − λ<sub>d</sub>) EI(v) / EI<sub>max</sub> + λ<sub>d</sub> (1 − ℓ<sub>v</sub> / ℓ<sub>max</sub>)</span>
-</div>
-    <h4>实测读数与停止条件</h4>
-    <p>每个粒子包含气源位置 θ 和扩散尺度 σ。在弱气流模型中，预测读数 μ 随距离增大而衰减，Q 表示有效气源强度。处理实测读数时，Rao–Blackwell 化粒子滤波器（RBPF）按可通行区域内绕过障碍的最短路径计算距离 d，把气源强度的不确定性计入似然，并用标量卡尔曼滤波更新条件强度。有效粒子数低于总数的 40% 时重采样。式（18）用粒子位置相对估计中心的加权均方根距离除以平均扩散尺度。比值在规定的连续检查次数内均不超过阈值才报告位置。</p>
-    <div class="far-math">
-    <span>μ = Q exp(−d² / (2σ²))</span>
-    <span>θ̂ = ∑<sub>i</sub> w<sub>i</sub> θ<sub>i</sub></span>
-    <span>R<sub>n</sub> = ρ<sub>rms</sub> / σ̂ ≤ τ<sub>R</sub> （连续 n<sub>R</sub> 次检查）</span>
-</div>
-  </details>
-  <p class="source far-source"><cite lang="en">FAR: Frontier-Anchored Rao–Blackwellized Particle Filtering for Indoor Gas Source Localization</cite> 方法依据见第 III 节和算法 1。室内试验见第 V 节。</p>
-</section>  </section>
+  </section>
   <section class="chapter" id="system">
     <h2>巡检与交接</h2>
     <section id="workflow">
@@ -399,8 +277,8 @@
     <section id="prototype">
       <h3>现有基础与待验证能力</h3>
       <dl class="definition">
-        <div><dt>现有原型</dt><dd>Unitree Go2 EDU 搭载 Livox MID-360 和 Jetson Orin NX。ESP32 记录 BME680 的相对气体响应。该读数无法识别具体气体或判断危险浓度。<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf#page=51">厂商手册第 8.2 节</a>说明该器件不适用于安全关键系统。</dd></div>
-        <div><dt>已有试验</dt><dd>轮式平台上的乙醇试验用于研究移动采样和气源定位。<a href="../news/quadruped-navigation-2026-12-14.html">四足导航仿真</a>用于评估机器狗在复杂地形上的通行能力。</dd></div>
+        <div><dt>巡检平台</dt><dd>Unitree Go2 EDU 机器狗搭载 Livox MID-360 激光雷达和 Jetson Orin NX。</dd></div>
+        <div><dt>导航仿真</dt><dd>在<a href="../news/quadruped-navigation-2026-12-14.html">四足导航仿真</a>中，机器狗沿指定路线绕过横沟、登上楼梯、穿过圆柱阵。</dd></div>
         <div><dt>后续验证</dt><dd>先用模拟读数验证机载检测、上报和系统报警流程，再在获批的安全环境中测试样机。专用传感器选型、标定和报警规则仍待确认。</dd></div>
       </dl>
     </section>
@@ -444,7 +322,6 @@
   <a class="sub" href="#centers">实验中心</a>
   <a class="sub" href="#gas">机载气体检测</a>
   <a class="sub" href="#alert">上报与报警</a>
-  <a class="sub" href="#far">气源定位</a>
   <a href="#system">巡检与交接</a>
   <a href="#evaluation">验证与验收</a>
 </nav>

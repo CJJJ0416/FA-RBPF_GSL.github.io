@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, urljoin, unquote
 
 from bs4 import BeautifulSoup
 
-from build_site import CATEGORIES, ROOT, read_records
+from build_site import CATEGORIES, RETIRED_STATIC, ROOT, read_records
 
 
 def check_archive(page, feed, lang, errors):
@@ -47,8 +47,15 @@ def check(root):
     records = read_records()
     active = json.loads((ROOT / "content/models/go2.json").read_text())["active"]
     errors = []
+    for item in sorted(RETIRED_STATIC):
+        if (root / "static" / item).exists():
+            errors.append(f"retired asset in public build: {item}")
     if (root / "admin").exists():
         errors.append("the public build must not include the editor")
+    figures = {p.name for p in (meeting / "major/figures").glob("*.svg")}
+    expected = {f"gas-{mode}-{lang}.svg" for mode in ("route", "full") for lang in ("zh", "en")}
+    if figures != expected:
+        errors.append("check the campus route and sampling illustrations")
     for path, page in pages.items():
 
         def problem(text):
@@ -96,23 +103,14 @@ def check(root):
             errors.append("Laboratory center links differ between languages")
         if re.search(r"火情|火警|烟雾|\b(?:fire|smoke|G1|F1)\b", overview.get_text(" "), re.I):
             errors.append(f"{lang}: the campus example must start with the robot's gas sensor")
-        for event, views in (
-            ("gas", {"route", "full"}), ("alert", {"full", "normal", "invalid"}),
-            ("far", {"full", "plan", "result"}),
-        ):
+        if {node["data-case"] for node in overview.select("[data-case]")} != {"gas", "alert"}:
+            errors.append(f"{lang}: the campus replay should cover only sampling and alerts")
+        if re.search(r"\b(?:FAR|FATE|RBPF|BME680|ethanol)\b|论文|乙醇|粒子滤波", overview.get_text(" "), re.I):
+            errors.append(f"{lang}: remove manuscript material from the campus overview")
+        for event, views in (("gas", {"route", "full"}), ("alert", {"full", "normal", "invalid"})):
             found = {v["data-view"] for v in overview.select(f"#{event} [data-view]")}
             if found != views:
                 errors.append(f"{lang}: check {event} replay views")
-        if not any("FAR" in e.get_text() for e in overview.select("#gas p")) or not overview.select_one("#far .far-source cite"):
-            errors.append(f"{lang}: check the FAR explanation and paper attribution")
-        winner = overview.select_one("#far [data-point][aria-current]")
-        candidates = {row["data-point"] for row in overview.select("#far [data-point]")}
-        if not winner or winner["data-point"] != "P3" or candidates != {"P1", "P3", "P4"}:
-            errors.append(f"{lang}: check the campus stops and scoring example")
-        modes = ("full", "plan-p1", "plan-p3", "plan-p4", "result-p1", "result-p3")
-        floors = {img.get("src") for img in overview.select("#far [data-floor] img")}
-        if floors != {f"figures/far-{mode}-{lang}.svg" for mode in modes} or not overview.select_one('#gas a[href="#far"]'):
-            errors.append(f"{lang}: check campus floor plans and the link to FAR")
         notice = overview.select_one("#alert [data-view=full] .duty")
         if not notice or not all(k in notice.get_text() for k in ("P2", "09:10")):
             errors.append(f"{lang}: check the gas alert location and sampling time")

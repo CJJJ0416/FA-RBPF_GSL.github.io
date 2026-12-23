@@ -45,6 +45,22 @@ ALLOWED_ATTRS = set(
 )
 
 
+# The old landing page bundled manuscript figures and text even after it
+# stopped linking to them. Do not publish those files as static downloads.
+RETIRED_STATIC = frozenset({
+    "docs/proposal-outline-en.md",
+    "docs/proposal-outline-zh.md",
+    "images/research/gas-hardware.jpg",
+    "images/research/gas-simulation.png",
+    "js/site.js",
+})
+
+
+def skip_retired_assets(directory, names):
+    folder = Path(directory).relative_to(ROOT / "static")
+    return {name for name in names if (folder / name).as_posix() in RETIRED_STATIC}
+
+
 def soup(markup):
     return BeautifulSoup(markup, "html5lib")
 
@@ -739,7 +755,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "index.en.html", ".nojekyll"):
         shutil.copy2(ROOT / name, output / name)
-    shutil.copytree(ROOT / "static", output / "static")
+    shutil.copytree(ROOT / "static", output / "static", ignore=skip_retired_assets)
     shutil.copytree(ROOT / MEETING, output / MEETING)
     config = source_record("content/models/go2.json")["data"]
     if args.local_studio or args.local_cms:
