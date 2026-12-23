@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-<title id="title">危险气体泄漏预警 / 模拟</title><desc id="desc">虚构楼层的走廊路线依次通过 P1 至 P4。西区探测器 G1 与 A 室门外的采样点 P2 分开标注，虚线覆盖门口和相邻走廊，室内未观测区域以斜线标出。</desc>
+<title id="title">机载气体检测 / 异常采样点</title><desc id="desc">机器狗由 P1 走到 A 室门外的 P2，在 09:10 测得异常。虚线标出未走过的路线。室内未采样。</desc>
 <defs>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(38)">
 <rect width="11" height="11" fill="#f1f4f7"/><path d="M0 0V11" stroke="#aebed0" stroke-width="2.6"/></pattern>
@@ -7,18 +7,15 @@
 <g id="bench" stroke="#92a8bb" stroke-width="1.6"><rect width="86" height="23" rx="2" fill="#e6edf5"/>
 <path d="M 22 0 V23 M64 0V23" stroke="#a7b7c9"/><rect x="72" y="5" width="8" height="12" fill="#f5f8fc" stroke="#a7b7c9" rx="1.5"/></g>
 <g id="point"><circle r="7.8" fill="white" stroke="#175bd8" stroke-width="4"/></g>
-<g id="probe"><path d="M0 -13L13 0L0 13L-13 0Z" fill="#b82635" stroke="white" stroke-width="2"/><circle r="3" fill="#fff"/></g>
 <g id="move"><path d="M-6 -5 L3 0L-6 5" fill="none" stroke="#175bd8" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.2"/></g>
 </defs>
 <style>text{font-family:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif; font-variant-numeric:tabular-nums}.mapword{font-size:18px}@media(max-width:470px){.mapword{font-size:20px}}</style>
 <rect width="720" height="400" fill="#f9fbfe"/>
-<text x="22" y="32" fill="#19344e" font-size="19" font-weight="680" text-anchor="start" class="">模拟  /  演示楼二层</text>
-<text x="698" y="32" fill="#b82635" font-size="19" font-weight="700" text-anchor="end" class="">09:12   西区报警</text>
-<path fill="#fff" d="M22 52H698V326H22Z"/>
+<text x="22" y="32" fill="#19344e" font-size="19" font-weight="690" text-anchor="start" class="">模拟  /  演示楼二层</text>
+<text x="698" y="32" fill="#9c4907" font-size="19" font-weight="700" text-anchor="end" class="">采样时间 09:10</text>
+<path fill="#eef5fe" d="M22 52H698V326H22Z"/>
 <path fill="url(#grid)" d="M22 52H698V326H22Z"/>
-<path fill="#edf4fd" d="M22 217H698V325H22Z"/>
-<rect x="25" y="55" width="332" height="268" fill="#fce2dd" fill-opacity=".33"/>
-<path fill="url(#hatch)" d="M25 55H695V110H25Z"/>
+<path fill="url(#hatch)" d="M24 54H696V215H24Z"/>
 <use href="#bench" transform="translate(45 67) "/>
 <use href="#bench" transform="translate(241 67) "/>
 <path d="M37,133 h24 v54 h-24z M321 133h24v54h-24z" stroke="#b5c3d6" fill="#e4ebf3" stroke-width="1.5"/>
@@ -27,40 +24,30 @@
 <use href="#bench" transform="translate(579 67) "/>
 <path d="M375,133 h24 v54 h-24z M659 133h24v54h-24z" stroke="#b5c3d6" fill="#e4ebf3" stroke-width="1.5"/>
         <path d="M375 159h24 M659 159h24" stroke="#a7b7ca" stroke-width="1.4"/>
-<text x="189" y="145" fill="#19344e" font-size="25" font-weight="760" text-anchor="middle" class="">A 室</text>
-<text x="526" y="143" fill="#19344e" font-size="25" font-weight="760" text-anchor="middle" class="">B 室</text>
-<path d="M157 212 Q184 188 221 212 Q271 223 268 247 Q265 283 220 287 L162 287 Q106 277 113 246 Q117 222 157 212Z" fill="#ffc45b" fill-opacity=".38" stroke="#9c4907" stroke-width="2.7" stroke-dasharray="8 5"/>
+<rect x="129" y="107" width="120" height="43" rx="4" fill="#f9fbfe"/>
+<text x="189" y="137" fill="#19344e" font-size="25" font-weight="760" text-anchor="middle" class="">A 室</text>
+<rect x="466" y="107" width="120" height="43" rx="4" fill="#f9fbfe"/>
+<text x="526" y="137" fill="#19344e" font-size="25" font-weight="760" text-anchor="middle" class="">B 室</text>
 <path d="M22 52H698V326H22Z M360 52V216 M22 216H156 M222 216H493 M559 216H698" fill="none" stroke="#34516d" stroke-linejoin="round" stroke-width="5"/>
-<path d="M360 220V224 M360 252V324" stroke="#9aaec3" stroke-width="1.8" stroke-dasharray="5 6"/>
 <path d="M156 215v-53" fill="none" stroke="#6e879e" stroke-width="3.1"/><path d="M156 162q55 3 65 52" fill="none" stroke="#94a6b7" stroke-dasharray="4 4" stroke-width="1.6"/>
 <path d="M493 215v-53" fill="none" stroke="#6e879e" stroke-width="3.1"/><path d="M493 162q55 3 65 52" fill="none" stroke="#94a6b7" stroke-dasharray="4 4" stroke-width="1.6"/>
-<path d="M78 52h65" stroke="#91b6d9" stroke-width="5"/>
-<path d="M237 52h65" stroke="#91b6d9" stroke-width="5"/>
-<path d="M416 52h65" stroke="#91b6d9" stroke-width="5"/>
-<path d="M575 52h65" stroke="#91b6d9" stroke-width="5"/>
-<use href="#probe" transform="translate(89 193) "/>
-<text x="89" y="171" fill="#b82635" font-size="20" font-weight="740" text-anchor="middle" class="">G1</text>
-<path d="M48 267H661" stroke="#175bd8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M653 259L665 267L653 275" stroke="#175bd8" stroke-width="4" fill="none" stroke-linejoin="round"/>
-<use href="#move" transform="translate(145 267) "/>
-<use href="#move" transform="translate(302 267) "/>
-<use href="#move" transform="translate(456 267) "/>
-<use href="#move" transform="translate(636 267) "/>
-<use href="#point" transform="translate(83 267) "/>
-<text x="83" y="308" fill="#50637a" font-size="20" font-weight="550" text-anchor="middle" class="">P1</text>
-<circle cx="189" cy="267" r="18" fill="#d9e8ff" stroke="#7cafff" stroke-width="2"/><circle cx="189" cy="267" r="10" fill="#175bd8" stroke="white" stroke-width="2.1"/>
-<text x="189" y="308" fill="#175bd8" font-size="20" font-weight="750" text-anchor="middle" class="">P2</text>
-<use href="#point" transform="translate(409 267) "/>
-<text x="409" y="308" fill="#50637a" font-size="20" font-weight="550" text-anchor="middle" class="">P3</text>
-<use href="#point" transform="translate(526 267) "/>
-<text x="526" y="308" fill="#50637a" font-size="20" font-weight="550" text-anchor="middle" class="">P4</text>
-<text x="362" y="246" fill="#50637a" font-size="18" font-weight="600" text-anchor="middle" class="">走廊</text>
-<path d="M26 366h35" stroke="#175bd8" stroke-width="3.6"/>
-<use href="#point" transform="translate(44 366) "/>
-<text x="71" y="373" fill="#19344e" font-size="18" font-weight="560" text-anchor="start" class="mapword">巡检路线</text>
-<use href="#probe" transform="translate(201 366) "/>
-<text x="222" y="373" fill="#19344e" font-size="18" font-weight="560" text-anchor="start" class="mapword">报警点</text>
-<rect x="367" y="354" width="34" height="23" rx="5" stroke="#9c4907" stroke-dasharray="6 3" stroke-width="2.5" fill="#ffedc8"/>
-<text x="411" y="373" fill="#19344e" font-size="18" font-weight="560" text-anchor="start" class="mapword">疑似范围</text>
-<rect x="554" y="354" width="34" height="23" rx="2" fill="url(#hatch)" stroke="#7e93aa" stroke-width="1.6"/>
-<text x="600" y="373" fill="#19344e" font-size="18" font-weight="560" text-anchor="start" class="mapword">未覆盖</text>
+<text x="360" y="243" fill="#50637a" font-size="18" font-weight="600" text-anchor="middle" class="">走廊</text>
+<path d="M48 265H664 M653 258L664 265L653 272" stroke="#627e9b" stroke-dasharray="9 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" fill="none"/>
+<path d="M48 265H189" stroke="#175bd8" stroke-linecap="round" stroke-width="4"/>
+<use href="#move" transform="translate(138 265) "/>
+<use href="#point" transform="translate(83 265) "/>
+<text x="83" y="309" fill="#175bd8" font-size="22" font-weight="720" text-anchor="middle" class="">P1</text>
+<circle cx="189" cy="265" r="19" fill="#ffdfac" stroke="#bc5c1e" stroke-width="1.8"/><circle cx="189" cy="265" r="11" fill="#a3420b" stroke="#fff" stroke-width="3"/>
+<text x="189" y="309" fill="#9c4907" font-size="22" font-weight="720" text-anchor="middle" class="">P2</text>
+<circle cx="409" cy="265" r="8" stroke="#627e9b" stroke-width="3" fill="white"/>
+<text x="409" y="309" fill="#50637a" font-size="22" font-weight="720" text-anchor="middle" class="">P3</text>
+<circle cx="526" cy="265" r="8" stroke="#627e9b" stroke-width="3" fill="white"/>
+<text x="526" y="309" fill="#50637a" font-size="22" font-weight="720" text-anchor="middle" class="">P4</text>
+<path d="M22 365H67" stroke="#175bd8" stroke-width="4"/>
+<use href="#point" transform="translate(44 365) "/>
+<text x="79" y="372" fill="#19344e" font-size="18" font-weight="620" text-anchor="start" class="mapword">已巡检</text>
+<circle cx="239" cy="365" r="10" fill="#a3420b" stroke="#fff" stroke-width="2"/>
+<text x="261" y="372" fill="#19344e" font-size="18" font-weight="620" text-anchor="start" class="mapword">异常采样点</text>
+<rect x="518" y="352" width="34" height="24" rx="2" fill="url(#hatch)" stroke="#6883a2" stroke-width="1.5"/>
+<text x="564" y="372" fill="#19344e" font-size="18" font-weight="620" text-anchor="start" class="mapword">未采样</text>
 </svg>

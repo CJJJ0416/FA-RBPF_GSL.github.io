@@ -20,7 +20,7 @@
       {
         "type": "html",
         "label": "如何记录调研结果",
-        "html": "<section id=\"method\"><h2>如何记录调研结果</h2><ol>\n<li>记录具体场景、观察来源和访问条件，标明来自活动分享、项目推演或现场访谈。</li>\n<li>把一个观察转成可核对的假设。比如，接班人员需要设备图像来区分同一位置附近的多个阀件。</li>\n<li>列出会受影响的模块、最小测试和需要留下的证据。把结论带回首期试点与 PQA 需求依据。</li>\n</ol><aside class=\"note\"><p><strong>会上优先确认。</strong> 谁负责核实许可停驻点？谁可以试用记录并指出下一处复查位置？本次确认后再定调研对象和日期。</p></aside>\n<p>团队用模拟楼层图研究实验室气体泄漏预警和火情定位。现场调研还需核实许可停驻点、门牌和设备标识，以及拍摄限制。<a href=\"../major/index.html#route\">查看模拟巡检路线</a></p>\n</section>"
+        "html": "<section id=\"method\"><h2>如何记录调研结果</h2><ol>\n<li>记录具体场景、观察来源和访问条件，标明来自活动分享、项目推演或现场访谈。</li>\n<li>把一个观察转成可核对的假设。比如，接班人员需要设备图像来区分同一位置附近的多个阀件。</li>\n<li>列出会受影响的模块、最小测试和需要留下的证据。把结论带回首期试点与 PQA 需求依据。</li>\n</ol><aside class=\"note\"><p><strong>会上优先确认。</strong> 谁负责核实许可停驻点？谁可以试用记录并指出下一处复查位置？本次确认后再定调研对象和日期。</p></aside>\n<p>团队用模拟楼层图研究机器狗如何采集并上报异常气体读数，以及巡检系统如何报警并标出采样位置。现场调研还需核实许可停驻点、门牌和设备标识，以及拍摄限制。<a href=\"../major/index.html#route\">查看模拟巡检路线</a></p>\n</section>"
       }
     ]
   },
@@ -42,7 +42,7 @@
       {
         "type": "html",
         "label": "How to record findings",
-        "html": "<section id=\"method\"><h2>How to record findings</h2><ol><li>Record the scenario, observation source, and access conditions. Distinguish a public talk, a project walkthrough, and a field interview.</li>\n<li>Turn an observation into a testable hypothesis. For example, images may help staff distinguish several adjacent valves near the same location.</li>\n<li>Identify the affected module, the smallest test, and the evidence it should leave. Use the result to refine the pilot and the PQA rationale.</li></ol><aside class=\"note\"><p><strong>First decisions.</strong> Who confirms permitted stops? Who can use a sample inspection record to select the next check? Confirm the participants and dates after agreeing on the tasks.</p></aside>\n<p>We use a simulated floor plan to study laboratory gas leak warnings and fire localization. Fieldwork will clarify permitted stops, room signs, equipment labels and camera restrictions. <a href=\"../major/index.en.html#route\">View the simulated patrol route</a></p>\n</section>"
+        "html": "<section id=\"method\"><h2>How to record findings</h2><ol><li>Record the scenario, observation source, and access conditions. Distinguish a public talk, a project walkthrough, and a field interview.</li>\n<li>Turn an observation into a testable hypothesis. For example, images may help staff distinguish several adjacent valves near the same location.</li>\n<li>Identify the affected module, the smallest test, and the evidence it should leave. Use the result to refine the pilot and the PQA rationale.</li></ol><aside class=\"note\"><p><strong>First decisions.</strong> Who confirms permitted stops? Who can use a sample inspection record to select the next check? Confirm the participants and dates after agreeing on the tasks.</p></aside>\n<p>We use a simulated floor plan to study how a robot reports abnormal gas readings and how the patrol system alerts staff and maps the sampling point. Fieldwork will clarify permitted stops, room signs, equipment labels and camera restrictions. <a href=\"../major/index.en.html#route\">View the simulated patrol route</a></p>\n</section>"
       }
     ]
   }

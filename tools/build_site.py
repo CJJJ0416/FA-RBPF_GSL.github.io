@@ -522,8 +522,8 @@ def render_collections(records, output):
         page.select_one("h1").string = MENU["individual"][sections.en]
         page.title.string = page.h1.string + " · RBM"
         intro = sections.t(
-            "五个研究方向将巡检路线、气体读数和现场图像汇入同一份记录，帮助值班人员判断疑似泄漏或火情的位置。",
-            "Five research areas bring patrol routes, gas readings and images into one record to help staff locate signs of leaks or fire.",
+            "机器狗沿实验楼走廊巡检并上报气体读数。巡检系统根据读数报警，值班人员可在楼层图上查看采样位置和现场图像。",
+            "The robot reports gas readings during corridor patrols. The system uses these readings to alert staff, who can review sampling locations and images on the floor plan.",
         )
         page.select_one(".lead").string = intro
         page.select_one('meta[name="description"]')["content"] = intro

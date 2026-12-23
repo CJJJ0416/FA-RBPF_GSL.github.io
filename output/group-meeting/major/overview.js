@@ -37,6 +37,8 @@
   }
   for (const section of groups) {
     const controls = section.querySelector('.layers');
+    const fallback = section.querySelector('[data-fallback]');
+    if (fallback) fallback.hidden = true;
     controls.hidden = false;
     controls.addEventListener('change', e => switchLayer(section, e.target.value, true));
   }

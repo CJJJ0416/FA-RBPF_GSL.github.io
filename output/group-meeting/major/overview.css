@@ -44,7 +44,6 @@ a:hover { text-decoration-color: currentColor; }
 .variant figcaption { margin-top:.6rem; font-size:.875rem; line-height:1.62; color:var(--dim); }
 .duty { margin-top:1rem; border-left:3px solid #306de1; background:#f2f7fe; padding:.86rem 1.12rem 1.05rem; }
 .duty .alarm-head { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:1rem; row-gap:.28rem; margin:0 0 .3rem; font-size:.88rem; color:var(--brand); font-weight:620; }
-.duty time { color:var(--ink); font-size:1.025rem; font-weight:750; }
 .alarm-head strong { font-size:1rem; color:var(--ink); }
 .duty p:last-child, .safety p:last-child, .sequence p, .milestones p, .project p { margin:0; }
 .duty p:last-child { color:#223c5c; line-height:1.7; }
@@ -125,7 +124,7 @@ a:hover { text-decoration-color: currentColor; }
   .layers label span { font-size:.82rem; }
   .toc { gap:.22rem .78rem; }
   .duty .alarm-head { font-size:.8rem; column-gap:.5rem; }
-  .duty .alarm-head > strong, .duty time { font-size:.9rem; }
+  .duty .alarm-head > strong { font-size:.9rem; }
 }
 @media (max-width:355px) {
   :lang(en) .layers { justify-content:space-between; column-gap:.3rem; }
@@ -142,6 +141,24 @@ a:hover { text-decoration-color: currentColor; }
   :lang(en) .toc { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
   :lang(en) .toc a { font-size:.83rem; }
   :lang(en) .toc a:last-child { grid-column:1/-1; }
+}
+
+.article .report-flow { list-style:none; margin:1.05rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); counter-reset:step; }
+.article .report-flow li { margin:0; padding:0 1.1rem; line-height:1.62; font-size:.94rem; counter-increment:step; }
+.article .report-flow li + li { border-left:1px solid var(--line); }
+.article .report-flow li:first-child { padding-left:0; }
+.article .report-flow li:last-child { padding-right:0; }
+.article .report-flow strong { display:flex; gap:.5rem; align-items:center; margin-bottom:.38rem; color:var(--ink); font-size:1rem; }
+.article .report-flow strong::before { content:counter(step); color:var(--brand); background:#eaf1ff; width:1.58rem; height:1.58rem; border-radius:50%; text-align:center; font-size:.87rem; font-weight:680; line-height:1.58rem; }
+.event[data-case=alert] [data-view=full] .duty { border-color:#ad4218; background:#fff6ee; }
+.event[data-case=alert] [data-view=full] .alarm-head, .event[data-case=alert] [data-view=full] .alarm-head strong { color:#923512; }
+.article .others { margin:1.8rem 0 .8rem; }
+@media screen and (max-width:735px) {
+  .article .report-flow { grid-template-columns:1fr; gap:.95rem; }
+  .article .report-flow li { padding:0; }
+  .article .report-flow li + li { border-left:0; }
+  .article .report-flow span { display:block; margin-left:2.08rem; }
+  .article .report-flow strong { margin-bottom:.12rem; }
 }
 
 /* Grouped HKUST(GZ) facility directory. The proportions follow a four-photo row. */
@@ -169,7 +186,7 @@ a:hover { text-decoration-color: currentColor; }
   background-size:100% auto;
   background-blend-mode:hard-light;
 }
-.article .chapter > .centers h3 {
+.article .centers h3 {
   padding:5.35cqw 0 3.41cqw;
   margin:0;
   text-align:center;
@@ -283,7 +300,7 @@ a:hover { text-decoration-color: currentColor; }
   .labs-pages button { width:1.65rem; height:2.1rem; }
   .labs-pages button:before { width:.96rem; height:2.5px; }
   .labs-play { width:2.1rem; height:2.1rem; }
-  .article .chapter > .centers h3 { font-size:1.58rem; }
+  .article .centers h3 { font-size:1.58rem; }
 }
 @container (max-width: 635px) {
   .labs-frame:before { background-size:auto 100%; background-position:center; }
@@ -294,7 +311,7 @@ a:hover { text-decoration-color: currentColor; }
   .labs-play { height:2.5rem; width:2.5rem; opacity:1; }
   .labs-play svg { width:18px; height:18px; }
   .labs-controls { padding-bottom:2.75cqw; }
-  .article .chapter > .centers h3 { padding-block:6.1cqw 3.75cqw; font-size:1.5rem; }
+  .article .centers h3 { padding-block:6.1cqw 3.75cqw; font-size:1.5rem; }
 }
 @media (hover:none) {
   .labs-play { opacity:1; }

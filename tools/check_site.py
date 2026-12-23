@@ -1,6 +1,7 @@
 """Verify bilingual routes, shared Go2 placement, and public routes after building."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin, unquote
@@ -93,10 +94,15 @@ def check(root):
             directory = centers
         elif centers != directory:
             errors.append("Laboratory center links differ between languages")
-        for event, views in (("gas", {"alarm", "full"}), ("fire", {"alarm", "full", "smoke"})):
+        if re.search(r"火情|火警|烟雾|\b(?:fire|smoke|G1|F1)\b", overview.get_text(" "), re.I):
+            errors.append(f"{lang}: the campus example must start with the robot's gas sensor")
+        for event, views in (("gas", {"route", "full"}), ("alert", {"full", "normal", "invalid"})):
             found = {v["data-view"] for v in overview.select(f"#{event} [data-view]")}
             if found != views:
                 errors.append(f"{lang}: check {event} replay views")
+        notice = overview.select_one("#alert [data-view=full] .duty")
+        if not notice or not all(k in notice.get_text() for k in ("P2", "09:10")):
+            errors.append(f"{lang}: check the gas alert location and sampling time")
         for path in (root / f"index{suffix}", meeting / f"individual/sensing{suffix}"):
             viewer = pages[path].select_one("[data-go2-viewer]")
             if not viewer or viewer.get("data-assembly", "original").split("/")[-1] != active:

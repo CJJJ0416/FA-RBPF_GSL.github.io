@@ -12,7 +12,7 @@ ROLES = {
     "navigation": ("局部导航", "Local navigation", ("路径规划", "Path planning"), 830, 246),
 }
 
-# Original directed exchanges. The board only labels the current handoffs.
+# The board labels the exchanges for the selected patrol step.
 # Source, destination, type, route, label centre, Chinese and English.
 EXCHANGES = [
     ("sensing", "vision", "data", "M165 246V142", (165, 194), "机载相机图像", "Camera frames"),
@@ -107,6 +107,15 @@ EXCHANGES = [
         "目标及估计结果",
         "Goal and estimate",
     ),
+    (
+        "sensing",
+        "digital-twin",
+        "data",
+        "M265 246Q265 227 293 227H792Q861 227 861 162V142",
+        (554, 227),
+        "上报读数、时间与位置",
+        "Sample report with time and position",
+    ),
 ]
 
 # The final tuple selects the EXCHANGES to illuminate together.
@@ -135,16 +144,16 @@ STEPS = [
     (
         "停稳采样",
         "Take a sample",
-        "机器人停稳后采集气体读数。有效读数用于更新气源估计，采样故障则直接反馈给决策模块。",
-        "Once the robot is steady, valid readings update the source estimate. Sampling faults go directly to the planner.",
-        (8, 9),
+        "机器狗停稳后采集气体读数，连同时间和位置上报巡检系统。有效读数也用于气源估计，采样故障反馈给决策模块。",
+        "The robot steadies itself and reports the gas reading, time and position to the patrol system. Valid readings also inform source estimates. Sampling faults go to the planner.",
+        (8, 9, 12),
     ),
     (
-        "汇总记录",
-        "Link the evidence",
-        "数字孪生把图像、读数和停驻位置标在楼层图上，区分疑似区域与未覆盖区域，供值班人员复查。",
-        "The digital twin maps images, readings and stops. Staff can review areas of concern and gaps in coverage.",
-        (2, 10, 11),
+        "报警与复查",
+        "Alert and review",
+        "读数有效且达到报警条件时，巡检系统通知值班人员。地图标出机器狗的采样位置，供值班人员查看读数和现场图像。",
+        "The system alerts duty staff when a valid reading meets the alarm rule. Staff can use the map to check where the sample was taken and review the reading and images.",
+        (2, 10, 12),
     ),
 ]
 
@@ -200,8 +209,8 @@ def team_diagram(areas, base, suffix, *, english):
     play = t("播放流程", "Play")
     pause = t("暂停播放", "Pause")
     intro = t(
-        "从识别设备到汇总记录，五个课题围绕同一个采样点协作。选择步骤查看信息流向，点击模块了解课题。",
-        "Explore the proposed inspection sequence. Select a step to trace the handoffs or open a module to see its research.",
+        "机器狗把气体读数、时间和位置上报巡检系统。选择步骤查看各课题如何配合。",
+        "The robot reports each gas reading, time and position to the patrol system. Select a step to see how the team works together.",
     )
     return (
         '<figure class="team-diagram">'
