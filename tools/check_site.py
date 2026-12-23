@@ -96,10 +96,20 @@ def check(root):
             errors.append("Laboratory center links differ between languages")
         if re.search(r"火情|火警|烟雾|\b(?:fire|smoke|G1|F1)\b", overview.get_text(" "), re.I):
             errors.append(f"{lang}: the campus example must start with the robot's gas sensor")
-        for event, views in (("gas", {"route", "full"}), ("alert", {"full", "normal", "invalid"})):
+        for event, views in (
+            ("gas", {"route", "full"}), ("alert", {"full", "normal", "invalid"}),
+            ("far", {"full", "plan", "result"}),
+        ):
             found = {v["data-view"] for v in overview.select(f"#{event} [data-view]")}
             if found != views:
                 errors.append(f"{lang}: check {event} replay views")
+        if not any("FAR" in e.get_text() for e in overview.select("#gas p")) or not overview.select_one("#far .far-source cite"):
+            errors.append(f"{lang}: check the FAR explanation and paper attribution")
+        winner = overview.select_one("#far [data-point][aria-current]")
+        if not winner or winner["data-point"] != "V2" or len(overview.select("#far [data-point]")) != 5:
+            errors.append(f"{lang}: check the FAR reference scores and default viewpoint")
+        if not overview.select_one('#gas a[href="#far"]') or len(overview.select("#far .prior-map circle")) != 100:
+            errors.append(f"{lang}: verify the FAR link and initial particles")
         notice = overview.select_one("#alert [data-view=full] .duty")
         if not notice or not all(k in notice.get_text() for k in ("P2", "09:10")):
             errors.append(f"{lang}: check the gas alert location and sampling time")

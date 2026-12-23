@@ -8,9 +8,9 @@
 <title>Campus Laboratory Patrols · Project overview · RBM</title>
 <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../static/css/team.css">
-<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="overview.css?v=1ceb48cba2">
 <script defer src="../../../static/js/team.js"></script>
-<script defer src="overview.js"></script>
+<script defer src="overview.js?v=7404bda9dd"></script>
 <script defer src="centers.js"></script>
 </head>
 <body>
@@ -162,7 +162,7 @@
   <h3>Onboard gas sensing</h3>
   <p>The university’s <a href="https://instrumentsharelab.hkust-gz.edu.cn/Equipment/Show?id=2d5a6e29-4597-472c-a49a-20ba41bd887d">electrocatalytic reaction system</a> has several gas inlets. In a simulated patrol of a similar laboratory corridor, the robot detects an abnormal gas reading at P2 outside Lab A.</p>
   <div class="layer-box">
-    <fieldset class="layers" hidden>
+<div class="gas-tools">    <fieldset class="layers" hidden>
       <legend class="sr-only">Onboard gas sensing · Choose a simulation view</legend>
       <label>
         <input name="gas" type="radio" value="route">
@@ -173,6 +173,8 @@
         <span>Abnormal reading</span>
       </label>
     </fieldset>
+      <a class="far-link" href="#far">How do we locate the leak? <span aria-hidden="true">↓</span></a>
+    </div>
     <div class="variants" aria-live="polite" aria-atomic="true">
       <div class="variant" data-view="route" hidden>
         <figure>
@@ -188,7 +190,7 @@
       </div>
     </div>
   </div>
-  <p>Air currents can carry gas away from a leak. P2 marks where the robot took the sample. The source remains unknown.</p>
+  <p>The robot first reports the abnormal reading at P2. Air currents can carry gas along the corridor, so one reading cannot identify the room where the leak began. In controlled trials, we plan to use FAR to choose subsequent stops and narrow down the source with each new reading.</p>
 </section>
     <section class="event" id="alert" data-case="alert">
   <h3>Reporting and alerts</h3>
@@ -259,7 +261,235 @@
       <p>The example shows a simulated notification from the project’s patrol system. It has no connection to campus alarms. University procedures apply to real incidents. Trials exclude entry into suspected hazardous areas.</p>
       <p class="source"><a href="https://lhsd.hkust-gz.edu.cn/events/%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%BC%82%E5%B8%B8%E6%8A%A5%E8%AD%A6%E6%8A%A5%E5%91%8A%E6%B5%81%E7%A8%8B%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E6%8C%87%E5%8D%97%E5%8F%91%E5%B8%83/">University notice on reporting laboratory alarms</a></p>
     </aside>
-  </section>
+<section class="event far" id="far" data-case="far">
+  <h3>From a gas reading to a source estimate</h3>
+  <p>Gas detected at P2 could have drifted out of Lab A or along the corridor. The patrol system alerts staff as soon as a valid reading meets the alarm criteria. A source estimate can follow later.</p>
+  <p class="source">We plan to test FAR indoors with one fixed source and weak airflow. The maps below illustrate the paper and use a separate layout from the campus example.</p>
+  <fieldset class="layers" hidden>
+    <legend class="sr-only">Explore the steps in FAR</legend>
+    <label>
+      <input name="far" type="radio" value="full" aria-controls="far-full" checked>
+      <span>Explore</span>
+    </label>
+    <label>
+      <input name="far" type="radio" value="plan" aria-controls="far-plan">
+      <span>Choose a stop</span>
+    </label>
+    <label>
+      <input name="far" type="radio" value="result" aria-controls="far-result">
+      <span>Update and report</span>
+    </label>
+  </fieldset>
+  <div class="far-step" id="far-full" data-view="full">
+    <h4>Where could the gas have come from?</h4>
+    <div class="far-prior">
+      <figure>
+        <svg class="prior-map" viewBox="0 0 152 252" role="img" aria-label="Map from Figs. 7 and 8. The robot is in R4 on the right. Of the 100 initial particles, 47 fall in R4, 44 in R1 and 9 in R0.">
+          <rect width="152" height="252" fill="#fff"/>
+          <g transform="translate(0 252) scale(1 -1)">
+            <g shape-rendering="crispEdges">
+              <path d="M0 0h152v1H0zM0 251h152v1H0zM0 1h2v1H0zM0 50h2v2H0zM0 100h2v2H0zM0 150h2v1H0zM90 1h2v1H90zM150 1h2v1H150zM150 100h2v2H150zM150 130h2v1H150zM0 2h1v48H0zM0 52h1v48H0zM0 102h1v48H0zM151 2h1v98H151zM151 102h1v28H151zM91 50h1v2H91zM91 100h1v1H91zM91 171h1v8H91zM91 201h1v6H91zM60 100h1v1H60zM60 121h1v6H60zM91 101h44v1H91zM91 102h40v1H91zM91 103h35v1H91zM91 104h31v1H91zM91 105h27v1H91zM91 106h22v1H91zM91 107h18v1H91zM91 108h14v1H91zM91 109h9v1H91zM91 110h5v1H91zM91 226h5v7H91zM59 127h2v6H59zM91 131h61v23H91zM91 181h61v6H91zM58 133h3v7H58zM57 140h4v7H57zM56 147h5v4H56zM0 151h61v36H0zM0 201h61v39H0zM92 154h60v3H92zM92 187h60v4H92zM93 157h59v2H93zM93 191h59v5H93zM94 159h58v3H94zM94 196h58v5H94zM95 162h57v2H95zM95 201h57v4H95zM96 164h56v3H96zM96 205h56v5H96zM97 167h55v3H97zM97 210h55v5H97zM98 170h54v2H98zM98 215h54v4H98zM99 172h53v3H99zM99 219h53v5H99zM100 175h52v2H100zM100 224h52v5H100zM101 177h51v4H101zM101 229h51v4H101zM91 179h2v2H91zM91 207h2v6H91zM0 187h60v5H0zM0 240h60v7H0zM0 192h59v5H0zM0 247h59v4H0zM0 197h58v4H0zM91 213h3v7H91zM91 220h4v6H91zM91 233h6v6H91zM102 233h50v5H102zM103 238h49v5H103zM91 239h7v7H91zM104 243h48v4H104zM91 246h8v4H91zM105 247h47v4H105zM90 250h9v1H90z" fill="#e1e6ea"/>
+<path d="M92 2h3v2H92zM92 46h3v2H92zM92 4h2v6H92zM92 44h2v2H92zM92 10h1v6H92zM92 42h1v2H92zM92 48h4v2H92zM132 51h1v1H132zM92 52h43v1H92zM92 53h45v1H92zM92 54h46v1H92zM92 55h48v1H92zM92 56h49v1H92zM92 57h51v1H92zM92 58h52v1H92zM92 59h54v1H92zM92 60h55v1H92zM92 61h57v1H92zM92 62h58v38H92zM56 146h1v1H56zM94 219h1v1H94zM96 232h1v1H96zM97 238h1v1H97zM98 245h1v1H98zM59 247h1v1H59z" fill="#528fe3"/><path d="M2 2h57v4H2zM98 2h52v1H98zM97 3h53v5H97zM2 6h58v7H2zM2 20h58v1H2zM96 8h54v6H96zM96 48h54v2H96zM2 13h59v7H2zM95 14h55v5H95zM95 46h55v2H95zM94 19h56v5H94zM94 44h56v2H94zM2 21h56v1H2zM2 136h56v4H2zM2 22h54v1H2zM2 146h54v4H2zM2 23h52v1H2zM2 24h50v1H2zM93 24h57v6H93zM93 42h57v2H93zM2 25h49v1H2zM2 26h47v1H2zM2 27h45v1H2zM2 28h43v1H2zM2 29h41v1H2zM2 30h39v1H2zM92 30h58v5H92zM92 40h58v2H92zM2 31h37v1H2zM2 32h35v1H2zM2 33h33v1H2zM2 34h32v1H2zM2 35h30v1H2zM91 35h59v5H91zM2 36h28v1H2zM2 37h26v1H2zM2 38h24v1H2zM2 39h22v1H2zM2 40h20v1H2zM2 41h18v1H2zM2 42h16v1H2zM2 43h15v1H2zM2 44h13v1H2zM2 45h11v1H2zM2 46h9v1H2zM2 47h7v1H2zM2 48h5v1H2zM2 49h3v1H2zM132 50h18v1H132zM133 51h17v1H133zM135 52h15v1H135zM137 53h13v1H137zM138 54h12v1H138zM140 55h10v1H140zM141 56h9v1H141zM143 57h7v1H143zM144 58h6v1H144zM146 59h4v1H146zM147 60h3v1H147zM149 61h1v1H149zM57 121h3v1H57zM53 122h7v1H53zM49 123h11v1H49zM46 124h14v1H46zM42 125h18v1H42zM38 126h22v1H38zM34 127h25v1H34zM31 128h28v1H31zM27 129h32v1H27zM23 130h36v1H23zM20 131h39v1H20zM16 132h43v1H16zM12 133h46v1H12zM8 134h50v1H8zM5 135h53v1H5zM2 140h55v6H2zM92 174h1v3H92zM92 177h2v2H92zM93 179h1v1H93zM93 210h1v1H93zM94 216h1v1H94zM95 221h1v3H95zM96 226h1v5H96zM97 231h1v5H97zM97 236h2v2H97zM98 238h1v3H98zM98 241h2v4H98zM99 245h1v2H99zM99 247h2v3H99zM59 248h1v1H59z" fill="#a2caf6"/><path d="M59 2h31v4H59zM59 249h31v1H59zM95 2h3v1H95zM95 216h3v3H95zM95 3h2v1H95zM94 4h3v4H94zM94 210h3v5H94zM60 6h30v7H60zM60 240h30v9H60zM94 8h2v2H94zM93 10h3v4H93zM93 205h3v5H93zM61 13h29v7H61zM61 232h29v8H61zM93 14h2v2H93zM92 16h3v3H92zM92 201h3v4H92zM92 19h2v3H92zM92 200h2v1H92zM62 20h28v2H62zM62 40h28v62H62zM62 130h28v22H62zM62 170h28v12H62zM62 200h28v32H62zM62 22h32v2H62zM62 159h32v3H62zM62 24h31v6H62zM62 157h31v2H62zM62 30h30v5H62zM62 154h30v3H62zM62 35h29v5H62zM62 152h29v2H62zM2 102h88v10H2zM131 102h19v1H131zM126 103h24v1H126zM122 104h28v1H122zM118 105h32v1H118zM113 106h37v1H113zM109 107h41v1H109zM105 108h45v1H105zM100 109h50v1H100zM96 110h54v1H96zM92 111h58v1H92zM2 112h148v8H2zM2 120h58v1H2zM62 120h88v10H62zM2 121h55v1H2zM2 122h51v1H2zM2 123h47v1H2zM2 124h44v1H2zM2 125h40v1H2zM2 126h36v1H2zM2 127h32v1H2zM2 128h29v1H2zM2 129h25v1H2zM2 130h21v1H2zM2 131h18v1H2zM2 132h14v1H2zM2 133h10v1H2zM2 134h6v1H2zM2 135h3v1H2zM62 162h33v2H62zM62 164h34v3H62zM62 167h35v3H62zM92 170h6v2H92zM92 172h7v2H92zM93 174h6v1H93zM93 175h7v2H93zM94 177h7v3H94zM61 182h30v5H61zM60 187h32v4H60zM60 191h33v1H60zM59 192h34v4H59zM59 196h35v1H59zM58 197h36v3H58zM94 215h4v1H94zM95 219h4v2H95zM96 221h3v3H96zM96 224h4v2H96zM97 226h3v3H97zM97 229h4v2H97zM98 231h3v2H98zM98 233h4v3H98zM99 236h3v2H99zM99 238h4v3H99zM100 241h3v2H100zM100 243h4v4H100zM101 247h4v3H101z" fill="#dbeafa"/>              <path d="M2 1h88v1H2zM92 1h58v1H92zM92 100h58v1H92zM1 2h1v48H1zM1 52h1v48H1zM1 102h1v48H1zM90 2h2v20H90zM90 40h2v10H90zM90 52h2v48H90zM90 111h2v1H90zM90 170h2v1H90zM90 200h2v1H90zM150 2h1v98H150zM150 102h1v28H150zM60 20h2v80H60zM60 120h2v1H60zM2 50h40v2H2zM90 50h1v2H90zM90 100h1v11H90zM90 131h1v21H90zM90 171h1v11H90zM90 201h1v49H90zM92 50h40v2H92zM2 100h58v1H2zM61 100h1v1H61zM61 121h1v61H61zM61 201h1v31H61zM2 101h60v1H2zM135 101h15v1H135zM90 130h60v1H90zM2 150h54v1H2zM93 180h8v1H93zM58 200h4v1H58zM59 250h31v1H59zM99 250h6v1H99z" fill="#314762"/>
+            </g>
+            <g fill="#142950" stroke="#fff" stroke-width=".6">
+<circle cx="114.5" cy="69.5" r="1.8"/><circle cx="117.5" cy="19.5" r="1.8"/><circle cx="126.5" cy="81.5" r="1.8"/><circle cx="63.5" cy="10.5" r="1.8"/><circle cx="111.5" cy="5.5" r="1.8"/><circle cx="144.5" cy="71.5" r="1.8"/><circle cx="145.5" cy="3.5" r="1.8"/><circle cx="101.5" cy="82.5" r="1.8"/><circle cx="117.5" cy="53.5" r="1.8"/><circle cx="133.5" cy="31.5" r="1.8"/><circle cx="33.5" cy="130.5" r="1.8"/><circle cx="135.5" cy="56.5" r="1.8"/><circle cx="100.5" cy="14.5" r="1.8"/><circle cx="100.5" cy="88.5" r="1.8"/><circle cx="51.5" cy="22.5" r="1.8"/><circle cx="89.5" cy="76.5" r="1.8"/><circle cx="89.5" cy="136.5" r="1.8"/><circle cx="129.5" cy="58.5" r="1.8"/><circle cx="125.5" cy="70.5" r="1.8"/><circle cx="81.5" cy="207.5" r="1.8"/><circle cx="116.5" cy="40.5" r="1.8"/><circle cx="144.5" cy="67.5" r="1.8"/><circle cx="125.5" cy="98.5" r="1.8"/><circle cx="51.5" cy="128.5" r="1.8"/><circle cx="96.5" cy="40.5" r="1.8"/><circle cx="100.5" cy="62.5" r="1.8"/><circle cx="18.5" cy="17.5" r="1.8"/><circle cx="104.5" cy="12.5" r="1.8"/><circle cx="77.5" cy="20.5" r="1.8"/><circle cx="28.5" cy="22.5" r="1.8"/><circle cx="95.5" cy="93.5" r="1.8"/><circle cx="143.5" cy="20.5" r="1.8"/><circle cx="119.5" cy="2.5" r="1.8"/><circle cx="137.5" cy="18.5" r="1.8"/><circle cx="139.5" cy="79.5" r="1.8"/><circle cx="13.5" cy="15.5" r="1.8"/><circle cx="76.5" cy="27.5" r="1.8"/><circle cx="105.5" cy="46.5" r="1.8"/><circle cx="143.5" cy="94.5" r="1.8"/><circle cx="110.5" cy="33.5" r="1.8"/><circle cx="140.5" cy="18.5" r="1.8"/><circle cx="14.5" cy="10.5" r="1.8"/><circle cx="108.5" cy="55.5" r="1.8"/><circle cx="14.5" cy="37.5" r="1.8"/><circle cx="98.5" cy="92.5" r="1.8"/><circle cx="56.5" cy="13.5" r="1.8"/><circle cx="20.5" cy="40.5" r="1.8"/><circle cx="127.5" cy="79.5" r="1.8"/><circle cx="137.5" cy="93.5" r="1.8"/><circle cx="105.5" cy="63.5" r="1.8"/><circle cx="23.5" cy="144.5" r="1.8"/><circle cx="103.5" cy="3.5" r="1.8"/><circle cx="131.5" cy="13.5" r="1.8"/><circle cx="105.5" cy="97.5" r="1.8"/><circle cx="115.5" cy="84.5" r="1.8"/><circle cx="40.5" cy="139.5" r="1.8"/><circle cx="115.5" cy="46.5" r="1.8"/><circle cx="99.5" cy="58.5" r="1.8"/><circle cx="11.5" cy="132.5" r="1.8"/><circle cx="119.5" cy="90.5" r="1.8"/><circle cx="46.5" cy="12.5" r="1.8"/><circle cx="116.5" cy="25.5" r="1.8"/><circle cx="109.5" cy="78.5" r="1.8"/><circle cx="114.5" cy="113.5" r="1.8"/><circle cx="105.5" cy="21.5" r="1.8"/><circle cx="142.5" cy="80.5" r="1.8"/><circle cx="139.5" cy="68.5" r="1.8"/><circle cx="121.5" cy="55.5" r="1.8"/><circle cx="14.5" cy="8.5" r="1.8"/><circle cx="137.5" cy="32.5" r="1.8"/><circle cx="126.5" cy="59.5" r="1.8"/><circle cx="18.5" cy="35.5" r="1.8"/><circle cx="120.5" cy="67.5" r="1.8"/><circle cx="140.5" cy="65.5" r="1.8"/><circle cx="92.5" cy="62.5" r="1.8"/><circle cx="123.5" cy="83.5" r="1.8"/><circle cx="97.5" cy="95.5" r="1.8"/><circle cx="140.5" cy="72.5" r="1.8"/><circle cx="124.5" cy="27.5" r="1.8"/><circle cx="30.5" cy="16.5" r="1.8"/><circle cx="25.5" cy="27.5" r="1.8"/><circle cx="118.5" cy="89.5" r="1.8"/><circle cx="26.5" cy="8.5" r="1.8"/><circle cx="143.5" cy="70.5" r="1.8"/><circle cx="55.5" cy="21.5" r="1.8"/><circle cx="77.5" cy="162.5" r="1.8"/><circle cx="98.5" cy="56.5" r="1.8"/><circle cx="48.5" cy="139.5" r="1.8"/><circle cx="144.5" cy="77.5" r="1.8"/><circle cx="117.5" cy="5.5" r="1.8"/><circle cx="8.5" cy="19.5" r="1.8"/><circle cx="124.5" cy="53.5" r="1.8"/><circle cx="110.5" cy="53.5" r="1.8"/><circle cx="133.5" cy="55.5" r="1.8"/><circle cx="147.5" cy="87.5" r="1.8"/><circle cx="93.5" cy="69.5" r="1.8"/><circle cx="126.5" cy="91.5" r="1.8"/><circle cx="31.5" cy="148.5" r="1.8"/><circle cx="113.5" cy="61.5" r="1.8"/><circle cx="146.5" cy="64.5" r="1.8"/>            </g>
+            <path transform="translate(143.5 69.5)" d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="#bd4700" stroke="#fff" stroke-width="1.2"/>
+          </g>
+        </svg>
+        <div class="far-key">
+  <span><i class="symbol-robot" aria-hidden="true"></i>Detection</span>
+  <span><i class="symbol-particle" aria-hidden="true"></i>Initial particle</span>
+</div>
+      </figure>
+      <div>
+        <p>Frontier-Anchored Tree Exploration (FATE) marks anchors on the edge of known free space. It records newly mapped areas in a tree so the robot can revisit unfinished branches as the map changes.</p>
+        <p>Once fluctuations in recent readings indicate a plume, FAR traces the detection node back to the root. It draws particles to represent possible sources, favoring cells near the detection node in the tree.</p>
+        <table class="far-table prior-table" aria-label="Where could the gas have come from?">
+          <thead><tr><th scope="col">Region</th><th scope="col">Cell weight</th><th scope="col">Particles</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i class="swatch" style="background-color:#528fe3"></i>R4 <span>Detection</span></th><td>1</td><td>47</td></tr>
+            <tr><th scope="row"><i class="swatch" style="background-color:#a2caf6"></i>R1 <span>Parent</span></th><td>0.5</td><td>44</td></tr>
+            <tr><th scope="row"><i class="swatch" style="background-color:#dbeafa"></i>R0 <span>Root</span></th><td>0.0625</td><td>9</td></tr>
+          </tbody>
+        </table>
+        <p class="source">In Figs. 7–8, the sampling weight per free cell decreases from R4 through R1 to R0. Region size also affects the number of draws. All 100 particles start with equal weights after sampling.</p>
+      </div>
+    </div>
+  </div>
+  <div class="far-step" id="far-plan" data-view="plan">
+    <h4>Where should the robot sample next?</h4>
+    <p>What if two possible sources predict similar readings at P2? FAR builds paths through known free space and weighs the expected benefit of distinguishing the hypotheses at each endpoint against the distance to get there.</p>
+    <div class="far-planning">
+      <figure>
+        <svg class="tree-map" viewBox="0 0 348 336" role="img" aria-label="Five paths from Fig. 9. The robot starts on the right. The solid highlighted path ends at the next sampling stop. The dashed segment leads to the selected candidate.">
+          <rect width="348" height="336" fill="#eff6ff"/>
+          <g transform="translate(0 336) scale(6 -6)" shape-rendering="crispEdges">
+            <path fill="#e1e7ec" d="M57 0h1v52H57zM57 54h1v2H57zM56 52h2v2H56zM0 53h41v1H0zM0 54h37v1H0zM0 55h32v1H0z"/>
+            <path fill="#314762" d="M56 0h1v52H56zM56 54h1v2H56zM0 2h38v2H0zM0 52h56v1H0zM41 53h15v1H41z"/>
+          </g>
+          <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+<polyline points="297,207 315,147 297,87 255,51" stroke="#9cb0c9" stroke-width="3"/><polyline points="297,207 237,225 177,207 117,219" stroke="#9cb0c9" stroke-width="3"/><polyline points="297,207 285,267 237,291 177,291 123,279" stroke="#9cb0c9" stroke-width="3"/><polyline points="297,207 255,165 201,141 141,135 87,123" stroke="#9cb0c9" stroke-width="3"/><polyline points="297,207 255,165 201,141 183,81 129,57" stroke="#9cb0c9" stroke-width="3"/>            <g data-pick="V1" hidden>
+              <polyline points="297,87 255,51" stroke="#1e59bb" stroke-width="4" stroke-dasharray="6 7"/>
+              <polyline points="297,207 315,147 297,87" stroke="#c25308" stroke-width="5"/>
+              <rect x="290.0" y="80.0" width="14" height="14" fill="#c25308" stroke="#fff" stroke-width="2"/>
+              <circle cx="255.0" cy="51.0" r="13" fill="#fff1dd" stroke="#b84e03" stroke-width="3"/>
+            </g>
+            <g data-pick="V2">
+              <polyline points="177,207 117,219" stroke="#1e59bb" stroke-width="4" stroke-dasharray="6 7"/>
+              <polyline points="297,207 237,225 177,207" stroke="#c25308" stroke-width="5"/>
+              <rect x="170.0" y="200.0" width="14" height="14" fill="#c25308" stroke="#fff" stroke-width="2"/>
+              <circle cx="117.0" cy="219.0" r="13" fill="#fff1dd" stroke="#b84e03" stroke-width="3"/>
+            </g>
+            <g data-pick="V3" hidden>
+              <polyline points="177,291 123,279" stroke="#1e59bb" stroke-width="4" stroke-dasharray="6 7"/>
+              <polyline points="297,207 285,267 237,291 177,291" stroke="#c25308" stroke-width="5"/>
+              <rect x="170.0" y="284.0" width="14" height="14" fill="#c25308" stroke="#fff" stroke-width="2"/>
+              <circle cx="123.0" cy="279.0" r="13" fill="#fff1dd" stroke="#b84e03" stroke-width="3"/>
+            </g>
+            <g data-pick="V4" hidden>
+              <polyline points="141,135 87,123" stroke="#1e59bb" stroke-width="4" stroke-dasharray="6 7"/>
+              <polyline points="297,207 255,165 201,141 141,135" stroke="#c25308" stroke-width="5"/>
+              <rect x="134.0" y="128.0" width="14" height="14" fill="#c25308" stroke="#fff" stroke-width="2"/>
+              <circle cx="87.0" cy="123.0" r="13" fill="#fff1dd" stroke="#b84e03" stroke-width="3"/>
+            </g>
+            <g data-pick="V5" hidden>
+              <polyline points="183,81 129,57" stroke="#1e59bb" stroke-width="4" stroke-dasharray="6 7"/>
+              <polyline points="297,207 255,165 201,141 183,81" stroke="#c25308" stroke-width="5"/>
+              <rect x="176.0" y="74.0" width="14" height="14" fill="#c25308" stroke="#fff" stroke-width="2"/>
+              <circle cx="129.0" cy="57.0" r="13" fill="#fff1dd" stroke="#b84e03" stroke-width="3"/>
+            </g>
+          </g>
+          <circle cx="255.0" cy="51.0" r="6.3" fill="#fff" stroke="#21508a" stroke-width="3"/>
+          <text x="237.0" y="57.0" font-size="18" font-weight="700" text-anchor="end" fill="#173760" stroke="#eff6ff" stroke-width="4" paint-order="stroke">V1</text>
+          <circle cx="117.0" cy="219.0" r="6.3" fill="#fff" stroke="#21508a" stroke-width="3"/>
+          <text x="99.0" y="225.0" font-size="18" font-weight="700" text-anchor="end" fill="#173760" stroke="#eff6ff" stroke-width="4" paint-order="stroke">V2</text>
+          <circle cx="123.0" cy="279.0" r="6.3" fill="#fff" stroke="#21508a" stroke-width="3"/>
+          <text x="105.0" y="285.0" font-size="18" font-weight="700" text-anchor="end" fill="#173760" stroke="#eff6ff" stroke-width="4" paint-order="stroke">V3</text>
+          <circle cx="87.0" cy="123.0" r="6.3" fill="#fff" stroke="#21508a" stroke-width="3"/>
+          <text x="69.0" y="129.0" font-size="18" font-weight="700" text-anchor="end" fill="#173760" stroke="#eff6ff" stroke-width="4" paint-order="stroke">V4</text>
+          <circle cx="129.0" cy="57.0" r="6.3" fill="#fff" stroke="#21508a" stroke-width="3"/>
+          <text x="111.0" y="63.0" font-size="18" font-weight="700" text-anchor="end" fill="#173760" stroke="#eff6ff" stroke-width="4" paint-order="stroke">V5</text>
+          <path transform="translate(297.0 207.0)" d="M0 -11L11 0 0 11 -11 0Z" fill="#bd4700" stroke="#fff" stroke-width="2"/>
+          <path stroke="#3c5677" fill="none" stroke-width="2" d="M17 293v6h60v-6"/>
+          <text x="47" y="288" fill="#254869" text-anchor="middle" font-size="15">1 m</text>
+        </svg>
+        <div class="far-key">
+  <span><i class="symbol-robot" aria-hidden="true"></i>Robot</span>
+  <span><i class="symbol-stop" aria-hidden="true"></i>Next stop</span>
+  <span><i class="symbol-rest" aria-hidden="true"></i>Remaining path</span>
+</div>
+      </figure>
+      <div>
+        <div class="far-control" hidden>
+          <div class="far-control-row">
+            <label for="far-cost">Distance weight <strong data-far-percent>50%</strong></label>
+            <button type="button" data-far-reset>Reset to Fig. 9</button>
+          </div>
+          <input id="far-cost" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%" aria-describedby="far-ends">
+          <div id="far-ends"><span>Favor information</span><span>Favor shorter paths</span></div>
+        </div>
+        <table class="far-table far-scores" aria-label="Where should the robot sample next?">
+          <thead><tr><th scope="col">Point</th><th scope="col">Info gain</th><th scope="col">Path (m)</th><th scope="col">Score</th></tr></thead>
+          <tbody>
+            <tr data-point="V1" data-ei="0.319495954" data-distance="3.010015748" data-leg="2.088">
+              <th scope="row">V1</th>
+              <td>0.319</td><td>3.01</td><td data-score>0.336</td>
+            </tr>
+            <tr data-point="V2" data-ei="0.621240588" data-distance="3.107865205" data-leg="2.088" aria-current="true">
+              <th scope="row">V2</th>
+              <td>0.621</td><td>3.11</td><td data-score>0.523</td>
+            </tr>
+            <tr data-point="V3" data-ei="0.59436531" data-distance="3.836185539" data-leg="2.914">
+              <th scope="row">V3</th>
+              <td>0.594</td><td>3.84</td><td data-score>0.414</td>
+            </tr>
+            <tr data-point="V4" data-ei="0.755659421" data-distance="3.901777282" data-leg="2.98">
+              <th scope="row">V4</th>
+              <td>0.756</td><td>3.90</td><td data-score>0.513</td>
+            </tr>
+            <tr data-point="V5" data-ei="0.477199265" data-distance="4.003751705" data-leg="3.019">
+              <th scope="row">V5</th>
+              <td>0.477</td><td>4.00</td><td data-score>0.316</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="far-choice" data-far-message="{v} has the top score. The robot travels {l} m of the {d} m path to sample at the square." role="status" aria-atomic="true">V2 has the top score. The robot travels 2.09 m of the 3.11 m path to sample at the square.</p>
+      </div>
+    </div>
+    <p>V4 offers the most information in Fig. 9. The route to V2 is 0.79 m shorter. At a distance weight of 50%, V2 scores 0.523 and edges out V4 at 0.513. The robot stops at the first node at least 2 m along the chosen path, samples and replans. If the whole path is shorter, it samples at the endpoint.</p>
+<p class="source" data-far-hint hidden>V1 to V5 label the five candidates in Fig. 9 on this page. The slider changes only the distance weight. Paths and predicted readings stay fixed.</p>  </div>
+  <div class="far-step" id="far-result" data-view="result">
+    <h4>When can FAR report a location?</h4>
+    <p>FAR gives more weight to particles that better predict a new reading. It revises the strength of each hypothetical source and estimates the location as the weighted mean of the particle positions.</p>
+    <p>FAR reports a source only if particles stay tightly clustered over consecutive checks. If time runs out, the patrol record keeps the detection point and marks the source as unconfirmed.</p>
+    <div class="far-trials">
+      <figure>
+        <strong>Trial 1 · No declaration</strong>
+        <svg viewBox="0 0 310 185" role="img" aria-label="Trial 1 · No declaration · Final estimate 0.37 m from nominal">
+          <rect width="310" height="185" fill="#e6ecf2"/>
+          <g transform="translate(0.0 -0.0) scale(2.5)" shape-rendering="crispEdges">
+            <path d="M8 0h1v1H8zM10 0h1v1H10zM3 2h1v1H3zM5 2h1v1H5zM44 2h6v1H44zM52 2h7v1H52zM60 2h7v1H60zM69 2h12v1H69zM3 3h17v12H3zM22 3h28v4H22zM22 8h28v1H22zM52 3h29v8H52zM52 12h29v9H52zM118 5h1v1H118zM116 6h3v1H116zM21 7h29v1H21zM21 9h29v4H21zM113 7h6v1H113zM111 8h8v1H111zM108 9h11v1H108zM106 10h13v1H106zM52 11h18v1H52zM71 11h10v1H71zM104 11h15v1H104zM101 12h18v1H101zM101 21h18v2H101zM21 13h30v8H21zM99 13h20v1H99zM97 14h22v1H97zM3 15h16v8H3zM94 15h25v1H94zM92 16h27v1H92zM90 17h29v1H90zM87 18h32v1H87zM85 19h34v1H85zM83 20h36v1H83zM21 21h26v1H21zM52 21h9v1H52zM62 21h19v1H62zM83 21h17v2H83zM21 22h20v1H21zM42 22h7v1H42zM50 22h1v1H50zM62 22h20v1H62zM3 23h25v1H3zM31 23h69v1H31zM3 24h97v14H3zM23 38h77v1H23zM24 39h76v2H24zM24 41h66v1H24zM91 41h9v1H91zM24 42h15v2H24zM24 44h19v1H24zM24 45h20v1H24zM24 46h22v1H24zM24 47h23v1H24zM24 48h24v1H24zM21 49h1v1H21zM24 49h26v1H24zM19 50h32v1H19zM16 51h36v1H16zM14 52h40v1H14zM12 53h43v1H12zM10 54h46v1H10zM8 55h50v1H8zM6 56h53v1H6zM5 57h55v1H5zM6 58h56v1H6zM6 59h57v1H6zM5 60h59v1H5zM5 61h61v1H5zM5 62h62v1H5zM5 63h63v1H5zM5 64h65v1H5zM5 65h66v1H5zM5 66h67v1H5zM5 67h9v1H5zM16 67h4v1H16zM21 67h3v1H21zM25 67h19v1H25zM47 67h5v1H47zM56 67h5v1H56z" fill="#fff"/>
+            <path d="M7 0h1v1H7zM9 0h1v1H9zM60 0h2v1H60zM71 0h12v1H71zM2 1h23v1H2zM31 1h2v1H31zM35 1h48v1H35zM2 2h1v1H2zM2 10h1v1H2zM2 15h1v23H2zM2 39h1v1H2zM4 2h1v1H4zM4 57h1v1H4zM4 63h1v5H4zM6 2h38v1H6zM50 2h2v11H50zM59 2h1v1H59zM59 44h1v1H59zM67 2h2v1H67zM81 2h2v16H81zM81 19h2v3H81zM1 3h2v7H1zM1 12h2v3H1zM20 3h2v4H20zM20 8h2v1H20zM119 5h2v16H119zM119 22h2v1H119zM20 7h1v1H20zM20 9h1v6H20zM20 67h1v1H20zM0 11h3v1H0zM70 11h1v1H70zM51 13h1v8H51zM19 15h2v8H19zM81 18h3v1H81zM47 21h5v1H47zM61 21h1v1H61zM100 21h1v13H100zM100 35h1v7H100zM119 21h3v1H119zM41 22h1v1H41zM49 22h1v1H49zM51 22h11v1H51zM82 22h1v1H82zM28 23h3v1H28zM100 34h2v1H100zM2 38h21v1H2zM13 39h11v1H13zM22 40h2v10H22zM90 41h1v1H90zM39 42h62v1H39zM39 43h29v1H39zM69 43h5v1H69zM92 43h1v1H92zM4 58h2v1H4zM3 59h3v1H3zM3 60h2v3H3zM14 67h2v1H14zM24 67h1v1H24zM44 67h3v1H44zM52 67h4v1H52zM61 67h12v1H61zM4 68h70v1H4z" fill="#39516b"/>
+          </g>
+          <polyline points="39.3,61.2 43.6,65.7 51.9,69.2 81.5,73.7 83.8,69.5 84.2,62.7 88.6,56.4 89,53.8 86.7,48.4 83.8,44.6 79.8,41 74.6,38.7 69.8,33.4 72.4,31.1 76.9,29.5 90.7,27.4 96.2,28.6 98.7,34.6 100.6,35.8 101.5,37.8 101,38.7 101.5,40.7 101,43.6 99.9,44.8 98.4,49.3 92.8,58.1 93.4,61.9 94.3,63.3 98.1,65.5 111,68.8 115.8,70.8 130.2,73.4 145,75 149.6,76.8 151.5,76.4 153.5,75.1 156.7,71 159.6,66 164.1,61.3 166.9,56.5 169.9,48 171.5,46.1 176.5,35.6 177.4,30.9 179.1,32.7 179.9,34.9 182.2,35.5 185.4,38.2 188.8,43.9 190.7,50.5 190.8,53.1 188,61.8 185.9,61.6 179.3,55.5 181.8,38.7 183.6,37.5 184.7,32.2 186.6,29 187.4,28.9 185.8,30.8 184.1,31.4 180.4,31.2" fill="none" stroke="#116ba9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="163.8" cy="25.7" r="5.3" stroke="#fff" fill="#7736ae" stroke-width="1.5"/>
+          <path transform="translate(182.5 25.0)" d="M-9 0H9M0 -9V9" stroke="#fff" stroke-width="4.5"/>
+          <path transform="translate(182.5 25.0)" d="M-9 0H9M0 -9V9" stroke="#b73b00" stroke-width="2.5"/>
+        </svg>
+        <figcaption>Final estimate 0.37 m from nominal</figcaption>
+      </figure>
+      <figure>
+        <strong>Trial 2 · Source declared</strong>
+        <svg viewBox="0 0 310 185" role="img" aria-label="Trial 2 · Source declared · Final estimate 0.08 m from nominal">
+          <rect width="310" height="185" fill="#e6ecf2"/>
+          <g transform="translate(2.5 -0.0) scale(2.5)" shape-rendering="crispEdges">
+            <path d="M3 0h1v1H3zM4 2h4v1H4zM4 3h17v3H4zM4 48h17v1H4zM22 3h4v1H22zM22 4h29v10H22zM52 4h28v1H52zM52 5h29v18H52zM83 5h14v1H83zM102 5h6v1H102zM3 6h18v2H3zM3 49h18v1H3zM83 6h25v3H83zM3 8h17v10H3zM83 9h27v1H83zM83 10h37v6H83zM21 14h30v7H21zM21 22h30v1H21zM83 16h36v8H83zM1 18h1v1H1zM3 18h16v5H3zM21 21h25v1H21zM47 21h4v1H47zM3 23h26v2H3zM31 23h10v1H31zM42 23h9v1H42zM53 23h6v1H53zM61 23h20v1H61zM30 24h31v1H30zM62 24h19v1H62zM83 24h17v1H83zM101 24h18v9H101zM3 25h97v1H3zM3 26h96v12H3zM100 33h19v13H100zM12 38h1v1H12zM18 38h81v1H18zM23 39h76v4H23zM23 43h16v1H23zM40 43h3v1H40zM53 43h46v1H53zM23 44h15v1H23zM23 45h19v1H23zM80 45h13v1H80zM3 46h5v1H3zM23 46h20v1H23zM80 46h39v1H80zM3 47h11v1H3zM23 47h22v1H23zM80 47h38v1H80zM80 52h38v2H80zM23 48h23v1H23zM59 48h2v1H59zM80 48h37v1H80zM23 49h24v1H23zM59 49h5v1H59zM79 49h38v2H79zM4 50h44v1H4zM59 50h8v1H59zM4 51h46v1H4zM59 51h12v1H59zM79 51h39v1H79zM79 54h39v1H79zM4 52h48v1H4zM59 52h15v1H59zM4 53h53v1H4zM59 53h18v1H59zM4 54h54v1H4zM59 54h19v1H59zM4 55h114v5H4zM4 62h114v4H4zM2 57h1v1H2zM4 60h113v1H4zM4 66h113v2H4zM4 61h106v1H4zM111 61h7v1H111zM5 68h6v1H5zM20 68h2v1H20zM23 68h1v1H23zM26 68h1v1H26zM28 68h90v1H28zM74 69h44v1H74zM47 70h1v1H47zM92 70h18v1H92zM111 70h6v1H111z" fill="#fff"/>
+            <path d="M2 0h1v1H2zM2 6h1v5H2zM2 12h1v5H2zM2 18h1v3H2zM2 22h1v7H2zM2 31h1v1H2zM2 47h1v1H2zM2 49h1v1H2zM11 0h1v1H11zM2 1h17v1H2zM2 2h2v4H2zM2 48h2v1H2zM2 50h2v6H2zM2 58h2v4H2zM2 63h2v5H2zM8 2h50v1H8zM61 2h2v1H61zM71 2h2v1H71zM21 3h1v5H21zM26 3h64v1H26zM91 3h2v1H91zM101 3h8v1H101zM51 4h1v19H51zM80 4h29v1H80zM81 5h2v20H81zM97 5h5v1H97zM108 5h1v3H108zM20 8h2v6H20zM108 8h13v1H108zM110 9h11v1H110zM120 10h1v1H120zM120 13h1v3H120zM1 11h2v1H1zM1 17h2v1H1zM1 21h2v1H1zM1 29h2v2H1zM1 32h2v6H1zM1 46h2v1H1zM120 11h2v2H120zM20 14h1v4H20zM119 16h2v5H119zM119 22h2v1H119zM119 25h2v10H119zM19 18h2v5H19zM46 21h1v1H46zM46 45h1v1H46zM46 70h1v1H46zM119 21h3v1H119zM119 23h3v2H119zM29 23h2v1H29zM41 23h1v1H41zM51 23h2v1H51zM59 23h2v1H59zM29 24h1v1H29zM61 24h1v1H61zM100 24h1v2H100zM99 26h2v7H99zM99 33h1v11H99zM119 35h1v12H119zM1 38h11v1H1zM13 38h5v1H13zM1 39h1v1H1zM1 57h1v1H1zM11 39h12v1H11zM22 40h1v3H22zM22 68h1v1H22zM21 43h2v7H21zM39 43h1v1H39zM43 43h10v1H43zM38 44h62v1H38zM53 45h1v1H53zM58 45h1v1H58zM58 48h1v7H58zM68 45h12v1H68zM93 45h7v1H93zM78 46h2v3H78zM78 52h2v1H78zM118 47h2v1H118zM118 51h2v9H118zM118 61h2v5H118zM117 48h3v3H117zM117 60h3v1H117zM78 49h1v3H78zM78 54h1v1H78zM77 53h3v1H77zM1 56h3v1H1zM1 62h3v1H1zM3 57h1v1H3zM110 61h1v1H110zM110 70h1v1H110zM117 66h2v2H117zM117 70h2v1H117zM2 68h3v1H2zM11 68h9v1H11zM24 68h2v1H24zM27 68h1v1H27zM118 68h1v2H118zM21 69h53v1H21zM38 70h1v1H38zM48 70h3v1H48zM52 70h40v1H52zM83 71h36v1H83zM103 72h3v1H103zM113 72h1v1H113z" fill="#39516b"/>
+          </g>
+          <polyline points="32.6,49.9 40.5,60.1 44.1,67.1 46.1,69 52.5,70.4 58.6,70.5 69.2,72.8 71.9,72.7 83.2,75.3 85.6,71.6 86.4,66.6 89,61.8 88.4,53.8 85.1,47.4 81.5,43.5 77.1,40.9 75.2,40.8 70.9,37.4 72.4,35.7 78.5,33 85.5,32.9 88.9,32.1 97.7,32.7 99.2,33.4 99.7,36.2 96.3,45.6 95.1,59.5 95.5,62.5 96.9,64.6 103.7,69.4 118.3,73.9 129.2,79.6 140.3,83.2 145.9,83.4 152,81.9 166.3,75.5 187.3,67.6 194,63.6 191,51.8 186,40.7 184.4,40.6 178.9,37.9 165.7,33.3 153,31.9 151.5,34.2 154.9,33.8 161.6,35.3 170.3,40 175,45.4 191.2,58.8 199.7,70 204.4,71.8 209.7,72.6 212.1,72.4 220.6,69.3 234.4,62.5 233.4,45.3 231.8,39.2 232.9,37.7 239.2,35.7 248.2,36.6 250.2,37.4 251.8,38.1 253.6,41.8 255.8,44.1 259.7,51 263,59 264,64.5 263.8,71 266.3,85.5 271.9,109.6 274.1,115.8 275.2,123.9 274.6,126 272.5,128.2 264.5,133.9 251.4,138.9 247.7,141 241.5,142.4 246.3,144.1 257.1,151.8 275.2,159.7 275.6,157.6 274.4,157.3 272.7,153.9 274.3,151.1 273.5,143.4 268.9,136 270.2,133.2 269.4,133.4 269.8,131.9 269.3,131.5 269.4,132 268.7,131.9 270.6,133.1 270.3,132.7 272.1,132.2 271.8,141.6 274.4,150.4" fill="none" stroke="#116ba9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="281.0" cy="158.4" r="5.3" stroke="#fff" fill="#7736ae" stroke-width="1.5"/>
+          <path transform="translate(282.5 155.0)" d="M-9 0H9M0 -9V9" stroke="#fff" stroke-width="4.5"/>
+          <path transform="translate(282.5 155.0)" d="M-9 0H9M0 -9V9" stroke="#b73b00" stroke-width="2.5"/>
+        </svg>
+        <figcaption>Final estimate 0.08 m from nominal</figcaption>
+      </figure>
+    </div>
+    <div class="far-key">
+  <span><i class="symbol-track" aria-hidden="true"></i>Robot path</span>
+  <span><i class="symbol-estimate" aria-hidden="true"></i>Final estimate</span>
+  <span><i class="symbol-source" aria-hidden="true"></i>Nominal source</span>
+</div>
+    <p>In ten trials with different ethanol source placements in one room, FAR used relative BME680 readings and reported nine locations within 0.5 m of nominal. The 0.5 m limit is for evaluation after the run. Trial 1 met that limit but ended without a declaration.</p>
+    <p class="source">Placement uncertainty was about 0.3 m, so these trials cannot establish centimeter accuracy. The campus quadruped still needs testing.</p>
+  </div>
+  <details class="far-method">
+    <summary>How FAR calculates the estimate</summary>
+    <h4>Exploration and plume detection</h4>
+    <p>Frontier-Anchored Tree Exploration (FATE) explores new branches in depth and uses a minimum spanning tree to revisit pending anchors. FAR measures fluctuations with the median absolute deviation (MAD) of recent readings. Equation (13) triggers localization. The patrol system applies its own alarm criteria.</p>
+    <div class="far-math">
+    <span>s = 1.4826 MAD(W)</span><span>log max(s², ε) ≥ τ<sub>low</sub></span>
+</div>
+    <h4>Initial particles</h4>
+    <p>The detection node is the one that recorded new free cells on the last leg. If none were added, FAR uses the node of the arrival anchor. Each free cell h parent links away receives a sampling weight of γ raised to h². Equations (14–15) normalize these weights over free cells. The example uses γ = 0.5.</p>
+    <div class="far-math">
+    <span>u(c) = γ<sup>h²</sup></span><span>p₀(c) = u(c) / ∑<sub>c′</sub> u(c′)</span>
+</div>
+    <h4>Rolling viewpoint selection</h4>
+    <p>Rolling RRT-Infotaxis scores reachable leaves within the search radius that meet the minimum path length. It simulates readings with straight-line distances, omitting walls and strength variance in this prediction. Equation (16) measures expected information gain EI as the mean drop in particle-weight entropy S across K simulated readings. Equation (17) balances EI and path length ℓ using the distance weight. Each term uses its maximum across candidates for normalization.</p>
+    <div class="far-math">
+    <span>EI(v) = S − (1/K) ∑<sub>m</sub> S<sup>(m)</sup>(v)</span>
+    <span>g(v) = (1 − λ<sub>d</sub>) EI(v) / EI<sub>max</sub> + λ<sub>d</sub> (1 − ℓ<sub>v</sub> / ℓ<sub>max</sub>)</span>
+</div>
+    <h4>Measurement update and stopping rule</h4>
+    <p>Each particle represents a source position θ and dispersion scale σ. Under weak airflow the predicted reading μ decreases with distance, with Q denoting effective strength. For a measured reading, the Rao–Blackwellized particle filter (RBPF) uses the shortest free-space distance d around obstacles, includes strength uncertainty in the likelihood and updates conditional strength with a scalar Kalman filter. It resamples when the effective sample size drops below 40% of the particle count. Equation (18) divides the weighted RMS distance to the estimate by the mean dispersion scale. This ratio must stay below or equal to the threshold for the required number of consecutive checks.</p>
+    <div class="far-math">
+    <span>μ = Q exp(−d² / (2σ²))</span>
+    <span>θ̂ = ∑<sub>i</sub> w<sub>i</sub> θ<sub>i</sub></span>
+    <span>R<sub>n</sub> = ρ<sub>rms</sub> / σ̂ ≤ τ<sub>R</sub> for n<sub>R</sub> consecutive checks</span>
+</div>
+  </details>
+  <p class="source far-source"><cite lang="en">FAR: Frontier-Anchored Rao–Blackwellized Particle Filtering for Indoor Gas Source Localization</cite> Method in Section III, Algorithm 1 and Figs. 7–9. Indoor trials in Section V, Table V and Fig. 17.</p>
+</section>  </section>
   <section class="chapter" id="system">
     <h2>Inspection and handover</h2>
     <section id="workflow">
@@ -322,6 +552,7 @@
   <a class="sub" href="#centers">Laboratory centers</a>
   <a class="sub" href="#gas">Onboard gas sensing</a>
   <a class="sub" href="#alert">Reporting and alerts</a>
+  <a class="sub" href="#far">Source localization</a>
   <a href="#system">Inspection and handover</a>
   <a href="#evaluation">Validation and acceptance</a>
 </nav>

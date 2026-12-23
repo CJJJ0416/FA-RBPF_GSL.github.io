@@ -16,7 +16,7 @@
   }
   function switchLayer(section, value, save) {
     const kind = section.dataset.case;
-    const choices = Array.from(section.querySelectorAll('input'));
+    const choices = Array.from(section.querySelectorAll('.layers input[type="radio"]'));
     const chosen = choices.find(i => i.value === value) || choices.find(i => i.value === 'full');
     chosen.checked = true;
     figureState[kind] = chosen.value;
@@ -31,9 +31,57 @@
     }
     refreshLink();
   }
+  // FAR, Eq. (17). Only the distance weight changes in this fixed example.
+  const costs = document.querySelector('#far-cost');
+  const output = document.querySelector('[data-far-message]');
+  const options = Array.from(document.querySelectorAll('[data-point]'), row => ({
+    row, name:row.dataset.point, ei:Number(row.dataset.ei),
+    distance:Number(row.dataset.distance), leg:Number(row.dataset.leg),
+    score:row.querySelector('[data-score]'),
+    trace:document.querySelector('[data-pick="'+row.dataset.point+'"]'),
+  }));
+  const maxEI = Math.max(...options.map(p => p.ei));
+  const maxLength = Math.max(...options.map(p => p.distance));
+  function rescore(percent, save) {
+    const lambda = percent / 100;
+    let winner, best = -Infinity;
+    for (const p of options) {
+      const score = (1 - lambda) * p.ei / maxEI + lambda * (1 - p.distance / maxLength);
+      if (score > best) { best = score; winner = p; }
+      p.score.textContent = score.toFixed(3);
+    }
+    for (const p of options) {
+      if (p === winner) p.row.setAttribute('aria-current', 'true');
+      else p.row.removeAttribute('aria-current');
+      p.trace.toggleAttribute('hidden', p !== winner);
+    }
+    const text = output.dataset.farMessage.replace('{v}', winner.name)
+      .replace('{l}', winner.leg.toFixed(2)).replace('{d}', winner.distance.toFixed(2));
+    if (output.textContent !== text) output.textContent = text;
+    costs.value = String(percent);
+    costs.setAttribute('aria-valuetext', percent + '%');
+    document.querySelector('[data-far-percent]').textContent = percent + '%';
+    const here = new URL(location.href);
+    for (const url of [here, destination]) {
+      if (percent === 50) url.searchParams.delete('cost');
+      else url.searchParams.set('cost', percent);
+    }
+    if (save) {
+      try { history.replaceState(null, '', here); } catch (_) {}
+    }
+    refreshLink();
+  }
+  document.querySelector('.far-control').hidden = false;
+  document.querySelector('[data-far-hint]').hidden = false;
+  costs.addEventListener('input', () => rescore(Number(costs.value), true));
+  document.querySelector('[data-far-reset]').addEventListener('click', () => rescore(50, true));
+
   function restore() {
     const params = new URL(location.href).searchParams;
     for (const section of groups) switchLayer(section, params.get(section.dataset.case), false);
+    const raw = params.get('cost');
+    const percent = raw && /^\d{1,3}$/.test(raw) && Number(raw) <= 100 ? Number(raw) : 50;
+    rescore(percent, false);
   }
   for (const section of groups) {
     const controls = section.querySelector('.layers');
