@@ -114,15 +114,15 @@ STEPS = [
     (
         "识别设备",
         "Detect equipment",
-        "相机拍下现场，图像分析模块识别画面中的设备，把设备线索和图像编号交给采样决策模块。",
-        "The camera captures equipment. Image analysis sends the planner visual cues and the image ID.",
+        "图像分析模块将门牌和设备与相机位置关联，把视觉线索和图像编号交给采样决策模块。",
+        "Image analysis links room signs and equipment to the camera position and sends the planner visual cues and the image ID.",
         (0, 1),
     ),
     (
         "选择采样点",
         "Select a stop",
-        "采样决策模块结合气源估计和现场准入限制，选出下一个采样点。",
-        "The planner uses the source estimate and site access limits to select a permitted sampling stop.",
+        "巡检点须在许可范围内。在受控气源试验中，任务规划还会参考气源估计选点。",
+        "The planner selects a permitted stop. In controlled gas trials, it can also use the source estimate.",
         (3, 4),
     ),
     (
@@ -142,8 +142,8 @@ STEPS = [
     (
         "汇总记录",
         "Link the evidence",
-        "数字孪生将设备图像、停驻位姿和估计结果关联到同一地点，供巡检人员复查。",
-        "The digital twin links images, stop poses and estimates to a location for the inspector to review.",
+        "数字孪生把图像、读数和停驻位置标在楼层图上，区分疑似区域与未覆盖区域，供值班人员复查。",
+        "The digital twin maps images, readings and stops. Staff can review areas of concern and gaps in coverage.",
         (2, 10, 11),
     ),
 ]
@@ -220,7 +220,7 @@ def team_diagram(areas, base, suffix, *, english):
         f'<span class="kind-data">{t("观测与状态","Observations and status")}</span>'
         f'<span class="kind-command">{t("指令与结果","Commands and results")}</span>'
         "</span>"
-        f'<a href="{base}assets/Project_Brief.pdf#page=3">{t("项目简报 · 图 2","Project Brief · Fig. 2")} ↗</a>'
+        f'<a href="{base}major/index{suffix}#system">{t("巡检与交接","Inspection and handover")} →</a>'
         f'<a id="validation" href="{base}major/index{suffix}#validation">{t("验证计划","Validation plan")} →</a>'
         "</figcaption></figure>"
     )

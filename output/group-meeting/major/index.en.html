@@ -1,127 +1,330 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f7ff">
-  <meta name="description" content="Run a controlled inspection in one authorized indoor equipment room and its adjacent corridor, then hand over the suspected source and the observations needed to recheck it.">
-  <title>Project overview · RBM</title>
-  <link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../static/css/team.css">
-  <script defer src="../../../static/js/team.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<meta name="description" content="The RBM Inspection Research Team plans to test how quadruped patrols on the HKUST(GZ) campus can help identify signs of hazardous gas leaks and locate suspected fires in laboratories.">
+<title>Campus Laboratory Patrols · Project overview · RBM</title>
+<link rel="icon" href="../../../static/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/css/team.css">
+<link rel="stylesheet" href="overview.css">
+<script defer src="../../../static/js/team.js"></script>
+<script defer src="overview.js"></script>
+<script defer src="centers.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to main content</a>
-  <header class="site-header"><div class="wrap header-inner">
-    <a class="wordmark" href="../../../index.en.html"><span>RBM</span> Inspection Research Team</a>
-    <nav class="global-nav" aria-label="Main navigation"><a href="../../../index.en.html">Home</a><a href="index.en.html" aria-current="page">Project</a><a href="../individual/index.en.html">Workstreams</a><a href="../research/index.en.html">Field research</a><a href="../news/index.en.html">Team updates</a></nav>
-    <a class="button language-switch" href="index.html" hreflang="zh-CN" aria-label="切换为中文" data-language-switch>EN <span aria-hidden="true">/</span> 中文</a>
-  </div></header>
-  <main id="main" tabindex="-1">
+<div class="edition" lang="en" data-edition="en">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="wordmark" href="../../../index.en.html"><span>RBM</span> Inspection Research Team</a>
+  <nav class="global-nav" aria-label="Main navigation">    <a href="../../../index.en.html">Home</a>    <a href="index.en.html" aria-current="page">Overview</a>    <a href="../individual/index.en.html">Research</a>    <a href="../experiments/index.en.html">Experiments</a>    <a href="../news/index.en.html">Updates</a>    <a href="../resources/index.en.html">Resources</a>  </nav>
+  <a class="button language-switch" href="index.html" hreflang="zh-CN" data-language-switch aria-label="切换为中文">EN <span aria-hidden="true">/</span> 中文</a>
+</div></header>
+<main id="main" tabindex="-1">
 <header class="wrap page-heading">
-<nav aria-label="Breadcrumb" class="breadcrumb"><a href="../../../index.en.html">Home</a></nav>
-<p class="meta eyeline">Project Brief · Pilot design</p>
-<h1>Project overview</h1>
-<p class="lead">Mobile robotic inspection for gas source localization and evidence handover in public spaces. The pilot evaluates the full workflow in one authorised equipment room and its adjacent corridor.</p>
-<p><a class="button secondary" href="../assets/Project_Brief.pdf">Download the revised Project Brief (PDF)</a></p>
+  <p class="eyeline"><span>Project overview</span></p>
+  <h1>Campus Laboratory Patrols</h1>
+  <p class="subhead">Hazardous gas leak warnings and fire localization</p>
+  <p class="lead">An alarm points to the west zone on Level 2. Which laboratory might be affected? We plan to map gas readings, doorway images and blind spots from routine corridor patrols by a quadruped robot.</p>
 </header>
 <div class="wrap article-layout article-layout--major">
 <article class="article">
-
-
-
-
-
-
-
-
-<section class="chapter" id="pilot"><h2>Pilot scope</h2><section id="problem">
-<h3>From a gas alert to an equipment recheck</h3>
-
-
-<p>The team walked through an alert and shift change in metro and airport concept models. A map marker still left the receiving staff with several nearby fittings to inspect. The pilot focuses on one authorised equipment room and its corridor and links the suspected source to the stops, readings, and images that support it.</p>
-<details class="detail background-detail"><summary>Alert reports and sources</summary><p>After an indoor gas alert, staff need to know which equipment to check next. Towngas reported an average emergency-team arrival time of 21.12 minutes in Hong Kong in 2024. On SGN’s Southern network, 98.03% of uncontrolled gas escapes were attended within one hour in 2024/25, leaving 1.97% beyond one hour. <a href="https://storage.towngas.com/static-site/ESG/ESG-Report-2024/towngas-esgr2024-summary-en.pdf">Towngas 2024 ESG report</a> · <a href="https://www.sgn.co.uk/sites/default/files/media-entities/documents/2025-07/Notice%20of%20Rights%202024%2025%20FINAL.pdf#page=3">SGN standards of performance</a></p><p>In its preliminary account of a 2025 incident in Bristol, Pennsylvania, the NTSB records reports of gas odour in the basement boiler room and a first-floor hallway. A technician found a leaking valve on the meter assembly in the basement. For this pilot, the case illustrates why the inspection record needs separate fields for alert locations and equipment to recheck. <a href="https://www.ntsb.gov/investigations/Pages/PLD26FR003.aspx">NTSB preliminary findings, PLD26FR003</a></p></details>
-<details class="detail background-detail" id="field-practice">
-<summary>Working dogs in field inspection and the pilot task</summary>
-<p><strong>Transit security dogs.</strong> Police patrol Guangzhou Metro with dogs that screen items such as bags by scent. This is a practical example of mobile inspection in stations. The pilot will test whether the quadruped can repeat patrols in one authorised equipment room and its adjacent corridor, then return to resample after detecting an anomaly. <a href="https://gaj.gz.gov.cn/gaxw/ztbd/jyxf/content/post_8920418.html">Guangzhou Public Security Bureau’s metro security case</a></p>
-<p><strong>Pipeline leak detection dogs.</strong> The US Pipeline and Hazardous Materials Safety Administration (PHMSA) documents the use of trained dogs to detect and locate small natural gas leaks. This case relates to what the robot does after an alert. It samples at multiple locations to narrow the suspected source area, then gives maintenance staff the candidate location, images of nearby equipment, and sampling records for a recheck. <a href="https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-09/Report%20to%20Congress%20-%20Integrity%20Assessments%20of%20Distribution%20Pipelines.pdf#page=44">PHMSA’s distribution pipeline integrity assessment report, p. C-2</a></p>
-<p>Earlier ethanol trials on a wheeled platform provide experimental evidence for mobile sampling and indoor gas source localisation. Controlled trials will evaluate how the quadruped patrols, resamples after alerts, marks the suspected source, and hands over its records. They will also measure false alarms in the presence of background odours. </p>
-</details>
-</section><section id="scope">
-<h3>Pilot task and scope</h3>
-<p>The site operator confirms permitted routes, stops, and room and equipment labels. The robot samples at permitted stops to locate one controlled test source. No-source trials assess false alarms. Receiving staff choose a recheck location from the source estimate, associated observations, and missed stops on the map.</p>
-<p>The first phase uses one area, one target, and one robot. Multi-floor travel is part of the navigation research and a future extension. Outdoor routes, simultaneous sources, and active passenger areas are reserved for later evaluation.</p><div class="gallery brief-scenes">
-<figure class="media">
-<img alt="Metro concept model with stairs, platform, and equipment area" height="1200" loading="lazy" src="../assets/brief-metro.png" width="2200"/>
-<figcaption>Metro concept model for discussing access routes and stops near equipment rooms.</figcaption>
-</figure>
-<figure class="media">
-<img alt="Airport terminal concept model showing the lounge and the service area behind it" height="1200" loading="lazy" src="../assets/brief-airport.png" width="2200"/>
-<figcaption>Airport concept model for distinguishing the lounge from the service passage.</figcaption>
-</figure>
+  <section class="chapter" id="pilot">
+    <h2>Pilot scope</h2>
+    <div id="problem">
+      <h3 id="scope">Test site</h3>
+      <p>We plan to run patrol trials on the HKUST(GZ) campus.</p>
+<p class="source">Photos and links are from the <a href="https://instrumentsharelab.hkust-gz.edu.cn/Home/Index?XPath=000">HKUST(GZ) shared instrument portal</a>.</p>    </div>
+<section class="centers" aria-labelledby="centers-title" aria-roledescription="carousel" id="centers" data-labs>
+  <div class="labs-frame">
+    <h3 id="centers-title"><a href="https://instrumentsharelab.hkust-gz.edu.cn/Home/Index?XPath=000" target="_blank" rel="noopener noreferrer" title="HKUST(GZ) shared instrument portal">Laboratory Centers</a></h3>
+    <div class="labs-viewport">
+      <div class="labs-track">
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="1 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062000" title="Materials Characterization and Preparation Facility (GZ) · 材料表征与制备中央实验室" aria-label="Materials Characterization and Preparation Facility (GZ) · 材料表征与制备中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062000.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Materials Characterization and Preparation Facility (GZ) · 材料表征与制备中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062002" title="Biosciences Central Research Facility (GZ) · 生物科学中央实验室" aria-label="Biosciences Central Research Facility (GZ) · 生物科学中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062002.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Biosciences Central Research Facility (GZ) · 生物科学中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062014" title="Sustainable Atmospheric Environment Research Facility · 可持续大气环境中央实验室" aria-label="Sustainable Atmospheric Environment Research Facility · 可持续大气环境中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062014.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Sustainable Atmospheric Environment Research Facility · 可持续大气环境中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000000003001" title="Red Bird Maker Space · 红鸟学创空间" aria-label="Red Bird Maker Space · 红鸟学创空间 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000000003001.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Red Bird Maker Space · 红鸟学创空间</span>
+          </a>
+        </div>
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="2 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062003" title="Materials, Design and Manufacturing Facility (GZ) · 材料、设计和制造中央实验室" aria-label="Materials, Design and Manufacturing Facility (GZ) · 材料、设计和制造中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062003.png" alt="" width="280" height="180" draggable="false" decoding="async"></span>
+            <span class="lab-name">Materials, Design and Manufacturing Facility (GZ) · 材料、设计和制造中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062005" title="Bio-inspired Engineering Research Facility · 生物启发工程中央实验室" aria-label="Bio-inspired Engineering Research Facility · 生物启发工程中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062005.jpg" alt="" width="280" height="180" draggable="false" decoding="async"></span>
+            <span class="lab-name">Bio-inspired Engineering Research Facility · 生物启发工程中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062006" title="Wave Functional Metamaterial Research Facility · 波功能超材料中央实验室" aria-label="Wave Functional Metamaterial Research Facility · 波功能超材料中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062006.jpg" alt="" width="280" height="180" draggable="false" decoding="async"></span>
+            <span class="lab-name">Wave Functional Metamaterial Research Facility · 波功能超材料中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062009" title="Earth and Environmental System Research Facility · 地球与环境系统中央实验室" aria-label="Earth and Environmental System Research Facility · 地球与环境系统中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062009.png" alt="" width="280" height="180" draggable="false" decoding="async"></span>
+            <span class="lab-name">Earth and Environmental System Research Facility · 地球与环境系统中央实验室</span>
+          </a>
+        </div>
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="3 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062016" title="Bioresearch Lab · 生物研究实验室" aria-label="Bioresearch Lab · 生物研究实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062016.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Bioresearch Lab · 生物研究实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062026" title="Dynamic Reconstruction and Applied Meta Studio · 动态重建及应用元实验室" aria-label="Dynamic Reconstruction and Applied Meta Studio · 动态重建及应用元实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062026.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Dynamic Reconstruction and Applied Meta Studio · 动态重建及应用元实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062010" title="Novel IC Exploration Facility · 芯片中央实验室" aria-label="Novel IC Exploration Facility · 芯片中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062010.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Novel IC Exploration Facility · 芯片中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062001" title="Nanosystem Fabrication Facility (GZ) · 微纳系统制造中央实验室" aria-label="Nanosystem Fabrication Facility (GZ) · 微纳系统制造中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062001.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Nanosystem Fabrication Facility (GZ) · 微纳系统制造中央实验室</span>
+          </a>
+        </div>
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="4 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062019" title="Transportation Behavioral Psychology and Safety Lab · 交通行为心理与安全实验室" aria-label="Transportation Behavioral Psychology and Safety Lab · 交通行为心理与安全实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062019.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Transportation Behavioral Psychology and Safety Lab · 交通行为心理与安全实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062012" title="Brain and Intelligence Research Institute · 脑与智能研究所" aria-label="Brain and Intelligence Research Institute · 脑与智能研究所 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/shared-default.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Brain and Intelligence Research Institute · 脑与智能研究所</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062011" title="Laboratory Animal Facility (GZ) · 实验动物中央实验室" aria-label="Laboratory Animal Facility (GZ) · 实验动物中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/shared-default.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Laboratory Animal Facility (GZ) · 实验动物中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062024" title="Brilliant Energy Science and Technology Lab · 超级能源科技主题实验室" aria-label="Brilliant Energy Science and Technology Lab · 超级能源科技主题实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/shared-default.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Brilliant Energy Science and Technology Lab · 超级能源科技主题实验室</span>
+          </a>
+        </div>
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="5 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062031" title="Center for Heterogeneous Integration of Microsystems and Packaging · 微系统异构集成与封装中心" aria-label="Center for Heterogeneous Integration of Microsystems and Packaging · 微系统异构集成与封装中心 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/shared-default.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Center for Heterogeneous Integration of Microsystems and Packaging · 微系统异构集成与封装中心</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062007" title="Multi-functional Polymeric Membranes Research Facility · 多功能高聚物薄膜中央实验室" aria-label="Multi-functional Polymeric Membranes Research Facility · 多功能高聚物薄膜中央实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/shared-default.jpg" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Multi-functional Polymeric Membranes Research Facility · 多功能高聚物薄膜中央实验室</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003059" title="Low Altitude Systems and Economy Research Institute · 低空经济研究院" aria-label="Low Altitude Systems and Economy Research Institute · 低空经济研究院 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003059.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Low Altitude Systems and Economy Research Institute · 低空经济研究院</span>
+          </a>
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062028" title="Seamless Connectivity and Connected Intelligence Center · 全域互连与网联智能研究中心" aria-label="Seamless Connectivity and Connected Intelligence Center · 全域互连与网联智能研究中心 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062028.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Seamless Connectivity and Connected Intelligence Center · 全域互连与网联智能研究中心</span>
+          </a>
+        </div>
+        <div class="labs-slide" role="group" aria-roledescription="slide" aria-label="6 / 6">
+          <a class="lab-card" href="https://instrumentsharelab.hkust-gz.edu.cn/?XPath=000000003062015" title="Computational Media Art Laboratory · 计算媒体与艺术实验室" aria-label="Computational Media Art Laboratory · 计算媒体与艺术实验室 · opens in a new tab" target="_blank" rel="noopener noreferrer" draggable="false">
+            <span class="lab-photo"><img src="centers/000000003062015.png" alt="" width="280" height="180" draggable="false" decoding="async" loading="lazy"></span>
+            <span class="lab-name">Computational Media Art Laboratory · 计算媒体与艺术实验室</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="labs-controls" hidden>
+      <div class="labs-pages" role="group" aria-label="Choose a group of centers">
+        <button type="button" data-page="1" aria-label="Group 1 of 6" title="Materials Characterization and Preparation Facility (GZ) · Biosciences Central Research Facility (GZ) · Sustainable Atmospheric Environment Research Facility · Red Bird Maker Space"></button>
+        <button type="button" data-page="2" aria-label="Group 2 of 6" title="Materials, Design and Manufacturing Facility (GZ) · Bio-inspired Engineering Research Facility · Wave Functional Metamaterial Research Facility · Earth and Environmental System Research Facility"></button>
+        <button type="button" data-page="3" aria-label="Group 3 of 6" title="Bioresearch Lab · Dynamic Reconstruction and Applied Meta Studio · Novel IC Exploration Facility · Nanosystem Fabrication Facility (GZ)"></button>
+        <button type="button" data-page="4" aria-label="Group 4 of 6" title="Transportation Behavioral Psychology and Safety Lab · Brain and Intelligence Research Institute · Laboratory Animal Facility (GZ) · Brilliant Energy Science and Technology Lab"></button>
+        <button type="button" data-page="5" aria-label="Group 5 of 6" title="Center for Heterogeneous Integration of Microsystems and Packaging · Multi-functional Polymeric Membranes Research Facility · Low Altitude Systems and Economy Research Institute · Seamless Connectivity and Connected Intelligence Center"></button>
+        <button type="button" data-page="6" aria-label="Group 6 of 6" title="Computational Media Art Laboratory"></button>
+      </div>
+      <button type="button" class="labs-play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="resume" d="M4.5 2 14 8l-9.5 6z"/></svg></button>
+      <span class="labs-status sr-only" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <span class="lab-tooltip" hidden aria-hidden="true"></span>
+  </div>
+</section>    <div id="route">
+      <h3>Simulated patrol route</h3>
+      <p>The simulated route has four stops, P1 to P4, along a laboratory corridor. At each stop, the quadruped robot steadies itself, samples the air and takes a photo. It records the time and location and marks missed stops and areas outside its view.</p>
+      <p class="source">The gas leak and fire alarm are independent simulations. The floor plan and both incidents are fictional.</p>
+    </div>
+    <section class="event" id="gas" data-case="gas">
+  <h3>Hazardous gas leak warnings</h3>
+  <p>The <a href="https://instrumentsharelab.hkust-gz.edu.cn/Equipment/Show?id=2d5a6e29-4597-472c-a49a-20ba41bd887d">electrocatalytic reaction system</a> at the Brilliant Energy Science and Technology Lab lists hydrogen, nitrogen and carbon dioxide inlets. A patrol can flag a change from local background levels. Airflow may carry gas far from the leak.</p>
+  <div class="layer-box">
+    <fieldset class="layers" hidden>
+      <legend class="sr-only">Hazardous gas leak warnings · Compare evidence</legend>
+      <label>
+        <input name="gas" type="radio" value="alarm">
+        <span>Alarm only</span>
+      </label>
+      <label>
+        <input name="gas" type="radio" value="full" checked>
+        <span>With patrol data</span>
+      </label>
+    </fieldset>
+    <div class="variants" aria-live="polite" aria-atomic="true">
+      <div class="variant" data-view="alarm" hidden>
+        <figure>
+          <img src="figures/gas-alarm-en.svg" width="720" height="400" alt="The west zone of Level 2 shows the location of simulated detector G1 without any patrol observations." decoding="sync">
+          <figcaption>G1 marks the detector that triggered. Its location alone cannot identify the leaking equipment.</figcaption>
+        </figure>
+        <div class="duty">
+          <p class="alarm-head"><span>Simulation · Duty log</span><time datetime="09:12">09:12</time><strong>Suspected gas leak</strong></p>
+          <p>West zone, Level 2, Demo Building. Simulated hydrogen detector G1 has triggered. The detector location is known. The source is unknown.</p>
+        </div>
+      </div>
+      <div class="variant" data-view="full">
+        <figure>
+          <img src="figures/gas-full-en.svg" width="720" height="400" alt="A route runs from P1 to P4 along a fictional corridor. Detector G1 in the west zone is separate from stop P2 outside Lab A. An outline spans the doorway and corridor. Hatching marks unobserved space." decoding="sync">
+          <figcaption>Figure 1. G1 marks the alarm. P2 marks the earlier sample. The outline shows the area of concern.</figcaption>
+        </figure>
+        <div class="duty">
+          <p class="alarm-head"><span>Simulation · Duty log</span><time datetime="09:12">09:12</time><strong>Suspected gas leak</strong></p>
+          <p>West zone, Level 2, Demo Building. Simulated hydrogen detector G1 has triggered. An unusual reading at P2 at 09:10 points to the Lab A doorway and nearby corridor. The source is unknown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>The simulated detector issues the hydrogen alarm. P2 shows only a local change. We will measure localization error in controlled trials with known source positions.</p>
+</section>
+    <section class="event" id="fire" data-case="fire">
+  <h3>Fire localization</h3>
+  <p>Can staff narrow an east-zone fire alarm to one laboratory? We plan to use the image timestamp to recover the camera position and viewing direction, then match room signs and doorways to the floor plan. A sign and visible flames in the same frame can help distinguish adjacent rooms.</p>
+  <div class="layer-box">
+    <fieldset class="layers" hidden>
+      <legend class="sr-only">Fire localization · Compare evidence</legend>
+      <label>
+        <input name="fire" type="radio" value="alarm">
+        <span>Alarm only</span>
+      </label>
+      <label>
+        <input name="fire" type="radio" value="full" checked>
+        <span>With patrol data</span>
+      </label>
+      <label>
+        <input name="fire" type="radio" value="smoke">
+        <span>Smoke only</span>
+      </label>
+    </fieldset>
+    <div class="variants" aria-live="polite" aria-atomic="true">
+      <div class="variant" data-view="alarm" hidden>
+        <figure>
+          <img src="figures/fire-alarm-en.svg" width="720" height="400" alt="Simulated detector F1 has triggered in the east zone on Level 2. There is no view into either laboratory." decoding="sync">
+          <figcaption>The alarm identifies the east zone. It provides no image evidence to identify a room.</figcaption>
+        </figure>
+        <div class="duty">
+          <p class="alarm-head"><span>Simulation · Duty log</span><time datetime="15:40">15:40</time><strong>Suspected fire</strong></p>
+          <p>East zone, Level 2, Demo Building. Simulated fire detector F1 has triggered. The affected room is unknown.</p>
+        </div>
+      </div>
+      <div class="variant" data-view="full">
+        <figure>
+          <img src="figures/fire-full-en.svg" width="720" height="400" alt="The camera at P4 looks through the doorway of Lab B. Detector F1 is in the east zone. The marked area is just inside the entrance. The rear of the room is hidden." decoding="sync">
+          <figcaption>Figure 2. The view from P4 shows flames just inside Lab B. The outline marks the visible area.</figcaption>
+        </figure>
+        <div class="duty">
+          <p class="alarm-head"><span>Simulation · Duty log</span><time datetime="15:40">15:40</time><strong>Suspected fire</strong></p>
+          <p>East zone, Level 2, Demo Building. F1 has triggered a simulated fire alarm. The 15:40 frame from P4 shows the Lab B sign and flames just inside its doorway. The back of the room is hidden. The point of origin is unknown.</p>
+        </div>
+      </div>
+      <div class="variant" data-view="smoke" hidden>
+        <figure>
+          <img src="figures/fire-smoke-en.svg" width="720" height="400" alt="Smoke is visible from P4 in the east corridor only. The outline stays within the corridor, with both room interiors unobserved." decoding="sync">
+          <figcaption>Alternate replay. Only the corridor segment with visible smoke is marked. No room is identified as the source.</figcaption>
+        </figure>
+        <div class="duty">
+          <p class="alarm-head"><span>Simulation · Duty log</span><time datetime="15:40">15:40</time><strong>Suspected fire</strong></p>
+          <p>East zone, Level 2, Demo Building. F1 has triggered a simulated fire alarm. The 15:40 frame from P4 shows smoke in the east corridor only. The room interior is hidden. Neither the affected room nor the point of origin is known.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Smoke can drift. If only the corridor is visible, staff see just the affected segment. The log retains any conflict between the alarm and the image. The <a href="https://instrumentsharelab.hkust-gz.edu.cn/Equipment/Show?id=711c2e3e-4e8c-47ef-8b9b-a7df174d763d">high-temperature furnace</a> at the Materials, Design and Manufacturing Facility inspired a separate test of whether normal heating triggers a false fire alert.</p>
+</section>
+    <aside class="safety" id="field-practice">
+      <h3>Reporting a real alarm</h3>
+      <p>Follow university procedures immediately, without waiting for robot verification. The robot can supply previously collected observations from safe locations. It must stay outside suspected hazard areas. It cannot replace fixed alarms or issue an all-clear.</p>
+      <p class="source"><a href="https://lhsd.hkust-gz.edu.cn/events/%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%BC%82%E5%B8%B8%E6%8A%A5%E8%AD%A6%E6%8A%A5%E5%91%8A%E6%B5%81%E7%A8%8B%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E6%8C%87%E5%8D%97%E5%8F%91%E5%B8%83/">Laboratory alarm reporting notice</a> · <a href="https://hse.hkust-gz.edu.cn/wp-content/uploads/2024/02/%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%88%E5%B9%BF%E5%B7%9E%EF%BC%89%E7%81%AB%E7%81%BE%E4%B8%93%E9%A1%B9%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88.pdf#page=9">University fire emergency plan, Section 4.2</a></p>
+    </aside>
+  </section>
+  <section class="chapter" id="system">
+    <h2>Inspection and handover</h2>
+    <section id="workflow">
+      <h3>From a patrol stop to the duty log</h3>
+      <p>Staff should be able to select a map entry and see when and where the observation was made, the original image or reading, and any reason for uncertainty. Five workstreams share a mission ID, a clock and a map coordinate system.</p>
+      <ol id="interfaces" class="sequence">
+        <li><h4><a href="../individual/adaptive-sampling.en.html">Intelligent Decision-Making and Task Planning</a></h4><p>Choose stops within the permitted area. During routine patrols, record obstructions and select another reachable stop. Controlled gas trials will compare fixed and adaptive sampling.</p></li>
+        <li><h4><a href="../individual/navigation.en.html">Autonomous Navigation and Motion Control</a></h4><p>Use onboard depth sensing and memory of the route to reach each stop. Report time, pose and access status. Pause if localization fails and retain the last reliable pose.</p></li>
+        <li><h4><a href="../individual/sensing.en.html">Robotic Platforms and Sensing Systems</a></h4><p>Wait for the robot to settle and the sensor to respond. Log the sampling time, sensor pose and reading. Flag unstable stops and missing readings as invalid.</p></li>
+        <li><h4><a href="../individual/vision.en.html">Visual Perception and Scene Understanding</a></h4><p>Link equipment and room signs to the camera pose at capture. Test smoke and flame recognition in simulated footage and flag obscured or unmatched images.</p></li>
+        <li><h4><a href="../individual/digital-twin.en.html">Multimodal Fusion and Digital Twins</a></h4><p>Align routes, samples, images and alarm zones. Distinguish observation points, areas of concern and blind spots. Link each duty log entry back to the original records.</p></li>
+      </ol>
+      <p class="map-note">The floor plan defines permitted areas and displays observations. The navigation module uses onboard observations to decide how to reach each stop.</p>
+    </section>
+    <section id="prototype">
+      <h3>What the prototype can support</h3>
+      <dl class="definition">
+        <div><dt>Current hardware</dt><dd>The Unitree Go2 EDU carries a Livox Mid360 and Jetson Orin NX. An ESP32 logs relative BME680 responses. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf#page=51">Section 8.2 of the data sheet</a> rules out safety-critical use. The readings cannot identify hydrogen or establish a hazardous concentration.</dd></div>
+        <div><dt>Prior work</dt><dd>Ethanol trials on a wheeled robot explored mobile sampling and source localization. <a href="../news/quadruped-navigation-2026-12-14.en.html">Quadruped simulations</a> tested navigation. Campus leak warnings and fire localization still require validation.</dd></div>
+        <div><dt>Proposed additions</dt><dd>The university reports on <a href="https://lhsd.hkust-gz.edu.cn/events/2026%E5%B9%B4%E5%BA%A6%E5%AE%9E%E9%AA%8C%E5%AE%A4%E6%B0%94%E4%BD%93%E6%8E%A2%E6%B5%8B%E5%99%A8%E6%A0%A1%E5%87%86%E6%9C%8D%E5%8A%A1/">laboratory detector calibration</a>. Our first tests will use simulated alarms and recorded imagery. No connection to campus alarms is in place. Sensor selection, thermal imaging and access permissions remain open.</dd></div>
+      </dl>
+    </section>
+  </section>
+  <section class="chapter" id="evaluation">
+    <h2>Validation and acceptance</h2>
+    <section id="metrics">
+      <h3>Can staff locate the right area faster?</h3><p>For each simulated event, different reviewers will see either the alarm alone or the alarm with the patrol map and log. Each person sees only one version per event. We will compare accuracy and decision time against a separate scoring key and record “undetermined” answers.</p>
+      <dl class="definition">
+        <div><dt>Gas leak warnings</dt><dd>Compare the time to first detection across patrol intervals. Measure the delay from the first valid observation to notification separately. Report miss rates, false alert rates in no-source trials and sensor failures.</dd></div>
+        <div><dt>Fire localization</dt><dd>For known fire locations, report rates of correct, neighboring-room and undetermined answers. Measure false alarms during normal heating separately.</dd></div>
+      </dl>
+    </section>
+    <section id="validation">
+      <h3>Proposed reviews for 2027</h3>
+      <ol class="milestones">
+        <li><div class="phase"><strong>M1</strong><span>Jan to Feb</span></div><div><h4>Route and sampling</h4><p>Simulate one floor, set the sampling window and time budget, and request site and bench access.</p></div></li>
+        <li><div class="phase"><strong>M2</strong><span>Mar to May</span></div><div><h4>Integration replay</h4><p>Replay valid samples, obstructions, unstable stops and missing data. Check image alignment and stopping on localization loss.</p></div></li>
+        <li><div class="phase"><strong>M3</strong><span>Jun to Aug</span></div><div><h4>Task tests</h4><p>Compare sampling strategies on unseen layouts. Replay fire and heating cases. Test fixed stops only in an approved, safe mock setting.</p></div></li>
+        <li><div class="phase"><strong>M4</strong><span>Sep to Nov</span></div><div><h4>Staff review</h4><p>Use timing, evidence and location errors from the comparison to refine the map and messages.</p></div></li>
+      </ol>
+      <details class="detail" id="targets">
+        <summary>Proposed targets for the single-source study</summary>
+        <p>For each strategy, the M3 goal is at least 18 of 20 single-source simulations within 1.5 m on the floor plan. Timeouts and missing estimates count as failures. The target allows at most one false report in 20 no-source trials. Fire criteria are separate.</p>
+      </details>
+    </section>
+    <section id="approvals">
+      <h3>Decisions before a pilot</h3><p>Confirm routes, image capture, data retention, alarm interfaces and recipients with the university. Agree with supervisors on fire scenarios, simulation data, odometry and source estimation roles, and acceptance criteria.</p>
+    </section>
+    <div class="project" id="original">
+      <h4>Registered project title</h4>
+      <p lang="en">Mobile Robotic Inspection for Gas Source Localization and Evidence Handover in Public Spaces</p>
+      <p>The pilot location and the plan for evaluating fire localization are pending review.</p>
+    </div>
+  </section>
+</article>
+<nav class="toc" aria-label="On this page">
+  <p>On this page</p>
+  <a href="#pilot">Pilot scope</a>
+  <a class="sub" href="#centers">Laboratory centers</a>
+  <a class="sub" href="#gas">Gas leak warnings</a>
+  <a class="sub" href="#fire">Fire localization</a>
+  <a href="#system">Inspection and handover</a>
+  <a href="#evaluation">Validation and acceptance</a>
+</nav>
 </div>
-<p class="source">Scene renders are from the Project Brief. Train-asset provenance and licence details are in the <a href="../../../static/models/sources.html">model notes</a>.</p>
-</section></section><section class="chapter" id="system"><h2>Inspection and handover</h2><section id="workflow">
-<h3>Inspection and evidence handover</h3>
-<p>Airflow can carry gas away from its source. Readings from several stops can narrow the likely region, equipment images help staff identify what to check, and missed-stop markers show where more evidence is needed.</p><ol class="brief-flow">
-<li><h3>Process observations in parallel</h3><p>Identify candidate equipment in camera images and use earlier valid readings to update the estimated source region and uncertainty.</p></li>
-<li><h3>Select the next permitted stop</h3><p>Combine the estimated source region, equipment cues, permissions, and reachability. Navigation receives the goal, uses depth and spatial memory, and reports arrival or blockage.</p></li>
-<li><h3>Sample after settling</h3><p>Confirm that the robot has settled and wait for the sensor response. Valid readings update the estimate. A blocked route prompts reselection. The sampling status determines whether to retry or choose a new stop.</p></li>
-<li><h3>Export the handover record</h3><p>Link the route, images, readings, status, and missed stops by mission ID and time. Receiving staff consult the export, identify the next check, and cite its supporting observation.</p></li>
-</ol><p>Reject goals outside approved areas. Replan around a blockage and pause on pose loss. Exclude invalid samples and use valid readings to guide resampling when image and gas cues disagree. Log unresolved cases for review before handover.</p><aside class="note"><p><strong>Two uses of spatial information.</strong> The task layer uses the site map to define permission and handover locations. The navigation workstream studies arrival using onboard observations and spatial memory.</p></aside>
-</section><section id="interfaces">
-<h3>How the five workstreams connect</h3>
-<p>Use a shared mission ID, clock, and map frame. Keep the robot, camera, and gas-sensor poses at the corresponding acquisition times along with goal status, reading validity, and exception reasons. Shaojie’s module supplies readings. The team will confirm the odometry provider, shared estimator maintainer and fallback contacts.</p><details class="detail interface-detail"><summary>Workstream outputs and recipients</summary><div aria-label="Pilot interfaces" class="table-scroll" role="region" tabindex="0">
-<table>
-<caption>Pilot interfaces</caption>
-<thead><tr><th scope="col">Workstream</th><th scope="col">Output</th><th scope="col">Recipient</th></tr></thead>
-<tbody>
-<tr><th class="wrap-label" scope="row"><a href="../individual/vision.en.html">Visual Perception and Scene Understanding</a></th><td>Label candidate valves and flanges in camera images and return the class, confidence, and image ID.</td><td>Sampling and the digital twin</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/adaptive-sampling.en.html">Intelligent Decision-Making and Task Planning</a></th><td>Select a permitted stop using the source estimate, available image cues, site constraints, and the last stop outcome.</td><td>Navigation and onboard sensing</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/navigation.en.html">Autonomous Navigation and Motion Control</a></th><td>Navigate using depth, pose, and the route already travelled. Report arrival or blockage and the corresponding pose.</td><td>Sampling and onboard sensing</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/sensing.en.html">Robotic Platforms and Sensing Systems</a></th><td>Confirm that the robot has settled, trigger sampling, and return a timestamped valid reading or a fault.</td><td>Source estimation and the digital twin</td></tr>
-<tr><th class="wrap-label" scope="row"><a href="../individual/digital-twin.en.html">Multimodal Fusion and Digital Twins</a></th><td>Align the trajectory to the site model with LiDAR, link images, readings, and missed stops, and export by mission ID.</td><td>Sampling and receiving inspection staff</td></tr>
-</tbody>
-</table>
-</div></details><aside class="note"><p><strong>First integration run.</strong> Choose one controlled same-floor route, one target, and one exception. Check the successful path from arrival to export and the exception path from status reporting to reselection or retry.</p></aside>
-</section><section id="prototype">
-<h3>Prototype and traceable observations</h3><figure class="media handover-figure">
-<img alt="Handover concept showing the map, sampling stops, suspected source, and related observations" height="2060" loading="lazy" src="../assets/handover-concept.png" width="3200"/>
-<figcaption>Handover interface concept. The locations and readings illustrate the structure of the record.</figcaption>
-</figure>
-<p>The Unitree Go2 EDU prototype carries a Livox Mid360 and Jetson Orin NX. An ESP32 logs the BME680’s relative gas response. Controlled source and background measurements establish response and recovery times, which determine the sampling window at each stop and the interval between readings.</p>
-<p>At a marked stop, record a valve or flange detection with the image timestamp and camera pose. Use depth and pose to place the cue in the site map, then associate the gas reading with its sampling time and sensor pose. Preserve a fault flag when a reading is missing.</p>
-<p>The receiving view links locations, original images, timestamped readings, suspected regions, and missed stops. In the handover task, staff choose a next inspection point and identify the observation that supports it.</p>
-</section></section><section class="chapter" id="evaluation"><h2>Validation and acceptance</h2><section id="validation">
-<h3>M1–M4 validation plan</h3>
-<p>The team proposes four reviews for 2027. The High Bay and sports hall are candidate sites. Room access, equipment loans and direct feedback from venue and receiving staff are pending.</p>
-<ol class="milestones">
-<li><div class="phase-time"><strong>M1</strong><span>Jan–Feb</span></div><div><p>Simulate one room-and-corridor route. Seek venue and bench access.</p><p class="phase-output"><strong>Deliverable</strong> A task record and route sketch. Set the sampling window and comparison time limit.</p></div></li>
-<li><div class="phase-time"><strong>M2</strong><span>Mar–May</span></div><div><p>Replay four stop outcomes and a simulated loss of odometry.</p><p class="phase-output"><strong>Deliverable</strong> Check image and reading registration at one stop. Time one valid and one failed exchange.</p></div></li>
-<li><div class="phase-time"><strong>M3</strong><span>Jun–Aug</span></div><div><p>Compare fixed and adaptive stops on held-out layouts. Run fixed stops on an approved campus route.</p><p class="phase-output"><strong>Deliverable</strong> Review location, false alarms and decision time before adaptive robot trials.</p></div></li>
-<li><div class="phase-time"><strong>M4</strong><span>Sep–Nov</span></div><div><p>Ask a receiving inspector to use five exported cases, including one missed stop.</p><p class="phase-output"><strong>Deliverable</strong> Review choices and evidence in late October. Reserve early November for a repeat.</p></div></li>
-</ol><p>Travel, settling, and sampling share the time budget. Report median localization error among source-present runs that return an estimate. Report missing estimates across all source-present runs and false alarms across all no-source runs. A run without image cues tests their role in choosing stops.</p>
-</section><section id="metrics">
-<h3>Proposed targets and site preparation</h3>
-<div aria-label="Project Brief acceptance targets, subject to M1 review and a shared time limit" class="table-scroll" role="region" tabindex="0">
-<table>
-<caption>Project Brief acceptance targets, subject to M1 review and a shared time limit</caption>
-<thead><tr><th scope="col">Measure</th><th scope="col">Target</th></tr></thead>
-<tbody>
-<tr><th class="wrap-label" scope="row">Route and sensing (M1)</th><td>Export one simulated route with a task ID. On the bench, correctly classify at least four of five new source trials and four of five background trials.</td></tr>
-<tr><th class="wrap-label" scope="row">Integration replay (M2)</th><td>Classify all four stop outcomes, accept zero invalid readings and halt in the simulated odometry-loss case.</td></tr>
-<tr><th class="wrap-label" scope="row">Localization (M3)</th><td>For each strategy, at least 18 of 20 single-source simulations on unseen layouts have a horizontal error no greater than 1.5 m. Count timeouts and missing estimates as failures.</td></tr>
-<tr><th class="wrap-label" scope="row">False alarms (M3)</th><td>For each strategy, at most one false alarm in 20 no-source simulations under the same time limit.</td></tr>
-<tr><th class="wrap-label" scope="row">Point selection (M3)</th><td>On Jetson Orin NX replay, issue a target or retry in one second for at least 95% of events that require a decision. Start timing when the planner receives a valid reading or failure report.</td></tr>
-<tr><th class="wrap-label" scope="row">Campus run (M3)</th><td>Complete one authorised fixed-stop run and reconcile arrival, stable sampling and the export with the log.</td></tr>
-<tr><th class="wrap-label" scope="row">Handover (M4)</th><td>In at least four of five controlled cases, staff choose the correct recheck point and cite a matching observation within two minutes of opening the export.</td></tr>
-</tbody>
-</table>
-</div><p>The venue authorises access, filming and any restart under its procedures. Equipment custodians approve loans and bench use. The team prepares the test and coordinates technical recovery. Simulation and replay can continue while approvals are pending.</p><p class="source">The scope, implementation stages, and targets come from the Proposal Brief. The <a href="../news/pqa.en.html#schedule">official PQA schedule</a> gives the defense dates.</p>
-</section></section><div class="related"><a href="../individual/index.en.html">Research updates</a><a href="../research/index.en.html">Field research</a><a href="../news/meeting.en.html">Meeting agenda</a></div></article>
-<nav aria-label="Page contents" class="toc"><p>On this page</p><a href="#pilot">Pilot scope</a><a href="#system">Inspection and handover</a><a href="#evaluation">Validation and acceptance</a></nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · Campus Laboratory Patrols</p><a href="#main">Back to top ↑</a></div></footer>
 </div>
-  </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><p>Red Bird MPhil · Public-space robotic inspection and evidence handover</p></div></footer>
 </body>
 </html>

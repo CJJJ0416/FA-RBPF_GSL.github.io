@@ -512,8 +512,9 @@ def render_collections(records, output):
                 ).get_text()
             use_previews(other)
             sections.frame(other, name)
-            other.h1.string = MENU[name][sections.en]
-            other.title.string = other.h1.string + " · RBM"
+            if name != "major":
+                other.h1.string = MENU[name][sections.en]
+                other.title.string = other.h1.string + " · RBM"
             path.write_text(str(other), encoding="utf-8")
         individual_list = output / MEETING / "individual" / f"index{suffix}"
         page = soup(individual_list.read_text(encoding="utf-8"))
@@ -521,8 +522,8 @@ def render_collections(records, output):
         page.select_one("h1").string = MENU["individual"][sections.en]
         page.title.string = page.h1.string + " · RBM"
         intro = sections.t(
-            "从识别现场设备到复查疑似气源，五个方向共享同一份巡检记录。",
-            "Five research areas share one inspection record, from identifying equipment to reviewing suspected sources.",
+            "五个研究方向将巡检路线、气体读数和现场图像汇入同一份记录，帮助值班人员判断疑似泄漏或火情的位置。",
+            "Five research areas bring patrol routes, gas readings and images into one record to help staff locate signs of leaks or fire.",
         )
         page.select_one(".lead").string = intro
         page.select_one('meta[name="description"]')["content"] = intro

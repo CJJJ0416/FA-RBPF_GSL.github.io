@@ -20,7 +20,7 @@
       {
         "type": "html",
         "label": "已有材料",
-        "html": "<section class=\"evidence-section\" id=\"material\"><h2>已有材料</h2><p>项目资料提供设备标签与置信度的展示示例。联调时需把标签与原始图像、拍摄时间和相机位姿关联。候选标签的价值用后续标记点核对评估。</p><div class=\"link-group\"><a class=\"button\" href=\"../assets/handover-target.png\">打开设备视觉线索示例</a></div>\n<p>联调样例使用阀门和法兰标签、图像索引、设备深度、采集时间及相机位姿。标签置信度描述设备识别，复查判断使用该点及邻近停驻点的气体观测。<a href=\"../major/index.html#prototype\">一次停驻的证据核对</a></p>\n</section>"
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>已有材料</h2><p>项目资料提供设备标签与置信度的展示示例。联调时需把标签与原始图像、拍摄时间和相机位姿关联。候选标签的价值用后续标记点核对评估。</p><div class=\"link-group\"><a class=\"button\" href=\"../assets/handover-target.png\">打开设备视觉线索示例</a></div>\n<p>联调样例使用阀门和法兰标签、图像索引、设备深度、采集时间及相机位姿。标签置信度描述设备识别，复查判断使用该点及邻近停驻点的气体观测。<a href=\"../major/index.html#gas\">一次停驻的证据核对</a></p>\n</section>"
       },
       {
         "type": "html",
@@ -50,7 +50,7 @@
       {
         "type": "html",
         "label": "Current material",
-        "html": "<section class=\"evidence-section\" id=\"material\"><h2>Current material</h2><p>The project has prepared examples of device labels and confidence scores. The integration run will associate each label with the original image, capture time, and camera pose. Checks at marked locations will establish how useful the labels are.</p><div class=\"link-group\"><a class=\"button\" href=\"../assets/handover-target.png\">Open the device-cue example</a></div>\n<p>The integration example uses valve and flange labels, image IDs, device depth, capture time, and camera pose. Label confidence describes equipment recognition. The recheck decision uses gas observations at this stop and its neighbours. <a href=\"../major/index.en.html#prototype\">Tracing the evidence from one stop</a></p>\n</section>"
+        "html": "<section class=\"evidence-section\" id=\"material\"><h2>Current material</h2><p>The project has prepared examples of device labels and confidence scores. The integration run will associate each label with the original image, capture time, and camera pose. Checks at marked locations will establish how useful the labels are.</p><div class=\"link-group\"><a class=\"button\" href=\"../assets/handover-target.png\">Open the device-cue example</a></div>\n<p>The integration example uses valve and flange labels, image IDs, device depth, capture time, and camera pose. Label confidence describes equipment recognition. The recheck decision uses gas observations at this stop and its neighbours. <a href=\"../major/index.en.html#gas\">Tracing the evidence from one stop</a></p>\n</section>"
       },
       {
         "type": "html",

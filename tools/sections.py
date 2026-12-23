@@ -103,8 +103,8 @@ class Sections:
         nodes = [f"<li>{area_link(key, zh, en)}</li>" for key, zh, en in steps]
         twin = area_link("digital-twin", "数字孪生", "Digital twin")
         records = self.t(
-            "把设备图像、行走轨迹和气体读数汇成同一份记录，供现场复查。",
-            "Equipment images, routes and gas readings form a shared record for follow-up.",
+            "将沿途图像、行走轨迹和气体读数标在楼层图上，供值班人员复查。",
+            "Staff can review patrol images, the route and gas readings on a single floor plan.",
         )
         feedback = self.t(
             "路线受阻、气体读数更新或发现漏查点后，任务规划会重新选择采样位置。",
@@ -183,11 +183,10 @@ class Sections:
             body = "".join(parts)
         else:
             text = self.t(
-                "查看项目提案、组会记录与答辩材料。",
-                "Browse project documents, meeting notes and assessment materials.",
+                "查看提案模板、组会记录与答辩材料。",
+                "Browse the proposal template, meeting notes and assessment materials.",
             )
             files = [
-                ("Project_Brief.pdf", "项目提案", "Project brief"),
                 ("pqa-outline.pdf", "PQA 大纲", "PQA outline"),
                 ("proposal-template.zip", "提案模板", "Proposal template"),
             ]
@@ -216,6 +215,7 @@ class Sections:
             nav.append(f'<a href="{base}{folder}/index{self.s}"{current}>{labels[self.en]}</a>')
         put(page.select_one(".global-nav"), "".join(nav))
         footer = page.select_one(".footer-inner")
+        footer.p.string = "Red Bird MPhil · " + self.t("校园实验室巡检", "Campus Laboratory Patrols")
         for old in footer.select("a"):
             old.decompose()
         footer_links = [

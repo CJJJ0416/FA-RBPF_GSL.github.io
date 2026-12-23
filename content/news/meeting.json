@@ -16,7 +16,7 @@
       {
         "type": "html",
         "label": "会前准备",
-        "html": "<section id=\"prepare\"><h2>会前准备</h2><ul><li>每个课题带一项可以展示的成果或证据、一个需要组内协调的问题和下一步交付。</li>\n<li>把 2027 年 1 月 11–24 日的可用时段发给组长，协助核对导师和委员会成员的时间。</li>\n<li>每人带一个英文提案题目与研究问题，写明对小组交付的接口。</li></ul>\n<p>会前先过一遍 <a href=\"../major/index.html#workflow\">Project Brief 巡检流程</a>。每个课题确定一项接收的数据和一项可用交付，组会上用成功和异常各一个案例核对接口。</p>\n</section>"
+        "html": "<section id=\"prepare\"><h2>会前准备</h2><ul><li>每个课题带一项可以展示的成果或证据、一个需要组内协调的问题和下一步交付。</li>\n<li>把 2027 年 1 月 11–24 日的可用时段发给组长，协助核对导师和委员会成员的时间。</li>\n<li>每人带一个英文提案题目与研究问题，写明对小组交付的接口。</li></ul>\n<p>会前先过一遍 <a href=\"../major/index.html#workflow\">项目概览中的巡检流程</a>。每个课题确定一项接收的数据和一项可用交付，组会上用成功和异常各一个案例核对接口。</p>\n</section>"
       },
       {
         "type": "html",
@@ -39,7 +39,7 @@
       {
         "type": "html",
         "label": "Preparation",
-        "html": "<section id=\"prepare\"><h2>Preparation</h2><ul><li>Bring one piece of evidence, one issue to resolve with the team, and the next deliverable.</li><li>Send your availability within 11–24 January 2027 to the team lead and help coordinate supervisor and committee availability.</li><li>Bring an English proposal title, a research question, and the interface your work provides to the project.</li></ul>\n<p>Review the <a href=\"../major/index.en.html#workflow\">Project Brief workflow</a> before the meeting. Each workstream identifies one input and one deliverable. The team checks the interfaces against one successful case and one exception.</p>\n</section>"
+        "html": "<section id=\"prepare\"><h2>Preparation</h2><ul><li>Bring one piece of evidence, one issue to resolve with the team, and the next deliverable.</li><li>Send your availability within 11–24 January 2027 to the team lead and help coordinate supervisor and committee availability.</li><li>Bring an English proposal title, a research question, and the interface your work provides to the project.</li></ul>\n<p>Review the <a href=\"../major/index.en.html#workflow\">inspection workflow</a> before the meeting. Each workstream identifies one input and one deliverable. The team checks the interfaces against one successful case and one exception.</p>\n</section>"
       },
       {
         "type": "html",

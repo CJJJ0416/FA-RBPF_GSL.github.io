@@ -30,7 +30,7 @@
       {
         "type": "html",
         "label": "一排阀门带来的启发",
-        "html": "<section id=\"handover\"><h2>一排阀门带来的启发</h2><p>一张照片里，轮足机器人面前的阀门沿管线排成一列。它们的外形十分相似，即使把其中一只拍得很清楚，单看特写也很难判断它在整排设备中的位置。</p><p>在本组的气体巡检项目中，机器人停下采样时可以多拍一张环境照。近照拍清阀门编号，环境照把附近的支管和弯头也拍进去。复查人员在地图上点开采样记录，就能对照当时的气体读数和两张照片，先顺着管线找到位置，再核对阀门编号。</p><p class=\"source\">参访现场照片中的演示资料来自璇玑动力。</p><p><a href=\"../major/index.html#prototype\">巡检交接示意图</a></p></section>"
+        "html": "<section id=\"handover\"><h2>一排阀门带来的启发</h2><p>一张照片里，轮足机器人面前的阀门沿管线排成一列。它们的外形十分相似，即使把其中一只拍得很清楚，单看特写也很难判断它在整排设备中的位置。</p><p>在本组的气体巡检项目中，机器人停下采样时可以多拍一张环境照。近照拍清阀门编号，环境照把附近的支管和弯头也拍进去。复查人员在地图上点开采样记录，就能对照当时的气体读数和两张照片，先顺着管线找到位置，再核对阀门编号。</p><p class=\"source\">参访现场照片中的演示资料来自璇玑动力。</p><p><a href=\"../major/index.html#gas\">巡检交接示意图</a></p></section>"
       }
     ]
   },
@@ -53,7 +53,7 @@
       {
         "type": "html",
         "label": "What a row of valves taught us",
-        "html": "<section id=\"handover\"><h2>What a row of valves taught us</h2><p>In one photograph, a wheeled quadruped faced a row of nearly identical valves. Even a sharp close-up of one valve would tell us little about where it sat in the row.</p><p>For our gas inspection project, we could have the robot take a second photo at each sampling stop. A close-up would show the valve tag, while a wider shot would include the nearby pipe branches and bends. An inspector could open the record on the map to see the gas reading and both photos, follow the pipework to the right spot and then check the valve tag.</p><p class=\"source\">The photographs show slides presented by ASTRALL Dynamics during the visit.</p><p><a href=\"../major/index.en.html#prototype\">Handover concept</a></p></section>"
+        "html": "<section id=\"handover\"><h2>What a row of valves taught us</h2><p>In one photograph, a wheeled quadruped faced a row of nearly identical valves. Even a sharp close-up of one valve would tell us little about where it sat in the row.</p><p>For our gas inspection project, we could have the robot take a second photo at each sampling stop. A close-up would show the valve tag, while a wider shot would include the nearby pipe branches and bends. An inspector could open the record on the map to see the gas reading and both photos, follow the pipework to the right spot and then check the valve tag.</p><p class=\"source\">The photographs show slides presented by ASTRALL Dynamics during the visit.</p><p><a href=\"../major/index.en.html#gas\">Handover concept</a></p></section>"
       }
     ]
   }

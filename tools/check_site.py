@@ -57,6 +57,8 @@ def check(root):
             problem("check navigation and footer")
         if len(page.select('script[type="importmap"]')) > 1:
             problem("multiple import maps")
+        if page.select_one('a[href*="Project_Brief.pdf"]'):
+            problem("the retired Project Brief must not be linked")
         sources = [
             node[attr]
             for attr in ("href", "src", "poster", "data-assembly", "data-model", "data-loop")
@@ -78,6 +80,23 @@ def check(root):
     for suffix in (".html", ".en.html"):
         lang = "en" if suffix == ".en.html" else "zh"
         check_archive(pages[meeting / f"news/index{suffix}"], feed[lang], lang, errors)
+        overview = pages[meeting / f"major/index{suffix}"]
+        title = "Campus Laboratory Patrols" if lang == "en" else "校园实验室巡检"
+        if overview.h1.get_text(strip=True) != title or overview.select_one(
+            '.review-tag, meta[name="robots"][content*="noindex"]'
+        ):
+            errors.append(f"{lang}: check the public overview title and draft flags")
+        centers = [a["href"] for a in overview.select(".lab-card[href]")]
+        if not centers or len(set(centers)) != len(centers):
+            errors.append(f"{lang}: missing or duplicate laboratory center links")
+        if lang == "zh":
+            directory = centers
+        elif centers != directory:
+            errors.append("Laboratory center links differ between languages")
+        for event, views in (("gas", {"alarm", "full"}), ("fire", {"alarm", "full", "smoke"})):
+            found = {v["data-view"] for v in overview.select(f"#{event} [data-view]")}
+            if found != views:
+                errors.append(f"{lang}: check {event} replay views")
         for path in (root / f"index{suffix}", meeting / f"individual/sensing{suffix}"):
             viewer = pages[path].select_one("[data-go2-viewer]")
             if not viewer or viewer.get("data-assembly", "original").split("/")[-1] != active:
