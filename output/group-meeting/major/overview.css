@@ -161,7 +161,7 @@ a:hover { text-decoration-color: currentColor; }
   .article .report-flow strong { margin-bottom:.12rem; }
 }
 
-/* The patrol map links to a separate FAR example with its own geometry. */
+/* Use the same floor plan throughout the patrol and the FAR example. */
 .gas-tools { display:flex; align-items:baseline; justify-content:space-between; gap:.2rem 1rem; flex-wrap:wrap; border-bottom:1px solid #cedbe9; }
 .gas-tools .layers { border:0; }
 .far-link { font-size:.88rem; font-weight:630; line-height:1.5; text-decoration:none; padding-block:.45rem; }
@@ -169,27 +169,12 @@ a:hover { text-decoration-color: currentColor; }
 .far .far-step { margin:1rem 0; }
 .article .far h4 { margin:0 0 .48rem; color:var(--ink); font-size:1.06rem; }
 .far p { line-height:1.72; }
-.far figure { margin:0; }
-.far svg { width:100%; height:auto; display:block; margin-inline:auto; border:1px solid #d9e4f1; }
-.far-prior, .far-planning, .far-trials { display:grid; min-width:0; align-items:center; gap:.8rem clamp(1rem,2vw,1.65rem); margin:.72rem 0; }
-.far-prior { grid-template-columns:minmax(0,32fr) minmax(0,68fr); }
-.far .prior-map { max-width:14rem; }
-.far-planning { grid-template-columns:minmax(0,.97fr) minmax(0,1.1fr); margin-block:1rem; }
-.far .tree-map { max-width:23rem; }
-.far-trials { align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.far-trials strong { display:block; margin-bottom:.36rem; font-size:.94rem; font-weight:650; }
-.far-trials figcaption { font-size:.87rem; color:var(--dim); line-height:1.5; text-align:center; margin-top:.3rem; }
-.far-key { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.93rem; row-gap:.28rem; line-height:1.5; color:#3e566d; margin:.56rem 0 .2rem; font-size:.81rem; }
-.far-trials + .far-key { margin-bottom:.85rem; }
-.far-key span { display:inline-flex; align-items:center; gap:.42rem; }
-.far-key i, .swatch { display:inline-block; width:.69rem; height:.69rem; }
-.symbol-stop, .symbol-robot { background:#b94b07; }
-.far-key .symbol-robot { width:.6rem; height:.6rem; transform:rotate(45deg); }
-.symbol-particle, .symbol-estimate { border-radius:50%; background:#142950; }
-.symbol-estimate { background:#7736ae; }
-.far-key .symbol-source { width:.8rem; height:.8rem; background:linear-gradient(#b73b00,#b73b00) center/100% 22% no-repeat,linear-gradient(#b73b00,#b73b00) center/22% 100% no-repeat; }
-.far-key .symbol-track, .far-key .symbol-rest { width:1.35rem; height:0; border-top:3px solid #116ba9; }
-.far-key .symbol-rest { border-top:3px dashed #1e59bb; }
+.far figure { margin:0 0 .86rem; }
+.far figure img { width:100%; height:auto; background:#f9fbfe; border-bottom:1px solid #dfe9f5; }
+.far figcaption { margin-top:.54rem; color:var(--dim); font-size:.885rem; line-height:1.62; }
+.far .far-routes figcaption { color:#09635e; font-weight:580; }
+.far-planning { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:.85rem 1.6rem; align-items:center; margin:.92rem 0 1.1rem; }
+.far-planning .source { margin:0; font-size:.82rem; }
 .far-table { border-collapse:collapse; width:100%; font-size:.88rem; line-height:1.48; font-variant-numeric:tabular-nums; }
 .far-table :is(th,td) { padding:.4rem .46rem; text-align:right; border:0; border-bottom:1px solid #d8e3f2; color:#2d4763; background:transparent; vertical-align:middle; }
 .far-table th:first-child { text-align:left; }
@@ -197,9 +182,6 @@ a:hover { text-decoration-color: currentColor; }
 .far-table tbody th { font-weight:660; }
 .far-table [aria-current] > * { background:#fff2dd; color:#873400; font-weight:700; }
 .far-table [aria-current] th { box-shadow:inset 3px 0 #ba4f08; }
-.swatch { margin-right:.48rem; border:1px solid #7195bf; }
-.prior-table th span { margin-left:.4rem; font-size:.82rem; font-weight:550; }
-.far .prior-table + p { margin:.7rem 0 0; }
 .far-control { margin:0 0 .75rem; }
 .far-control-row, #far-ends { display:flex; align-items:center; justify-content:space-between; gap:.2rem .5rem; flex-wrap:wrap; }
 .far-control-row label { font-size:.92rem; font-weight:650; }
@@ -209,48 +191,36 @@ a:hover { text-decoration-color: currentColor; }
 #far-cost { width:100%; margin:0; display:block; accent-color:#205ec6; cursor:pointer; height:1.68rem; }
 #far-cost:focus-visible { outline-offset:0; outline-width:2px; border-radius:.2rem; }
 #far-ends { font-size:.78rem; color:var(--dim); line-height:1.4; }
-.article .far-choice { margin:.72rem 0 0; font-size:.93rem; line-height:1.55; color:#893a0c; font-weight:610; font-variant-numeric:tabular-nums; }
 .far-method { margin:1rem 0 .55rem; padding:.68rem 0; border-block:1px solid var(--line); }
 .far-method summary { color:var(--brand); cursor:pointer; font-weight:640; font-size:.95rem; }
 .article .far-method h4 { margin-top:1.12rem; font-size:1rem; }
 .far-method p { font-size:.935rem; }
+.far-method summary + p { margin-top:.58rem; }
 .far-math { background:#f3f7fc; color:#183f73; display:flex; flex-wrap:wrap; align-items:baseline; padding:.6rem .88rem; gap:.25rem 1.7rem; font:1.07rem/1.55 Georgia,serif; }
 .far-math sub,.far-math sup { font-size:.76em; line-height:0; }
 .article .far .far-source { font-size:.83rem; margin:.62rem 0; line-height:1.6; overflow-wrap:anywhere; }
 .far-source cite { font-style:normal; font-weight:620; color:#355371; display:block; }
-@media screen and (max-width:925px) and (min-width:801px), screen and (max-width:680px) {
+@media screen and (max-width:960px) and (min-width:801px), screen and (max-width:690px) {
+  .far-planning { grid-template-columns: minmax(0,1fr); }
   .far-table :is(th,td) { padding:.38rem .28rem; }
-  .far .far-key { font-size:.77rem; column-gap:.72rem; }
   .far .layers { gap:.35rem 1rem; }
   .far .layers label span { font-size:.84rem; }
+  .far .far-step { margin-top:.75rem; }
   .far-table thead th { font-size:.79rem; }
-  .far .prior-map { max-width:12.5rem; }
-}
-@media screen and (max-width:625px) {
-  .far-prior, .far-planning { grid-template-columns:minmax(0,1fr); }
-  .far-prior figure { align-self:start; }
-  .far .tree-map { max-width:18.5rem; }
-  .far .layers { gap:.3rem .85rem; }
-  .far .layers label span { font-size:.82rem; }
-  .far-control-row button { padding:.55rem 0; }
-  .far .far-control { margin-top:0; }
-  .far .far-step { margin:.86rem 0 .98rem; }
-  .far-prior .far-key { margin-bottom:0; }
+  .far-control { margin-bottom:.42rem; }
+  .far-control-row button { padding:.5rem 0; }
 }
 @media screen and (max-width:525px) {
-  .far-trials { grid-template-columns:minmax(0,1fr); }
-  .far-trials figure { width:100%; max-width:21rem; margin-inline:auto; }
   .far .layers { justify-content:space-between; gap:.3rem; }
   .far .layers label span { font-size:clamp(.74rem,3.3vw,.87rem); }
   .gas-tools { gap:0 .65rem; }
   .far-link { font-size:.81rem; }
+  .far figcaption { font-size:.84rem; }
 }
 @media screen and (max-width:420px) {
   :lang(en) .gas-tools .layers { width:100%; border-bottom:1px solid #cedbe9; }
   .far-table { font-size:.82rem; }
   .far-control-row label { font-size:.85rem; }
-  :lang(en) .prior-table th span { display:block; margin-left:0; }
-  :lang(en) .prior-table { table-layout:fixed; }
   .far-control-row button { font-size:.79rem; }
   .far-table thead th { font-size:.76rem; }
 }
@@ -258,7 +228,7 @@ a:hover { text-decoration-color: currentColor; }
   .far [data-view][hidden] { display:block !important; }
   .far-link, .far-control, [data-far-hint] { display:none !important; }
   .far-step h4 { break-after:avoid; }
-  .far .far-planning, .far .far-trials { break-inside:avoid; }
+  .far .far-planning { break-inside:avoid; }
 }
 
 /* Grouped HKUST(GZ) facility directory. The proportions follow a four-photo row. */

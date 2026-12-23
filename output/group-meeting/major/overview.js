@@ -33,10 +33,10 @@
   }
   // FAR, Eq. (17). Only the distance weight changes in this fixed example.
   const costs = document.querySelector('#far-cost');
-  const output = document.querySelector('[data-far-message]');
+  const checks = document.querySelectorAll('#far [data-check]');
   const options = Array.from(document.querySelectorAll('[data-point]'), row => ({
     row, name:row.dataset.point, ei:Number(row.dataset.ei),
-    distance:Number(row.dataset.distance), leg:Number(row.dataset.leg),
+    distance:Number(row.dataset.distance), next:row.dataset.next,
     score:row.querySelector('[data-score]'),
     trace:document.querySelector('[data-pick="'+row.dataset.point+'"]'),
   }));
@@ -55,9 +55,7 @@
       else p.row.removeAttribute('aria-current');
       p.trace.toggleAttribute('hidden', p !== winner);
     }
-    const text = output.dataset.farMessage.replace('{v}', winner.name)
-      .replace('{l}', winner.leg.toFixed(2)).replace('{d}', winner.distance.toFixed(2));
-    if (output.textContent !== text) output.textContent = text;
+    for (const check of checks) check.hidden = check.dataset.check !== winner.next;
     costs.value = String(percent);
     costs.setAttribute('aria-valuetext', percent + '%');
     document.querySelector('[data-far-percent]').textContent = percent + '%';

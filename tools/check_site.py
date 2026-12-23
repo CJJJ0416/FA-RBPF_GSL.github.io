@@ -106,10 +106,13 @@ def check(root):
         if not any("FAR" in e.get_text() for e in overview.select("#gas p")) or not overview.select_one("#far .far-source cite"):
             errors.append(f"{lang}: check the FAR explanation and paper attribution")
         winner = overview.select_one("#far [data-point][aria-current]")
-        if not winner or winner["data-point"] != "V2" or len(overview.select("#far [data-point]")) != 5:
-            errors.append(f"{lang}: check the FAR reference scores and default viewpoint")
-        if not overview.select_one('#gas a[href="#far"]') or len(overview.select("#far .prior-map circle")) != 100:
-            errors.append(f"{lang}: verify the FAR link and initial particles")
+        candidates = {row["data-point"] for row in overview.select("#far [data-point]")}
+        if not winner or winner["data-point"] != "P3" or candidates != {"P1", "P3", "P4"}:
+            errors.append(f"{lang}: check the campus stops and scoring example")
+        modes = ("full", "plan-p1", "plan-p3", "plan-p4", "result-p1", "result-p3")
+        floors = {img.get("src") for img in overview.select("#far [data-floor] img")}
+        if floors != {f"figures/far-{mode}-{lang}.svg" for mode in modes} or not overview.select_one('#gas a[href="#far"]'):
+            errors.append(f"{lang}: check campus floor plans and the link to FAR")
         notice = overview.select_one("#alert [data-view=full] .duty")
         if not notice or not all(k in notice.get_text() for k in ("P2", "09:10")):
             errors.append(f"{lang}: check the gas alert location and sampling time")
